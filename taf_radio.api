@@ -28,39 +28,9 @@
  */
 
 /*
- *  Changes from Qualcomm Technologies, Inc. are provided under the following license:
- *
- *  Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
- *
- *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted (subject to the limitations in the
- *  disclaimer below) provided that the following conditions are met:
- *
- *      * Redistributions of source code must retain the above copyright
- *        notice, this list of conditions and the following disclaimer.
- *
- *      * Redistributions in binary form must reproduce the above
- *        copyright notice, this list of conditions and the following
- *        disclaimer in the documentation and/or other materials provided
- *        with the distribution.
- *
- *      * Neither the name of Qualcomm Innovation Center, Inc. nor the names of its
- *        contributors may be used to endorse or promote products derived
- *        from this software without specific prior written permission.
- *
- *  NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
- *  GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
- *  HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
- *  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
- *  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- *  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
- *  ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
- *  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
- *  GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
- *  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
- *  IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- *  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
- *  IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ * Changes from Qualcomm Technologies, Inc. are provided under the following license:
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
 //--------------------------------------------------------------------------------------------------
@@ -115,6 +85,9 @@
  * @section c_taf_radio_registartion Network registration
  *
  * Users can register with the network automatically or manually with specific MCC and MNC.
+ *
+ * @b NOTE: Manual/automatic network selection mode configuration isn't applicable for
+ *       NB-IoT(NB1) NTN.
  *
  *  - taf_radio_SetAutomaticRegisterMode() -- Registers with a network automatically.
  *
@@ -193,6 +166,9 @@
  *
  * Users can configure the preferences of operators and get the configuration details
  * with a list.
+ *
+ * @b NOTE: Preferred operator/network list configuration isn't applicable for NB-IoT(NB1) NTN.
+ *       RAT_BIT_MASK_NB1_NTN shouldn't be used in preferred operator RAT masks.
  *
  *  - taf_radio_GetPreferredOperatorsList() / taf_radio_DeletePreferredOperatorsList() -- Creates/deletes
  *    a preferred operator list reference.
@@ -304,12 +280,12 @@
  *
  *  - taf_radio_GetRatOfSignalMetrics() -- Gets RATs of signal metrics.
  *
- *  - taf_radio_GetGsmSignalMetrics() / taf_radio_GetUmtsSignalMetrics() /
- *    taf_radio_GetLteSignalMetrics() / taf_radio_GetCdmaSignalMetrics() /
- *    taf_radio_GetNr5gSignalMetrics() / taf_radio_GetGsmSignalMetricsSs() /
- *    taf_radio_GetUmtsSignalMetricsEcio() / taf_radio_GetLteSignalMetricsRssi()-- Gets
- *    GSM/UMTS/LTE/CDMA/NR5G signal metrics, these APIs should be called after calling
- *    taf_radio_GetRatOfSignalMetrics() to get the valid RAT. If the return value is
+ *  - taf_radio_GetGsmSignalMetrics() / taf_radio_GetUmtsSignalMetrics() / taf_radio_GetLteSignalMetrics() /
+ *    taf_radio_GetCdmaSignalMetrics() / taf_radio_GetNr5gSignalMetrics() /taf_radio_GetGsmSignalMetricsSs() /
+ *    taf_radio_GetUmtsSignalMetricsEcio() / taf_radio_GetLteSignalMetricsRssi()/
+ *    taf_radio_GetNb1NtnSignalMetrics() -- Gets
+ *    GSM/UMTS/LTE/CDMA/NR5G/NB-IoT(NB1) NTN signal metrics, these APIs should be called after calling
+ *    taf_radio_GetRatOfSignalMetrics to get the valid RAT. If the return value is
  *    INVALID_SIGNAL_STRENGTH_VALUE, it indicates that the signal metrics are unknown or not
  *    detectable.
  *
@@ -455,10 +431,26 @@
  *  - taf_radio_GetNrIconType() -- Gets NR icon type.
  *     @b WARNING: Applicable for NR (basic or uwb) and also appliable for LTE and LTE will return NONE.
  *
+ *  - taf_radio_GetServingCellNb1NtnCellId() -- Gets the NB-IoT(NB1) NTN cell identity.
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_GetServingCellNb1NtnTac() -- Gets the NB-IoT(NB1) NTN Tracking Area Code (TAC).
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_GetServingCellNb1NtnEarfcn() -- Gets the NB-IoT(NB1) NTN EARFCN/channel number.
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_GetServingCellNb1NtnBandInfo() -- Gets NB-IoT(NB1) NTN active band information.
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN. Active bandwidth isn't supported and is
+ *     reported as a fixed unknown value (RF_BANDWIDTH_INVALID).
+ *
  * @section c_taf_radio_network Network information
  *
  * Users can use the following APIs to get the current network and discover nearby networks
  * by scanning.
+ *
+ * @b NOTE: Cellular network scan APIs aren't applicable for NB-IoT(NB1) NTN. To scan for
+ *       terrestrial cellular coverage while NTN mode is active, use taf_ntn_SetCellularScan().
  *
  *  - taf_radio_GetCurrentNetworkName() -- Gets the current network name.
  *
@@ -1019,6 +1011,31 @@
  *
    @endcode
  *
+ * @section c_taf_radio_sms_capability SMS capability over network
+ *
+ * Users can get SMS capability over the currently registered network and subscribe to SMS
+ * capability changes.
+ *
+ *  - taf_radio_GetSmsCapabilityOverNetwork() -- Gets an SMS capability reference for the current
+ *    serving network.
+ *
+ *  - taf_radio_GetSmsCapabilityRat() -- Gets the RAT associated with an SMS capability reference.
+ *
+ *  - taf_radio_GetSmsCapabilityDomain() -- Gets the SMS domain for non-NB-IoT(NB1) NTN RATs.
+ *
+ *  - taf_radio_GetSmsCapabilityNtnStatus() -- Gets SMS service status for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_DeleteSmsCapability() -- Deletes an SMS capability reference.
+ *
+ *  - taf_radio_AddSmsCapabilityChangeHandler() / taf_radio_RemoveSmsCapabilityChangeHandler() --
+ *    Adds/removes handler for SMS capability changes.
+ *
+ * @b NOTE: For RAT_NB1_NTN, SMS domain isn't applicable and NTN SMS status should be used.
+ * @b NOTE: For non-NB-IoT(NB1) NTN RATs, NTN SMS status isn't applicable and SMS domain should be
+ *          used.
+ * @b NOTE: Calling the getter that doesn't apply to the RAT reported by
+ *          taf_radio_GetSmsCapabilityRat() returns LE_UNSUPPORTED with an UNKNOWN output value.
+ *
  * @section c_taf_radio_nr_dual_connectivity NR dual connectivity status
  *
  * Users can get the EN-DC (E-UTRA NR Dual Connectivity) availability and DCNR restriction status.
@@ -1424,6 +1441,13 @@ REFERENCE ConnStatus;
 
 //--------------------------------------------------------------------------------------------------
 /**
+ *  SMS capability reference.
+ */
+//--------------------------------------------------------------------------------------------------
+REFERENCE SmsCapability;
+
+//--------------------------------------------------------------------------------------------------
+/**
  * Radio Access Technology (RAT).
  */
 //--------------------------------------------------------------------------------------------------
@@ -1450,7 +1474,38 @@ ENUM Rat
     RAT_TDSCDMA, ///< TDSCDMA - Time Division-Synchronous Code Division Multiple Access.
     RAT_LTE,     ///< LTE - Long Term Evolution.
     RAT_LTE_CA,  ///< LTE CA - LTE Carrier Aggregation.
-    RAT_NR5G     ///< NR5G - New Radio 5G.
+    RAT_NR5G,    ///< NR5G - New Radio 5G.
+    RAT_NB1_NTN  ///< NB-IoT(NB1) NTN - Narrowband IoT Non-Terrestrial Network.
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * SMS domain for terrestrial RATs.
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM SmsDomain
+{
+    SMS_DOMAIN_UNKNOWN = -1,  ///< Unknown SMS domain.
+    SMS_DOMAIN_NO_SMS = 0,    ///< SMS isn't received.
+    SMS_DOMAIN_SMS_ON_IMS = 1,///< SMS over IMS.
+    SMS_DOMAIN_SMS_ON_3GPP = 2///< SMS over 3GPP (CS/PS).
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * SMS service status for NB-IoT(NB1) NTN.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM NtnSmsStatus
+{
+    NTN_SMS_STATUS_UNKNOWN = -1,      ///< Unknown NTN SMS status.
+    NTN_SMS_STATUS_NOT_AVAILABLE = 0, ///< SMS service status over CP(control plane) isn't available.
+    NTN_SMS_STATUS_TEMP_FAILURE = 1,  ///< SMS service status over CP(control plabe) is temporarily
+                                      ///< unavailable.
+    NTN_SMS_STATUS_AVAILABLE = 2      ///< SMS service status over CP(control plane) is available.
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -1612,6 +1667,7 @@ ENUM SigType
     SIG_TYPE_LTE_RSSI,     ///< LTE Received Signal Strength Indicator.
     SIG_TYPE_LTE_RSRP,     ///< LTE Reference Signal Receiving Power.
     SIG_TYPE_NR5G_RSRP,    ///< NR5G Reference Signal Receiving Power.
+    SIG_TYPE_NB1_NTN_RSRP, ///< NB-IoT(NB1) NTN RSRP indication configuration, if supported.
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -1806,7 +1862,8 @@ BITMASK RatBitMask
     RAT_BIT_MASK_TDSCDMA, ///< TDSCDMA bitmask.
     RAT_BIT_MASK_LTE,     ///< LTE bitmask.
     RAT_BIT_MASK_NR5G,    ///< NR5G bitmask.
-    RAT_BIT_MASK_ALL      ///< All RAT bitmask.
+    RAT_BIT_MASK_ALL,     ///< All RAT bitmask for legacy cellular RATs, not including NB-IoT(NB1) NTN.
+    RAT_BIT_MASK_NB1_NTN  ///< NB-IoT(NB1) NTN bitmask, maps to TelSDK PREF_NB1_NTN.
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -2085,6 +2142,8 @@ HANDLER ImsRegStatusChangeHandler
 /**
  * Handler for network scan.
  *
+ * @b NOTE: Network scan indications aren't applicable for NB-IoT(NB1) NTN.
+ *
  * @param[in] listRef    The network scan information list reference.
  * @param[in] contextPtr Context pointer.
  */
@@ -2097,6 +2156,8 @@ HANDLER CellularNetworkScanHandler
 //--------------------------------------------------------------------------------------------------
 /**
  * Handler for PCI network scan.
+ *
+ * @b NOTE: PCI network scan indications aren't applicable for NB-IoT(NB1) NTN.
  *
  * @param[in] listRef    PCI network scan information list reference.
  * @param[in] phoneId    Phone ID.
@@ -2419,12 +2480,13 @@ FUNCTION le_result_t GetRadioPower
 /**
  *  Registers to network using automatic mode.
  *
+ * @b NOTE: Network selection mode configuration isn't applicable for NB-IoT(NB1) NTN.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
  *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -2438,13 +2500,14 @@ FUNCTION le_result_t SetAutomaticRegisterMode
 /**
  *  Registers to network using manual mode.
  *
+ * @b NOTE: Manual network selection isn't applicable for NB-IoT(NB1) NTN.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null pointer or invalid MCC/MNC string).
  *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
  *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -2459,6 +2522,8 @@ FUNCTION le_result_t SetManualRegisterMode
 //--------------------------------------------------------------------------------------------------
 /**
  *  Registers to network asynchronously using manual mode.
+ *
+ * @b NOTE: Manual network selection isn't applicable for NB-IoT(NB1) NTN.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION SetManualRegisterModeAsync
@@ -2628,13 +2693,15 @@ FUNCTION le_result_t GetLteBandPreferences
 /**
  *  Adds a preferred operator.
  *
+ * @b NOTE: Preferred operator/network list configuration isn't applicable for NB-IoT(NB1) NTN.
+ *       RAT_BIT_MASK_NB1_NTN isn't supported in ratMask.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null pointer or invalid MCC/MNC string).
  *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
  *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -2644,6 +2711,7 @@ FUNCTION le_result_t AddPreferredOperator
     string mcc[MCC_LEN] IN,     ///< MCC.
     string mnc[MNC_MAX_LEN] IN, ///< MNC.
     RatBitMask ratMask IN,      ///< RAT bitmask, applicable for GSM/UMTS/LTE/NR5G.
+                                ///< NB-IoT(NB1) NTN isn't supported.
     uint8 phoneId IN            ///< Phone ID.
 ) =37;
 
@@ -2772,6 +2840,11 @@ FUNCTION le_result_t GetRadioAccessTechInUse
 /**
  *  Sets the RAT preferences.
  *
+ * @b NOTE: Supported preference bits include RAT_BIT_MASK_GSM,RAT_BIT_MASK_UMTS,RAT_BIT_MASK_CDMA,
+ *       RAT_BIT_MASK_TDSCDMA, RAT_BIT_MASK_LTE, RAT_BIT_MASK_NR5G, and RAT_BIT_MASK_NB1_NTN,
+ *       subject to platform and SIM support.
+ * @b NOTE: RAT_BIT_MASK_ALL represents legacy cellular RATs and doesn't include RAT_BIT_MASK_NB1_NTN.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
@@ -2791,6 +2864,10 @@ FUNCTION le_result_t SetRatPreferences
 //--------------------------------------------------------------------------------------------------
 /**
  *  Gets the RAT preferences.
+ *
+ * @b NOTE:The returned mask may include RAT_BIT_MASK_NB1_NTN when NB-IoT(NB1) NTN is configured in
+ *       the RAT preference. RAT_BIT_MASK_ALL represents legacy cellular RATs and doesn't include
+ *       RAT_BIT_MASK_NB1_NTN.
  *
  * @return
  *  - LE_OK -- Succeeded.
@@ -2934,6 +3011,9 @@ FUNCTION le_result_t SetSignalStrengthIndThresholds
 /**
  * Sets signal strength indication delta.
  *
+ * @b NOTE: SIG_TYPE_NB1_NTN_RSRP is supported only on platforms that support NB-IoT(NB1) NTN signal
+ *       strength indication configuration. LE_UNSUPPORTED is returned otherwise.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
@@ -2954,6 +3034,9 @@ FUNCTION le_result_t SetSignalStrengthIndDelta
 //--------------------------------------------------------------------------------------------------
 /**
  *  Gets the signal quality.
+ *
+ * @b NOTE: Supported RATs include GSM, CDMA, UMTS, TDSCDMA, LTE, NR5G, and NB-IoT(NB1) NTN,
+ *       subject to platform support.
  *
  * @return
  *  - LE_OK -- Succeeded.
@@ -4243,7 +4326,7 @@ FUNCTION le_result_t GetOperatingMode
  *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
- * @note Only applicable for GSM/WCDMA/TDSCDMA.
+ * @b NOTE: Only applicable for GSM/WCDMA/TDSCDMA.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetServingCellRoutingAreaCode
@@ -4739,3 +4822,247 @@ FUNCTION le_result_t GetLteSignalMetricsRssi
     Metrics MetricsRef IN, ///< The signal metrics reference.
     int32 rssi OUT         ///< LTE RSSI in dBm, valid range [-100, -25].
 ) =95;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ *  Gets NB-IoT(NB1) NTN signal metrics.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- Reference not found.
+ *  - LE_UNAVAILABLE -- NB-IoT(NB1) NTN unavailable.
+ *  - LE_OK -- Succeeded.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: This API exposes NB-IoT(NB1) NTN radio metrics.
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetNb1NtnSignalMetrics
+(
+    Metrics MetricsRef IN, ///< The signal metrics reference.
+    int32 ss OUT,          ///< NB-IoT(NB1) NTN signal strength in dBm, valid range [-140, -44].
+                           ///< Current value represents the rsrp value.
+    int32 rsrq OUT,        ///< NB-IoT(NB1) NTN Reference Signal Receive Quality in dB, valid
+                           ///< range [-20, -3].
+    int32 rsrp OUT,        ///< NB-IoT(NB1) NTN Reference Signal Receive Power in dBm, valid
+                           ///< range [-140, -44].
+    int32 snr OUT,         ///< NB-IoT(NB1) NTN Signal-to-Noise Ratio in units of 0.1 dB, valid
+                           ///< range [-200, 300].
+    int32 rssi OUT         ///< NB-IoT(NB1) NTN Received Signal Strength Indicator in dBm, valid
+                           ///< range [-100, -25].
+) =164;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets SMS capability over the currently registered network.
+ *
+ * Supported RATs include the currently registered terrestrial RATs and NB-IoT(NB1) NTN. For
+ * terrestrial RATs, domain indicates the supported SMS domain. For NB-IoT(NB1) NTN, ntnStatus
+ * indicates whether SMS service over NTN control plane is available.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_UNAVAILABLE -- Serving system is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_TIMEOUT -- Timeout.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: For RAT_NB1_NTN, domain isn't applicable and ntnStatus should be used.
+ * @b NOTE: For non-NB-IoT(NB1) NTN RATs, ntnStatus isn't applicable and domain should be used.
+ * @b NOTE: Use taf_radio_GetSmsCapabilityRat() to decide which of taf_radio_GetSmsCapabilityDomain()
+ *       and taf_radio_GetSmsCapabilityNtnStatus() applies. The one that doesn't apply returns
+ *       LE_UNSUPPORTED with an UNKNOWN output value.
+ * @b NOTE: The client should release capabilityRef by calling taf_radio_DeleteSmsCapability().
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityOverNetwork
+(
+    SmsCapability capabilityRef OUT, ///< SMS capability reference.
+    uint8 phoneId IN                 ///< Phone ID.
+) =165;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN serving cell identity.
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnCellId
+(
+    uint32 cellId OUT, ///< NB-IoT(NB1) NTN cell identity.
+    uint8 phoneId IN   ///< Phone ID.
+) =168;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN serving cell Tracking Area Code (TAC).
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_UNAVAILABLE -- TAC isn't available from the network.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnTac
+(
+    int32 tac OUT,   ///< NB-IoT(NB1) NTN tracking area code.
+    uint8 phoneId IN ///< Phone ID.
+) =169;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN serving cell EARFCN/channel number.
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnEarfcn
+(
+    int32 earfcn OUT, ///< NB-IoT(NB1) NTN E-UTRA absolute radio frequency channel number.
+    uint8 phoneId IN  ///< Phone ID.
+) =170;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN active band information.
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_UNAVAILABLE -- Active band isn't available from the network.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: Active bandwidth isn't supported for NB-IoT(NB1) NTN. The implementation returns a
+ *       fixed unknown value (RF_BANDWIDTH_INVALID) in bandWidthPtr.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnBandInfo
+(
+    uint32 bandPtr OUT,           ///< NB-IoT(NB1) NTN active band.
+    RFBandWidth bandWidthPtr OUT, ///< RF bandwidth, always RF_BANDWIDTH_INVALID for NB1 NTN.
+    uint8 phoneId IN              ///< Phone ID.
+) =171;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Deletes an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t DeleteSmsCapability
+(
+    SmsCapability capabilityRef IN ///< SMS capability reference.
+) =172;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the RAT from an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityRat
+(
+    SmsCapability capabilityRef IN, ///< SMS capability reference.
+    Rat rat OUT                     ///< Current serving RAT.
+) =173;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the SMS domain from an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ *  - LE_UNSUPPORTED -- SMS domain isn't applicable for the RAT of this reference.
+ *
+ * @b NOTE: For RAT_NB1_NTN, domain isn't applicable. This API returns LE_UNSUPPORTED and sets
+ *          domain to SMS_DOMAIN_UNKNOWN. Use taf_radio_GetSmsCapabilityNtnStatus() instead.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityDomain
+(
+    SmsCapability capabilityRef IN, ///< SMS capability reference.
+    SmsDomain domain OUT            ///< SMS domain for non-NB-IoT(NB1) NTN RATs.
+) =174;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the NTN SMS status from an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ *  - LE_UNSUPPORTED -- NTN SMS status isn't applicable for the RAT of this reference.
+ *
+ * @b NOTE:For non-NB-IoT(NB1) NTN RATs, ntnStatus isn't applicable.This API returns LE_UNSUPPORTED
+ *         and sets ntnStatus to NTN_SMS_STATUS_UNKNOWN. Use taf_radio_GetSmsCapabilityDomain()
+ *         instead.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityNtnStatus
+(
+    SmsCapability capabilityRef IN, ///< SMS capability reference.
+    NtnSmsStatus ntnStatus OUT      ///< SMS status for NB-IoT(NB1) NTN RAT.
+) =175;
