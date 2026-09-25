@@ -1219,6 +1219,7 @@ EVENT DestNatChange
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetInterfaceList
@@ -1283,6 +1284,7 @@ FUNCTION le_result_t RestoreDefaultGW
  *   - LE_NOT_FOUND -- No gateway address from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetDefaultGW
@@ -1299,6 +1301,7 @@ FUNCTION le_result_t SetDefaultGW
  *   - LE_NOT_FOUND -- No gateway address from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetInterfaceGW
@@ -1316,7 +1319,9 @@ FUNCTION le_result_t GetInterfaceGW
  *   - LE_OK -- Succeeded.
  *   - LE_NOT_FOUND -- No DNS addresses from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
+ *   - LE_DUPLICATE -- DNS addresses are already configured.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetDNS
@@ -1333,6 +1338,7 @@ FUNCTION le_result_t SetDNS
  *   - LE_NOT_FOUND -- Not found DNS addresses from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetInterfaceDNS
@@ -1349,6 +1355,7 @@ FUNCTION le_result_t GetInterfaceDNS
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -1369,6 +1376,7 @@ FUNCTION le_result_t AddDestNatEntryOnDefaultPdn
  *   - LE_OK -- Success
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failure.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -1389,6 +1397,7 @@ FUNCTION le_result_t RemoveDestNatEntryOnDefaultPdn
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -1410,6 +1419,7 @@ FUNCTION le_result_t AddDestNatEntryOnDemandPdn
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -2649,7 +2659,7 @@ FUNCTION le_result_t DeleteGsbList
  * Gets the interface name of a GSB.
  *
  * @return
- *   LE_UNSUPPORTED -- Not supported.
+ *   - LE_UNSUPPORTED -- Not supported.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetGsbInterfaceName
@@ -3067,6 +3077,8 @@ FUNCTION le_result_t GetIPPTDeviceMacAddress
  *
  * @return
  *   - LE_OK -- Succeeded.
+ *   - LE_NOT_FOUND -- Interface wasn't found.
+ *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
