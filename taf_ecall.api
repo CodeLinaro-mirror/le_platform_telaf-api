@@ -226,6 +226,36 @@
  * The encoded MSD provided by taf_ecall_ImportMsd() API or taf_ecall_SetMsdXxx() API can be fetched with
  * the taf_ecall_ExportMsd() API.
  *
+ * @section taf_ecall_diag_msd Diagnostic MSD generation
+ *
+ * An application that has to produce an encoded MSD without triggering an eCall -- for example a
+ * PTI (periodical technical inspection) routine control -- uses a @b diagnostic eCall reference,
+ * obtained from taf_ecall_CreateEx() with @c TAF_ECALL_REF_TYPE_PTI_TEST.
+ *
+ * A diagnostic reference addresses an MSD that's completely separate from the one used by real
+ * eCalls. The MSD of the normal eCall reference, and the persisted eCall message identifier, are
+ * never read from nor written to through a diagnostic reference, and nothing set through a
+ * diagnostic reference is persisted, so none of it survives a restart. The usual flow is:
+ *
+ * - taf_ecall_CreateEx() -- Restarts the diagnostic MSD from its initial default values, so
+ *    no value left over from an earlier diagnostic request can leak into the next one. The
+ *    persisted vehicle configuration (MSD version, VIN, vehicle type and propulsion storage type)
+ *    is @b not inherited; the caller sets whatever it needs for this request.
+ * - taf_ecall_SetMsdPosition() and the other MSD field setters listed in @ref taf_ecall_msd, plus,
+ *    if needed, taf_ecall_SetMsdVersionEx(), taf_ecall_SetVehicleTypeEx(), taf_ecall_SetVINEx()
+ *    and taf_ecall_SetPropulsionTypeEx() -- Populates the diagnostic MSD, all with the diagnostic
+ *    reference.
+ * - taf_ecall_ExportMsd() -- Encodes the MSD on demand and returns it, using the diagnostic
+ *    reference.
+ * - taf_ecall_Delete() -- Deletes the reference that is created by taf_ecall_CreateEx().
+ *
+ * For a diagnostic reference @c messageIdentifier is fixed to 1, @c automaticActivation to false and
+ * @c testCall to true. The export is refused with @ref LE_BUSY while an eCall session or the T9
+ * callback window is active, and a diagnostic reference is rejected with @ref LE_BAD_PARAMETER by the
+ * APIs that start or control a call: taf_ecall_StartAutomatic(), taf_ecall_StartManual(),
+ * taf_ecall_StartTest(), taf_ecall_StartPrivate(), taf_ecall_End(), taf_ecall_Answer(),
+ * taf_ecall_SendMsd() and taf_ecall_ImportMsd().
+ *
  * @b NOTE: The user application should perform the MSD transmission by using taf_ecall_SendMsd() when the
  * @ref TAF_ECALL_STATE_MSD_UPDATE_REQ event arrives.
  * The MSD may be modified before calling taf_ecall_SendMsd() by the e_ecall_ImportMsd() API
@@ -539,6 +569,18 @@ ENUM Type
 
 //-------------------------------------------------------------------------------------------------
 /**
+ * The type of eCall reference to create with taf_ecall_CreateEx(). taf_ecall_Create() always maps to
+ * TAF_ECALL_REF_TYPE_NORMAL.
+ */
+//-------------------------------------------------------------------------------------------------
+ENUM RefType
+{
+    REF_TYPE_NORMAL,     ///< Normal eCall reference, used for a real eCall.
+    REF_TYPE_PTI_TEST    ///< Diagnostic reference for periodical technical inspection (PTI) MSD generation.
+};
+
+//-------------------------------------------------------------------------------------------------
+/**
  * HLAP timer status
  */
 //-------------------------------------------------------------------------------------------------
@@ -592,6 +634,8 @@ EVENT StateChange
  * @return
  * - Reference to the emergency call.
  * - NULL if the emergency call can't be created.
+ *
+ * @deprecated This function is deprecated. taf_ecall_CreateEx() should be used instead.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION Call Create
@@ -701,6 +745,8 @@ FUNCTION le_result_t GetConfiguredOperationMode
  * - LE_UNSUPPORTED -- Not supported.
  *
  * @b NOTE: Currently, only MSD version 2 and 3 are supported.
+ *
+ * @deprecated This function is deprecated. taf_ecall_SetMsdVersionEx() should be used instead.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdVersion
@@ -732,6 +778,7 @@ FUNCTION le_result_t GetMsdVersion
  * - LE_OK -- Succeeded.
  * - LE_FAULT -- Failed.
  *
+ * @deprecated This function is deprecated. taf_ecall_SetVehicleTypeEx() should be used instead.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetVehicleType
@@ -764,6 +811,7 @@ FUNCTION le_result_t GetVehicleType
  * - LE_FAULT -- Failed.
  * - LE_BAD_PARAMETER -- Invalid parameters.
  *
+ * @deprecated This function is deprecated. taf_ecall_SetVINEx() should be used instead.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetVIN
@@ -794,6 +842,7 @@ FUNCTION le_result_t GetVIN
  * - LE_OK -- Succeeded.
  * - LE_FAULT -- Failed.
  *
+ * @deprecated This function is deprecated. taf_ecall_SetPropulsionTypeEx() should be used instead.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetPropulsionType
@@ -1697,3 +1746,120 @@ FUNCTION le_result_t GetTerminationRedialReason
     Call ecallRef IN,      ///< eCall reference.
     TerminationRedialReason reason OUT   ///< Termination redial reason.
 ) =57;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Creates an eCall reference of the requested type.
+ *
+ * A call with refType as TAF_ECALL_REF_TYPE_NORMAL returns the normal eCall reference and is equivalent to
+ * taf_ecall_Create(). A call with refType as TAF_ECALL_REF_TYPE_PTI_TEST returns a diagnostic reference, used to generate an
+ * encoded MSD for diagnostic purposes without triggering an eCall. See taf_ecall_diag_msd for the
+ * diagnostic reference usage flow and constraints.
+ *
+ * @instaging
+ *
+ * @return
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_FAULT -- Failed.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t CreateEx
+(
+    RefType refType IN,     ///< Type of reference to create.
+    Call ecallRef OUT       ///< Created eCall reference.
+) =59;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets the MSD version according to the specified eCall reference.
+ *
+ * With a normal eCall reference this behaves the same as taf_ecall_SetMsdVersion(), including
+ * persisting the value. With a diagnostic reference the value applies only to the diagnostic MSD
+ * and isn't persisted.
+ *
+ * @instaging
+ *
+ * @return
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Bad eCall reference.
+ * - LE_FAULT -- Failed.
+ * - LE_UNSUPPORTED -- Not supported.
+ *
+ * @b NOTE: Currently, only MSD version 2 and 3 are supported.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetMsdVersionEx
+(
+    Call   ecallRef IN,    ///< eCall reference.
+    uint32 msdVersion IN   ///< MSD version.
+) =60;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets the vehicle type according to the specified eCall reference.
+ *
+ * With a normal eCall reference this behaves the same as taf_ecall_SetVehicleType(), including
+ * persisting the value. With a diagnostic reference the value applies only to the diagnostic MSD
+ * and isn't persisted.
+ *
+ * @instaging
+ *
+ * @return
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Bad eCall reference.
+ * - LE_FAULT -- Failed.
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetVehicleTypeEx
+(
+    Call           ecallRef IN,   ///< eCall reference.
+    MsdVehicleType vehType  IN    ///< Vehicle type.
+) =61;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets the vehicle identification number according to the specified eCall reference.
+ *
+ * With a normal eCall reference this behaves the same as taf_ecall_SetVIN(), including persisting
+ * the value. With a diagnostic reference the value applies only to the diagnostic MSD and isn't
+ * persisted.
+ *
+ * @instaging
+ *
+ * @return
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Bad eCall reference or invalid VIN.
+ * - LE_FAULT -- Failed.
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetVINEx
+(
+    Call   ecallRef IN,                ///< eCall reference.
+    string vin[MAX_VIN_LENGTH] IN      ///< Vehicle identification number.
+) =62;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets the vehicle propulsion storage type according to the specified eCall reference.
+ *
+ * With a normal eCall reference this behaves the same as taf_ecall_SetPropulsionType(), including
+ * persisting the value. With a diagnostic reference the value applies only to the diagnostic MSD
+ * and isn't persisted.
+ *
+ * @instaging
+ *
+ * @return
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Bad eCall reference.
+ * - LE_FAULT -- Failed.
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetPropulsionTypeEx
+(
+    Call                  ecallRef IN,       ///< eCall reference.
+    PropulsionStorageType propulsionType IN  ///< Vehicle propulsion storage type.
+) =63;
