@@ -1724,7 +1724,9 @@ FUNCTION Sample GetLastSampleRef
  * - LE_FAULT -- Failed.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
- *       function, it's a fatal error and the client will be killed.
+ *       function, it is a fatal error and the client will be killed.
+ *
+ * @deprecated This API is scheduled to be removed in the future.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPositionState
@@ -1752,9 +1754,9 @@ FUNCTION ReleaseSampleRef
  * per client session.
  *
  * @return
- * - LE_FAULT -- Failed to get the location's data.
- * - LE_OUT_OF_RANGE -- At least one of the retrieved parameters is invalid.
- * - LE_OK -- Succeeded.
+ *  - LE_FAULT --         Failed to get the location's data
+ *  - LE_OUT_OF_RANGE --  At least one of the retrieved parameters is invalid or NAN.
+ *  - LE_OK --            Succeeded.
  *
  * @b NOTE: latitudePtr, longitudePtr, and hAccuracyPtr can be set to NULL if not needed.
  *
@@ -1791,9 +1793,9 @@ FUNCTION le_result_t GetLocation
  * direction that the vehicle or person is actually moving.
  *
  * @return
- * - LE_FAULT -- Failed to get the location's data.
- * - LE_OUT_OF_RANGE -- At least one of the retrieved parameters is invalid.
- * - LE_OK -- Succeeded.
+ *  - LE_FAULT         Failed to get the location's data
+ *  - LE_OUT_OF_RANGE  At least one of the retrieved parameters is invalid or NAN.
+ *  - LE_OK            Succeeded.
  *
  * @b NOTE: Direction and direction accuracy are specified in degrees with 1 decimal place: 1755 = 175.5
  * degrees.
@@ -1823,9 +1825,9 @@ FUNCTION le_result_t GetDirection
  * Gets the position sample's altitude per client session.
  *
  * @return
- * - LE_FAULT -- Failed to get the altitude. Invalid position reference provided.
- * - LE_OUT_OF_RANGE -- At least one of the retrieved parameters is invalid.
- * - LE_OK -- Succeeded.
+ *  - LE_FAULT         Failed to get the altitude. Invalid position reference provided.
+ *  - LE_OUT_OF_RANGE  At least one of the retrieved parameters is invalid or NAN.
+ *  - LE_OK            Succeeded.
  *
  * @b NOTE: For a 2D position fix, the altitude will be indicated as invalid and set to INT32_MAX
  *
@@ -1852,9 +1854,9 @@ FUNCTION le_result_t GetAltitude
  * Gets the position sample's horizontal speed per client session.
  *
  * @returns
- * - LE_FAULT -- Failed to find the positionSample.
- * - LE_OUT_OF_RANGE -- At least one of the retrieved parameters is invalid.
- * - LE_OK -- Succeeded.
+ * - LE_FAULT         Failed to find the positionSample.
+ * - LE_OUT_OF_RANGE  At least one of the retrieved parameters is invalid or NAN.
+ * - LE_OK            Succeeded.
  *
  * @b NOTE: hSpeedPtr and hSpeedAccuracyPtr can be set to NULL if not needed.
  *
@@ -3085,9 +3087,9 @@ FUNCTION le_result_t SetDopResolution
  * Gets the DOP parameters for the fixed position per client session.
  *
  * @return
- * - LE_FAULT -- Failed to find the DOP value.
- * - LE_OUT_OF_RANGE -- The retrieved parameter is invalid (set to UINT16_MAX).
- * - LE_OK -- Succeeded.
+ *  - LE_FAULT --         Failed to find the DOP value.
+ *  - LE_OUT_OF_RANGE --  The retrieved parameter is invalid (set to UINT16_MAX) or NAN.
+ *  - LE_OK --            Succeeded.
  *
  *
  * @b NOTE: The DOP value is specified with 3 decimal places by default; for example, DOP value
@@ -3533,7 +3535,7 @@ FUNCTION le_result_t ConfigureSecondaryBandConstellations
  * - LE_FAULT -- Failed.
  * - LE_NOT_PERMITTED -- The Location service isn't active. Deprecated, no longer
  *   returned.
- * - LE_OUT_OF_RANGE -- The retrieved parameter is invalid.
+ *  - LE_OUT_OF_RANGE   The retrieved parameter is NAN.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
  *       function, it's a fatal error and the client will be killed.
@@ -3559,7 +3561,7 @@ FUNCTION le_result_t GetMagneticDeviation
  * - LE_FAULT -- Failed.
  * - LE_NOT_PERMITTED -- The Location service isn't active. Deprecated, no longer
  *   returned.
- * - LE_OUT_OF_RANGE -- The retrieved parameter is invalid.
+ *  - LE_OUT_OF_RANGE   The retrieved parameter is NAN.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
  *       function, it's a fatal error and the client will be killed.
