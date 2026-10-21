@@ -77,7 +77,7 @@
  * taf_ecall_Create() helps to create a new eCall object and returns a reference to the eCall session.
  * taf_ecall_GetType() is used to query the current type of the eCall session.
  * taf_ecall_IsInProgress() is used to query the eCall in progress or not.
- * At this point the eCall is not yet started, the eCall session must be started using one of the
+ * At this point the eCall isn't yet started, the eCall session must be started using one of the
  * following functions.
  * - taf_ecall_StartManual() -- Initiates a manual eCall session; triggered by a passenger
  * - taf_ecall_StartAutomatic() -- Initiates an automatic eCall session; triggered automatically
@@ -161,7 +161,7 @@
  * @section taf_ecall_redial_configuration NAD eCall initial failed
  *
  * The dial parameters for a failed initial call in the Europe regulatory eCall system can be set using the following
- * APIs. Note that this configuration is not persistent after a modem reset. The range of the number of redial attempts
+ * APIs. Note that this configuration isn't persistent after a modem reset. The range of the number of redial attempts
  * is [1,10] and the default value is 10. The default dial intervals between dial attempts are follows and users can
  * set the initial dial interval to be equal to or greater than the default value.
  * - 1st redial interval: the default value is 5 seconds and the supported range is from 5 to 30 seconds.
@@ -590,8 +590,8 @@ EVENT StateChange
  *  Creates an eCall reference.
  *
  * @return
- *      - Reference to the emergency call.
- *      - NULL if the emergency call can not be created.
+ * - Reference to the emergency call.
+ * - NULL if the emergency call can't be created.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION Call Create
@@ -614,9 +614,11 @@ FUNCTION Delete
  *  Switches to eCall only mode according to the specified phone ID.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Invalid phoneId.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid phoneId.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -632,9 +634,11 @@ FUNCTION le_result_t ForceOnlyMode
  *  Switches to persistent eCall Only mode according to the specified phone ID.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Invalid phoneId.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid phoneId.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @deprecated This function is deprecated. taf_ecall_ForceOnlyMode should be used instead.
  */
@@ -651,9 +655,11 @@ FUNCTION le_result_t ForcePersistentOnlyMode
  *  Exits eCall Only mode and switches to Normal mode according to the specified phone ID.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Invalid phoneId.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid phoneId.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -669,9 +675,11 @@ FUNCTION le_result_t ExitOnlyMode
  * Gets the ecall operating mode according to the specified phone ID.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Invalid phoneId or operating mode.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid phoneId or null operating mode pointer.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -688,8 +696,9 @@ FUNCTION le_result_t GetConfiguredOperationMode
  *  Sets the MSD version.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_UNSUPPORTED -- Not supported.
  *
  * @b NOTE: Currently, only MSD version 2 and 3 are supported.
  */
@@ -704,8 +713,8 @@ FUNCTION le_result_t SetMsdVersion
  *  Gets the MSD version.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
  *
  * @b NOTE: Currently, only MSD version 2 and 3 are supported.
  */
@@ -720,8 +729,8 @@ FUNCTION le_result_t GetMsdVersion
  *  Sets the vehicle type.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -735,9 +744,9 @@ FUNCTION le_result_t SetVehicleType
  *  Get vehicle type.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -751,9 +760,9 @@ FUNCTION le_result_t GetVehicleType
  *  Sets the vehicle identification number.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -766,9 +775,10 @@ FUNCTION le_result_t SetVIN
  *  Gets the vehicle identification number.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_NOT_FOUND -- VIN isn't found.
  *
  */
 FUNCTION le_result_t GetVIN
@@ -781,8 +791,8 @@ FUNCTION le_result_t GetVIN
  * Sets the vehicle propulsion storage type.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -796,8 +806,8 @@ FUNCTION le_result_t SetPropulsionType
  *  Reads the vehicle propulsion storage type.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -808,12 +818,12 @@ FUNCTION le_result_t GetPropulsionType
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Sets the MSD transmission mode. The API is not supported on this platform.
+ *  Sets the MSD transmission mode. The API isn't supported on this platform.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_UNSUPPORTED -- Not supported.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_UNSUPPORTED -- Not supported.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -824,12 +834,12 @@ FUNCTION le_result_t SetMsdTxMode
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Reads the MSD transmission mode. The API is not supported on this platform.
+ *  Reads the MSD transmission mode. The API isn't supported on this platform.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_UNSUPPORTED -- Not supported.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_UNSUPPORTED -- Not supported.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -843,10 +853,11 @@ FUNCTION le_result_t GetMsdTxMode
  *  Sets the latitude and longitude for MSD transmission.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdPosition
@@ -866,10 +877,10 @@ FUNCTION le_result_t SetMsdPosition
  * Sets the position delta N-1 for MSD transmission.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -892,10 +903,10 @@ FUNCTION le_result_t SetMsdPositionN1
  * Sets the position delta N-2 for MSD transmission.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -918,10 +929,10 @@ FUNCTION le_result_t SetMsdPositionN2
  *  Sets the number of passengers according to the specified eCall reference.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -937,10 +948,10 @@ FUNCTION le_result_t SetMsdPassengersCount
  * Sets the optional additional data for MSD transmission.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Invalid OID or data pointer.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -958,10 +969,10 @@ FUNCTION le_result_t SetMsdAdditionalData
  * Resets the optional additional data for MSD transmission.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -976,10 +987,10 @@ FUNCTION le_result_t ResetMsdAdditionalData
  * Sets the location of impact for Euro NCAP additional data.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -995,10 +1006,10 @@ FUNCTION le_result_t SetMsdEuroNCAPLocationOfImpact
  * Sets the rollover detected for Euro NCAP additional data.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -1014,10 +1025,10 @@ FUNCTION le_result_t SetMsdEuroNCAPRolloverDetected
  * Resets the rollover detected for Euro NCAP additional data.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -1032,10 +1043,10 @@ FUNCTION le_result_t ResetMsdEuroNCAPRolloverDetected
  * Sets the IIDeltaV for Euro NCAP additional data.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -1053,10 +1064,12 @@ FUNCTION le_result_t SetMsdEuroNCAPIIDeltaV
  * Sets the MSD timestamp as the specified value according to the specified eCall reference.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
- *      - LE_BUSY -- An eCall session is in progress.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BUSY -- An eCall session is in progress.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified. This API should be called
  *       before eCall session starts and the same timestamp should be consistently used within
@@ -1076,10 +1089,12 @@ FUNCTION le_result_t SetMsdTimeStamp
  * Resets the MSD timestamp to the system time according to the specified eCall reference.
  *
  * @return
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_OK -- Succeeded.
- *      - LE_DUPLICATE -- The MSD has already been imported.
- *      - LE_BUSY -- An eCall session is in progress.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_OK -- Succeeded.
+ * - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_BUSY -- An eCall session is in progress.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified. This API should be called
  *       before eCall session starts and the same timestamp should be consistently used within
@@ -1108,10 +1123,10 @@ FUNCTION le_result_t ResetMsdTimeStamp
  *          - eCall service restart during the redial procedure.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BAD_PARAMETER -- Bad eCall reference or invalid bit combination. Setting both
- *                            automaticActivation and testCall to true is invalid.
- *      - LE_DUPLICATE -- The MSD has already been imported.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid bit combination. Setting both automaticActivation
+ *   and testCall to true is invalid.
+ * - LE_DUPLICATE -- The MSD has already been imported.
  *
  * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
@@ -1128,9 +1143,9 @@ FUNCTION le_result_t SetMsdControlBits
  * is 255 bytes for private eCall and 140 bytes for other eCall.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_OVERFLOW -- The size of the MSD buffer is wrong.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid MSD pointer.
+ * - LE_OVERFLOW -- The size of the MSD buffer is wrong.
  *
  * @b NOTE: The process exits if an invalid eCall reference is passed.
  */
@@ -1146,11 +1161,11 @@ FUNCTION le_result_t ImportMsd
  * Exports the PDU MSD according to the specified eCall reference.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_OVERFLOW -- The size of the MSD buffer is wrong.
- *      - LE_NOT_FOUND -- The MSD is not found.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_OVERFLOW -- The size of the MSD buffer is wrong.
+ * - LE_NOT_FOUND -- The MSD isn't found.
+ * - LE_FAULT -- Failed.
  *
  * @b NOTE: The process exits if an invalid eCall reference is passed.
  */
@@ -1167,9 +1182,13 @@ FUNCTION le_result_t ExportMsd
  * (PSAP) when requested.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SendMsd
@@ -1184,11 +1203,14 @@ FUNCTION le_result_t SendMsd
  * eCall reference.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BUSY -- eCall session is already in progress.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BUSY -- eCall session is already in progress.
+ * - LE_BAD_PARAMETER -- The imported MSD exceeds the maximum length.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t StartAutomatic
@@ -1203,11 +1225,14 @@ FUNCTION le_result_t StartAutomatic
  * eCall reference.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BUSY -- eCall session is already in progress.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BUSY -- eCall session is already in progress.
+ * - LE_BAD_PARAMETER -- The imported MSD exceeds the maximum length.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t StartManual
@@ -1221,10 +1246,14 @@ FUNCTION le_result_t StartManual
  * set by taf_ecall_SetPsapNumber().
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BUSY -- eCall session is already in progress.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BUSY -- eCall session is already in progress.
+ * - LE_BAD_PARAMETER -- The imported MSD exceeds the maximum length.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t StartTest
@@ -1237,12 +1266,17 @@ FUNCTION le_result_t StartTest
  * Initiates a private eCall.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BUSY -- eCall session is already in progress.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
- *      - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BUSY -- eCall session is already in progress.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_UNSUPPORTED -- Private eCall isn't supported in this build.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: Currently, only SA525M platform are supported.
+ *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t StartPrivate
@@ -1261,10 +1295,14 @@ FUNCTION le_result_t StartPrivate
  *  Ends the ongoing eCall according to the specified eCall reference for test purpose.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_NOT_FOUND -- No call is associated with the eCall reference.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t End
@@ -1277,10 +1315,14 @@ FUNCTION le_result_t End
  *  Answers the incoming eCall according to the specified eCall reference.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_FAULT -- Failed.
- *      - LE_BAD_PARAMETER -- Bad eCall reference.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Bad eCall reference. Deprecated, no longer returned.
+ * - LE_NOT_FOUND -- No call is associated with the eCall reference.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Answer
@@ -1293,7 +1335,7 @@ FUNCTION le_result_t Answer
  *  Gets the currrent eCall state according to the specified eCall reference.
  *
  * @return
- *      - The current state of the specified eCall.
+ * - The current state of the specified eCall.
  *
  * @b NOTE: The process exits if an invalid eCall reference is passed.
  *
@@ -1317,7 +1359,7 @@ FUNCTION State GetState
  * Gets the current eCall type according to the specified eCall reference.
  *
  * @return
- *      - The current type of the specified eCall.
+ * - The current type of the specified eCall.
  *
  * @b NOTE: Passing a bad or null pointer to this function results in a fatal error and the function
  *       may not return.
@@ -1334,9 +1376,9 @@ FUNCTION  Type GetType
  * eCall reference.
  *
  * @return
- *      - The platform-specific termination code.
+ * - The platform-specific termination code.
  *
- * @b NOTE: The API is not supported in this platform.
+ * @b NOTE: The API isn't supported in this platform.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION int32 GetPlatformSpecificTerminationCode
@@ -1370,8 +1412,10 @@ FUNCTION TerminationReason GetTerminationReason
  * @b WARNING: This function doesn't modify the U/SIM content.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If the PSAP number is empty or too long (max TAF_SIM_PHONE_NUM_MAX_LEN digits), it's a
  *       fatal error and the function won't return.
@@ -1393,9 +1437,11 @@ FUNCTION TerminationReason GetTerminationReason
  * @b WARNING: This function doesn't read the U/SIM content.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed or taf_ecall_SetPsapNumber() has never been called before.
- *  - LE_BAD_PARAMETER -- The PSAP number is null.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- The PSAP number is null.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1411,8 +1457,11 @@ FUNCTION le_result_t GetPsapNumber
  * @b NOTE: If the FDN number is updated with a new number, ensure that the SIM card is refreshed.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t UseUSimNumbers
@@ -1426,9 +1475,11 @@ FUNCTION le_result_t UseUSimNumbers
  * by the NAD eCall deregistration time.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_BUSY -- An eCall session is in progress.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BUSY -- An eCall session is in progress.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1442,8 +1493,11 @@ FUNCTION le_result_t SetNadDeregistrationTime
  * Gets the eCall deregistration time of the NAD.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNadDeregistrationTime
@@ -1459,8 +1513,11 @@ FUNCTION le_result_t GetNadDeregistrationTime
  * the network this API can be used.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t TerminateRegistration
@@ -1474,9 +1531,11 @@ FUNCTION le_result_t TerminateRegistration
  * an ecall, then it will trigger an automatic call end when clear down fallback time out.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_BUSY -- An eCall session is in progress.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BUSY -- An eCall session is in progress.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1490,8 +1549,11 @@ FUNCTION le_result_t SetNadClearDownFallbackTime
  * Gets the eCall clear down fallback time of the NAD.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNadClearDownFallbackTime
@@ -1506,9 +1568,11 @@ FUNCTION le_result_t GetNadClearDownFallbackTime
  * automatically receive calls from the PSAP.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_BUSY -- An eCall session is in progress.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BUSY -- An eCall session is in progress.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1522,8 +1586,11 @@ FUNCTION le_result_t SetNadMinNetworkRegistrationTime
  * Gets the eCall minimum network registration time of the NAD.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNadMinNetworkRegistrationTime
@@ -1536,9 +1603,12 @@ FUNCTION le_result_t GetNadMinNetworkRegistrationTime
  * Gets the eCall HLAP timer state of the NAD.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
- *  - LE_BAD_PARAMETER -- The HLAP timer type is out of range
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- The HLAP timer type is out of range.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetHlapTimerState
@@ -1553,8 +1623,12 @@ FUNCTION le_result_t GetHlapTimerState
  * Queries the eCall in progress or not.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Bad eCall reference or null pointer.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t IsInProgress
@@ -1568,9 +1642,12 @@ FUNCTION le_result_t IsInProgress
  * Sets the number of dial attempts in case of call initiation failed for Europen regulatory eCall.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
- *  - LE_OVERFLOW -- The size of the dial attempt length is wrong.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_OVERFLOW -- The size of the dial attempt length is wrong.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetInitialDialAttempts
@@ -1584,10 +1661,13 @@ FUNCTION le_result_t SetInitialDialAttempts
  * regulatory eCall.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
- *  - LE_BAD_PARAMETER -- Invalid parameters.
- *  - LE_OVERFLOW -- The size of the dial interval length is wrong.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OVERFLOW -- The size of the dial interval length is wrong.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetInitialDialIntervalBetweenDialAttempts
@@ -1602,9 +1682,9 @@ FUNCTION le_result_t SetInitialDialIntervalBetweenDialAttempts
  * termination.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_FAULT -- Failed.
- *  - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
  *
  * @b NOTE: Passing a bad or null pointer to this function results in a fatal error and the function
  *       may not return.

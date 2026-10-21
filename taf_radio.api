@@ -2384,7 +2384,8 @@ EVENT ServiceStatusChange
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2403,7 +2404,8 @@ FUNCTION le_result_t SetRadioPower
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2422,7 +2424,8 @@ FUNCTION le_result_t GetRadioPower
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2441,7 +2444,8 @@ FUNCTION le_result_t SetAutomaticRegisterMode
  *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2475,7 +2479,8 @@ FUNCTION SetManualRegisterModeAsync
  *  - LE_OUT_OF_RANGE -- Buffer size too small.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2508,7 +2513,8 @@ FUNCTION int32 GetPlatformSpecificRegistrationErrorCode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2527,7 +2533,8 @@ FUNCTION le_result_t GetBandCapabilities
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2546,7 +2553,8 @@ FUNCTION le_result_t GetLteBandCapabilities
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2565,7 +2573,8 @@ FUNCTION le_result_t SetBandPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2584,7 +2593,8 @@ FUNCTION le_result_t GetBandPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2603,7 +2613,8 @@ FUNCTION le_result_t SetLteBandPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2623,7 +2634,8 @@ FUNCTION le_result_t GetLteBandPreferences
  *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2646,7 +2658,8 @@ FUNCTION le_result_t AddPreferredOperator
  *  - LE_NOT_FOUND -- Preferred operator not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2665,8 +2678,6 @@ FUNCTION le_result_t RemovePreferredOperator
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Preferred operator not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeletePreferredOperatorsList
@@ -2727,8 +2738,6 @@ FUNCTION PreferredOperator GetNextPreferredOperator
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_OUT_OF_RANGE -- Buffer size too small.
  *  - LE_NOT_FOUND -- Preferred operator not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPreferredOperatorDetails
@@ -2748,7 +2757,8 @@ FUNCTION le_result_t GetPreferredOperatorDetails
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2767,7 +2777,8 @@ FUNCTION le_result_t GetRadioAccessTechInUse
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2786,7 +2797,8 @@ FUNCTION le_result_t SetRatPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2805,7 +2817,8 @@ FUNCTION le_result_t GetRatPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2824,7 +2837,8 @@ FUNCTION le_result_t GetNetRegState
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2843,7 +2857,8 @@ FUNCTION le_result_t GetPacketSwitchedState
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2862,7 +2877,8 @@ FUNCTION le_result_t GetServiceDomain
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2881,7 +2897,8 @@ FUNCTION le_result_t SetServiceDomainPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2900,7 +2917,8 @@ FUNCTION le_result_t GetServiceDomainPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2921,7 +2939,8 @@ FUNCTION le_result_t SetSignalStrengthIndThresholds
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2941,7 +2960,8 @@ FUNCTION le_result_t SetSignalStrengthIndDelta
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2973,8 +2993,6 @@ FUNCTION Metrics MeasureSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Preferred operator not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteSignalMetrics
@@ -3003,8 +3021,6 @@ FUNCTION RatBitMask GetRatOfSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @deprecated The parameter @ber is deprecated.
  *
@@ -3027,8 +3043,6 @@ FUNCTION le_result_t GetGsmSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_UNAVAILABLE -- UMTS unavailable.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @deprecated The parameter @ber is deprecated.
  *
@@ -3053,8 +3067,6 @@ FUNCTION le_result_t GetUmtsSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If LTE signal metrics are unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -3078,8 +3090,6 @@ FUNCTION le_result_t GetLteSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @deprecated This API is scheduled to be removed in the future.
  *
@@ -3104,8 +3114,6 @@ FUNCTION le_result_t GetCdmaSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If NR5G signal metrics are unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -3270,7 +3278,8 @@ FUNCTION uint32 GetPhysicalServingNrCellId
  *  - LE_NOT_FOUND -- Not a GSM serving cell.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3305,7 +3314,8 @@ FUNCTION uint16 GetServingCellScramblingCode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3327,7 +3337,8 @@ FUNCTION le_result_t GetCurrentNetworkName
  *  - LE_UNSUPPORTED -- Unsupported RAT.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3400,8 +3411,6 @@ FUNCTION ScanInformation GetNextCellularNetworkScan
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteCellularNetworkScan
@@ -3417,8 +3426,6 @@ FUNCTION le_result_t DeleteCellularNetworkScan
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetCellularNetworkMccMnc
@@ -3436,8 +3443,6 @@ FUNCTION le_result_t GetCellularNetworkMccMnc
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetCellularNetworkName
@@ -3582,8 +3587,6 @@ FUNCTION PciScanInformation GetNextPciScanInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeletePciNetworkScan
@@ -3652,8 +3655,6 @@ FUNCTION uint32 GetPciScanGlobalCellId
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- PLMN information reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPciScanMccMnc
@@ -3685,8 +3686,6 @@ FUNCTION NeighborCells GetNeighborCellsInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Neighbor cells reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteNeighborCellsInfo
@@ -3803,8 +3802,6 @@ FUNCTION uint32 GetPhysicalNeighborNrCellId
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Neighbor cells reference not found.
  *  - LE_FAULT -- Not a GSM cell.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNeighborCellGsmBsic
@@ -3837,7 +3834,8 @@ FUNCTION NetStatus GetNetStatus
  *  - LE_NOT_FOUND -- Network status reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3857,7 +3855,8 @@ FUNCTION le_result_t GetRatSvcStatus
  *  - LE_NOT_FOUND -- Network status reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3890,7 +3889,8 @@ FUNCTION Ims GetIms
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3911,7 +3911,8 @@ FUNCTION le_result_t GetImsRegStatus
  *  - LE_UNSUPPORTED -- Unsupported IMS service type.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3932,7 +3933,8 @@ FUNCTION le_result_t GetImsSvcStatus
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3951,7 +3953,8 @@ FUNCTION le_result_t GetImsPdpError
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3972,7 +3975,8 @@ FUNCTION le_result_t SetImsSvcCfg
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3993,7 +3997,8 @@ FUNCTION le_result_t GetImsSvcCfg
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4013,7 +4018,8 @@ FUNCTION le_result_t SetImsUserAgent
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4030,7 +4036,8 @@ FUNCTION le_result_t GetImsUserAgent
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4049,7 +4056,8 @@ FUNCTION le_result_t GetNrDualConnectivityStatus
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4068,7 +4076,8 @@ FUNCTION le_result_t GetCurrentNetworkLongName
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4087,7 +4096,8 @@ FUNCTION le_result_t GetHardwareSimConfig
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4106,8 +4116,6 @@ FUNCTION le_result_t GetHardwareSimRatCapabilities
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (invalid phone ID).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 
 //--------------------------------------------------------------------------------------------------
@@ -4126,8 +4134,6 @@ FUNCTION le_result_t SetSignalStrengthIndHysteresis
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (invalid phone ID).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 
 //--------------------------------------------------------------------------------------------------
@@ -4147,7 +4153,8 @@ FUNCTION le_result_t SetSignalStrengthIndHysteresisTimer
  *  - LE_NOT_FOUND -- Not a GSM serving cell.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: Only applicable for GSM.
@@ -4170,7 +4177,8 @@ FUNCTION le_result_t GetServingCellArfcn
  *  - LE_UNSUPPORTED -- Not a UMTS/TDSCDMA serving cell.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: Only applicable for UMTS/TDSCDMA.
@@ -4191,7 +4199,8 @@ FUNCTION le_result_t GetServingCellUarfcn
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4210,7 +4219,8 @@ FUNCTION le_result_t SetOperatingMode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4229,7 +4239,8 @@ FUNCTION le_result_t GetOperatingMode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @note Only applicable for GSM/WCDMA/TDSCDMA.
@@ -4250,7 +4261,8 @@ FUNCTION le_result_t GetServingCellRoutingAreaCode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: Only applicable for GSM/WCDMA/TDSCDMA.
@@ -4272,7 +4284,8 @@ FUNCTION le_result_t GetServingCellBandInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4292,7 +4305,8 @@ FUNCTION le_result_t GetServingCellLteBandInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4312,7 +4326,8 @@ FUNCTION le_result_t GetServingCellNrBandInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4338,7 +4353,8 @@ FUNCTION le_result_t GetNrIconType
  *  - LE_UNSUPPORTED -- Unsupported RAT (only LTE is supported).
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4357,8 +4373,6 @@ FUNCTION le_result_t GetCAInformation
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null reference).
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteCAInformation
@@ -4374,8 +4388,6 @@ FUNCTION le_result_t DeleteCAInformation
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null pointer).
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAStatus
@@ -4393,7 +4405,8 @@ FUNCTION le_result_t GetLteCAStatus
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed to get data available system status.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4410,8 +4423,6 @@ FUNCTION le_result_t GetConnStatus
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null reference or reference not found in map).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteConnStatus
@@ -4426,8 +4437,6 @@ FUNCTION le_result_t DeleteConnStatus
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (reference not found in map).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetEndcConnectionStatus
@@ -4446,8 +4455,6 @@ FUNCTION le_result_t GetEndcConnectionStatus
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellPci
@@ -4466,8 +4473,6 @@ FUNCTION le_result_t GetLteCAPCellPci
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellFreq
@@ -4486,8 +4491,6 @@ FUNCTION le_result_t GetLteCAPCellFreq
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellDlBandwidth
@@ -4506,8 +4509,6 @@ FUNCTION le_result_t GetLteCAPCellDlBandwidth
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellBand
@@ -4526,8 +4527,6 @@ FUNCTION le_result_t GetLteCAPCellBand
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellCount
@@ -4548,8 +4547,6 @@ FUNCTION le_result_t GetLteCASCellCount
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellPci
@@ -4570,8 +4567,6 @@ FUNCTION le_result_t GetLteCASCellPci
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellFreq
@@ -4592,8 +4587,6 @@ FUNCTION le_result_t GetLteCASCellFreq
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellDlBandwidth
@@ -4614,8 +4607,6 @@ FUNCTION le_result_t GetLteCASCellDlBandwidth
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellBand
@@ -4636,8 +4627,6 @@ FUNCTION le_result_t GetLteCASCellBand
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellState
@@ -4658,8 +4647,6 @@ FUNCTION le_result_t GetLteCASCellState
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellIndex
@@ -4681,8 +4668,6 @@ FUNCTION le_result_t GetLteCASCellIndex
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellUlConfigured
@@ -4702,8 +4687,6 @@ FUNCTION le_result_t GetLteCASCellUlConfigured
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If GSM signal strength in dBm is unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -4725,8 +4708,6 @@ FUNCTION le_result_t GetGsmSignalMetricsSs
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If WCDMA Ec/Io is unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -4748,8 +4729,6 @@ FUNCTION le_result_t GetUmtsSignalMetricsEcio
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If LTE RSSI is unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.

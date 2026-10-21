@@ -136,7 +136,7 @@
 
     // UCS-2 code units for the text with Unicode code points:
     // U+8FD9 U+662F U+4E00 U+6761 U+6D4B U+8BD5 U+6D88 U+606F
-    // Hex literal case is not significant: 0x8FD9 and 0x8fd9 are the same value.
+    // Hex literal case isn't significant: 0x8FD9 and 0x8fd9 are the same value.
     uint16_t ucs2Msg[] =
     {
         0x8FD9, 0x662F, 0x4E00, 0x6761,
@@ -566,6 +566,9 @@ FUNCTION Msg GetFirst
  *
  * @return
  * The next message reference from the message list.
+ *
+ * @b NOTE: If the caller passes an invalid list reference to this function, it's a fatal
+ *       error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION Msg GetNext
@@ -630,9 +633,12 @@ FUNCTION Msg Create
  *
  * @return
  * - LE_BAD_PARAMETER -- Invalid input.
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Failed.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference or a destination number that's
+ *       too long, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetDestination
@@ -647,9 +653,13 @@ FUNCTION le_result_t SetDestination
  *
  * @return
  * - LE_BAD_PARAMETER -- Invalid input.
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Failed.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_NOT_PERMITTED -- Message isn't a TX message.
+ * - LE_FAULT -- Failed. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference to this function, it's a fatal
+ *       error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetText
@@ -663,10 +673,15 @@ FUNCTION le_result_t SetText
  * Sets the message's binary content.
  *
  * @return
- * - LE_BAD_PARAMETER --  Invalid input.
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid input.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_NOT_PERMITTED -- Message isn't a TX message.
+ * - LE_FAULT -- Failed. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or content longer
+ *       than the maximum size to this function, it's a fatal error and the client will be
+ *       killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetBinary
@@ -704,9 +719,14 @@ FUNCTION le_result_t SetBinary
  *
  * @return
  * - LE_BAD_PARAMETER -- Invalid input.
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Failed.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_NOT_PERMITTED -- Message isn't a TX message.
+ * - LE_FAULT -- Failed. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or content longer
+ *       than the maximum size to this function, it's a fatal error and the client will be
+ *       killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetUCS2
@@ -721,9 +741,14 @@ FUNCTION le_result_t SetUCS2
  * Sets the message's PDU format.
  * @return
  * - LE_BAD_PARAMETER -- Invalid input.
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Failed.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_NOT_PERMITTED -- Message isn't a TX message.
+ * - LE_FAULT -- Failed. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or content longer
+ *       than the maximum size to this function, it's a fatal error and the client will be
+ *       killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetPDU
@@ -738,8 +763,11 @@ FUNCTION le_result_t SetPDU
  *
  * @return
  * - LE_BAD_PARAMETER -- Invalid input.
- * - LE_NOT_FOUND -- Invalid message.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference to this function, it's a fatal
+ *       error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetCallback
@@ -750,11 +778,15 @@ FUNCTION le_result_t SetCallback
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Sets the phone ID function for the message; phone ID must be 1 or 2 (for DSDA use case).
+ * Sets the phone ID for the message. Phone IDs 1 and 2 are supported for DSDA use cases.
+ * Any other phone ID selects the default phone ID.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference to this function, it's a fatal
+ *       error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetPhoneId
@@ -779,10 +811,13 @@ FUNCTION Delete
  * Gets the message's phone ID (only for the messages stored in the SIM or created by the client).
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_NOT_PERMITTED -- Invalid message type.
- * - LE_BAD_PARAMETER -- Invalid phone ID pointer.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_NOT_PERMITTED -- Message is stored in HLOS. Deprecated, no longer returned.
+ * - LE_BAD_PARAMETER -- Invalid phone ID pointer. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or a message
+ *       stored in HLOS to this function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPhoneId
@@ -796,11 +831,14 @@ FUNCTION le_result_t GetPhoneId
  * Gets the message sender's phone number.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_NOT_PERMITTED -- Invalid message type.
- * - LE_FAULT -- Invalid input string.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_NOT_PERMITTED -- Invalid message type. Deprecated, no longer returned.
+ * - LE_FAULT -- Invalid input string. Deprecated, no longer returned.
  * - LE_OVERFLOW -- String overflow.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or a non-RX
+ *       message to this function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetSenderTel
@@ -814,10 +852,14 @@ FUNCTION le_result_t GetSenderTel
  * Gets the message's text.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Invalid input string.
- * - LE_OVERFLOW -- String overflow.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_FAULT -- Invalid input string. Deprecated, no longer returned.
+ * - LE_OVERFLOW -- String overflow. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or a buffer
+ *       smaller than the text length to this function, it's a fatal error and the client
+ *       will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetText
@@ -831,10 +873,14 @@ FUNCTION le_result_t GetText
  * Gets the message's binary data.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Invalid input string.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_FAULT -- Invalid output buffer, or the message isn't in binary format. Deprecated, no
+ *   longer returned.
  * - LE_OVERFLOW -- String overflow.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or a message not
+ *       in binary format to this function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetBinary
@@ -871,10 +917,14 @@ FUNCTION le_result_t GetBinary
  *                   reference the same uint16 value.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Invalid input string.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_FAULT -- Invalid output buffer, or the message isn't in UCS2 format. Deprecated, no longer
+ *   returned.
  * - LE_OVERFLOW -- String overflow.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or a message not
+ *       in UCS2 format to this function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetUCS2
@@ -889,10 +939,14 @@ FUNCTION le_result_t GetUCS2
  * Gets the message's PDU data.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Invalid input string.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_FAULT -- Invalid output buffer, or the message isn't an RX message. Deprecated, no longer
+ *   returned.
  * - LE_OVERFLOW -- String overflow.
  * - LE_OK -- Succeeded.
+ *
+ * @b NOTE: If the caller passes an invalid message reference, a null pointer, or a non-RX
+ *       message to this function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPDU
@@ -903,13 +957,8 @@ FUNCTION le_result_t GetPDU
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the message's PDU length.
- *
- * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_FAULT -- Invalid input string.
- * - LE_OVERFLOW -- String overflow.
- * - LE_OK -- Succeeded.
+ * Gets the message's PDU length. Returns zero when PDU data isn't ready. An invalid message
+ * reference or a non-RX message is treated as a client error and the client is terminated.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION size GetPDULen
@@ -949,6 +998,9 @@ FUNCTION Format GetFormat
  *
  * @return
  * The message's text length.
+ *
+ * @b NOTE: If the caller passes an invalid message reference to this function, it's a fatal
+ *       error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION size GetUserdataLen
@@ -961,10 +1013,18 @@ FUNCTION size GetUserdataLen
  * Sends an SMS synchronously.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
  * - LE_BAD_PARAMETER -- Invalid phone ID.
  * - LE_FORMAT_ERROR -- Failed to encode message.
+ * - LE_NO_MEMORY -- Failed to allocate memory for send status.
+ * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: If the caller passes an invalid message reference to this function, it's a fatal
+ *       error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Send
@@ -977,10 +1037,17 @@ FUNCTION le_result_t Send
  * Sends an SMS asynchronously.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
- * - LE_BAD_PARAMETER -- Invalid phone ID.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
+ * - LE_BAD_PARAMETER -- Invalid phone ID, handler, or PDU length.
  * - LE_FORMAT_ERROR -- Failed to encode message.
+ * - LE_OUT_OF_RANGE -- PDU length exceeds the maximum size.
+ * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: If the caller passes an invalid message reference to this function, it's a fatal
+ *       error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SendAsync
@@ -994,10 +1061,17 @@ FUNCTION le_result_t SendAsync
  * Deletes a message from storage.
  *
  * @return
- * - LE_NOT_FOUND -- Invalid message.
+ * - LE_NOT_FOUND -- Invalid message. Deprecated, no longer returned.
  * - LE_BAD_PARAMETER -- Invalid storage.
  * - LE_FAULT -- Failed.
+ * - LE_BUSY -- The HLOS message is locked.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: If the caller passes an invalid message reference or a message with unknown storage
+ *       to this function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteFromStorage
@@ -1012,9 +1086,16 @@ FUNCTION le_result_t DeleteFromStorage
  * @b NOTE: In the case of HLOS storage, this API only deletes unlocked messages.
  *
  * @return
- * - LE_BAD_PARAMETER -- Invalid storage.
- * - LE_FAULT: Failed.
+ * - LE_BAD_PARAMETER -- Invalid storage. Deprecated, no longer returned.
+ * - LE_FAULT -- Failed.
+ * - LE_BUSY -- A locked HLOS message can't be deleted.
+ * - LE_UNSUPPORTED -- The message list can't be created or no message is stored.
  * - LE_OK -- Succeeded.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: If the caller passes TAF_SMS_STORAGE_UNKNOWN to this function, it's a fatal error
+ *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteAllFromStorage
@@ -1050,7 +1131,8 @@ FUNCTION MarkUnread
  * - LE_NOT_FOUND -- Invalid message.
  * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
- * - LE_NOT_PERMITTED -- Message is locked or is not stored in HLOS.
+ * - LE_NOT_PERMITTED -- Message is locked or isn't stored in HLOS.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t LockFromStorage
@@ -1066,7 +1148,8 @@ FUNCTION le_result_t LockFromStorage
  * - LE_NOT_FOUND -- Invalid message.
  * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
- * - LE_NOT_PERMITTED -- Message is not locked or is not stored in HLOS.
+ * - LE_NOT_PERMITTED -- Message isn't locked or isn't stored in HLOS.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t UnlockFromStorage
@@ -1080,10 +1163,11 @@ FUNCTION le_result_t UnlockFromStorage
  *
  * @return
  * - LE_NOT_FOUND -- Invalid message.
+ * - LE_BAD_PARAMETER -- The message storage entry is invalid or missing.
  * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
- * - LE_NOT_PERMITTED -- Message is not stored in HLOS.
- * - LE_UNAVAILABLE -- Encryption service is not available.
+ * - LE_NOT_PERMITTED -- Message isn't stored in HLOS.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t EncryptFromStorage
@@ -1096,11 +1180,15 @@ FUNCTION le_result_t EncryptFromStorage
  * Gets the SMS center address for the specified phone ID.
  *
  * @return
- * - LE_OVERFLOW -- Input buffer len is not enough.
  * - LE_FAULT -- Internal error.
- * - LE_TIMEOUT -- Timeout occurred.
- * - LE_BAD_PARAMETER -- Invalid input.
+ * - LE_BAD_PARAMETER -- Invalid input. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
+ *       client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetSmsCenterAddress
@@ -1114,10 +1202,13 @@ FUNCTION le_result_t GetSmsCenterAddress
  * Sets the SMS center address for the specified phone ID.
  *
  * @return
- * - LE_OVERFLOW -- Input buffer len is not enough.
  * - LE_FAULT -- Internal error.
- * - LE_TIMEOUT -- Timeout occurred.
+ * - LE_BAD_PARAMETER -- Invalid input.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetSmsCenterAddress
@@ -1132,10 +1223,12 @@ FUNCTION le_result_t SetSmsCenterAddress
  *
  * @return
  * - LE_FAULT -- Failed.
- * - LE_TIMEOUT -- Timeout occurred.
- * - LE_UNSUPPORTED -- Input storage is not suppported.
- * - LE_BAD_PARAMETER -- Invalid input.
+ * - LE_UNSUPPORTED -- Input storage isn't suppported.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetPreferredStorage
@@ -1149,8 +1242,14 @@ FUNCTION le_result_t SetPreferredStorage
  *
  * @return
  * - LE_FAULT -- Failed.
- * - LE_TIMEOUT -- Timeout occurred.
+ * - LE_BAD_PARAMETER -- Invalid output pointer. Deprecated, no longer returned.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
+ *       client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPreferredStorage
@@ -1165,6 +1264,10 @@ FUNCTION le_result_t GetPreferredStorage
  * @return
  * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SendPduMsg
@@ -1180,6 +1283,10 @@ FUNCTION le_result_t SendPduMsg
  * @return
  * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SendPduMsgEx
@@ -1194,9 +1301,12 @@ FUNCTION le_result_t SendPduMsgEx
  * Activates cell broadcast for the specified phone ID.
  *
  * @return
- * - LE_TIMEOUT -- Timeout occurred.
  * - LE_FAULT -- Failed.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t ActivateCellBroadcast
@@ -1210,8 +1320,11 @@ FUNCTION le_result_t ActivateCellBroadcast
  *
  * @return
  * - LE_FAULT -- Failed.
- * - LE_TIMEOUT -- Timeout occurred.
  * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeactivateCellBroadcast
@@ -1225,9 +1338,12 @@ FUNCTION le_result_t DeactivateCellBroadcast
  *
  * @return
  * - LE_BAD_PARAMETER -- Invalid input.
- * - LE_TIMEOUT -- Timeout occurred.
  * - LE_FAULT -- Internal error.
- * - LE_OK -- Succceeded.
+ * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t AddCellBroadcastIds
@@ -1243,9 +1359,12 @@ FUNCTION le_result_t AddCellBroadcastIds
  *
  * @return
  * - LE_BAD_PARAMETER -- Invalid input.
- * - LE_TIMEOUT -- Timeout occurred.
  * - LE_FAULT -- Internal error.
- * - LE_OK -- Succceeded.
+ * - LE_OK -- Succeeded.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t RemoveCellBroadcastIds

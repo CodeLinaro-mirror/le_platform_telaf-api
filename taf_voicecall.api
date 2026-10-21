@@ -231,8 +231,10 @@ EVENT State
  * Starts a call according to a specified phone number and slot ID.
  *
  * @return
- * - Reference to the voice call.
- * - NULL if the voice call can not be processed.
+ * - Reference to the voice call. The reference is also returned when the dial request is
+ *   rejected by the underlying chipset (including not implemented or unsupported); in that
+ *   case TAF_VOICECALL_EVENT_RESOURCE_BUSY is reported through the state handler.
+ * - NULL if the voice call can't be processed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION Call Start
@@ -248,7 +250,12 @@ FUNCTION Call Start
  *
  * @return
  * - LE_OK -- Succeeded.
- * - Others -- Failed.
+ * - LE_NOT_FOUND -- The call reference is invalid.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t End
@@ -262,7 +269,8 @@ FUNCTION le_result_t End
  *
  * @return
  * - LE_OK -- Succeeded.
- * - Others -- Failed.
+ * - LE_NOT_FOUND -- The call reference is invalid.
+ * - LE_FAULT -- The call isn't in the ended state or is still in progress.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Delete
@@ -282,7 +290,14 @@ FUNCTION le_result_t Delete
  *
  * @return
  * - LE_OK -- Succeeded.
- * - Others -- Failed.
+ * - LE_NOT_FOUND -- The call reference is invalid, the call isn't bound to this client, or the
+ *   call isn't found by the underlying chipset.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_DUPLICATE -- The call is already in the requested state.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Answer
@@ -297,7 +312,8 @@ FUNCTION le_result_t Answer
  *
  * @return
  * - LE_OK -- Succeeded.
- * - Others -- Failed.
+ * - LE_NOT_FOUND -- The call reference is invalid.
+ * - LE_FAULT -- The call isn't in the ended state or is still in progress.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetEndCause
@@ -312,7 +328,13 @@ FUNCTION le_result_t GetEndCause
  *
  * @return
  * - LE_OK -- Succeeded.
- * - Others -- Failed.
+ * - LE_NOT_FOUND -- The call reference is invalid, or the call isn't found by the underlying
+ *   chipset.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Hold
@@ -326,7 +348,14 @@ FUNCTION le_result_t Hold
  *
  * @return
  * - LE_OK -- Succeeded.
- * - Others -- Failed.
+ * - LE_NOT_FOUND -- The call reference is invalid, or the call isn't found by the underlying
+ *   chipset.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_DUPLICATE -- The call is already in the requested state.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Resume
@@ -341,7 +370,14 @@ FUNCTION le_result_t Resume
  *
  * @return
  * - LE_OK -- Succeeded.
- * - Others -- Failed.
+ * - LE_NOT_FOUND -- The call reference is invalid, or the call isn't found by the underlying
+ *   chipset.
+ * - LE_TIMEOUT -- Timed out waiting for the response from the underlying chipset.
+ * - LE_DUPLICATE -- The call is already in the requested state.
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Swap

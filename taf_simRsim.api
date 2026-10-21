@@ -163,7 +163,7 @@
  *    - The remote SIM service has to be supported by the modem to be used: check your platform
  *      documentation.
  *    - The remote SIM card should be selected in order to use the remote SIM service.
- *    - As runtime switch is not currently supported, the switch between local and remote SIM card
+ *    - As runtime switch isn't currently supported, the switch between local and remote SIM card
  *      requires a platform reset to take effect.
  *
  * <HR>
@@ -205,6 +205,15 @@ HANDLER MessageHandler
  * @param[in] messageId  Message ID.
  * @param[in] result     Result.
  * @param[in] contextPtr Context pointer.
+ *
+ * The result passed to the callback is one of:
+ * - LE_OK -- The message was processed successfully.
+ * - LE_FAULT -- The message was received in an invalid state or has an invalid value.
+ * - LE_FORMAT_ERROR -- The message format is invalid.
+ * - LE_UNSUPPORTED -- The SAP message isn't supported.
+ * - LE_BAD_PARAMETER -- Unknown SAP message ID.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //-------------------------------------------------------------------------------------------------
 HANDLER CallbackHandler
@@ -229,7 +238,9 @@ EVENT Message
  *
  * @return
  * - LE_OK -- Successfully sent the message.
- * - LE_BAD_PARAMETER -- Length of the message is too long.
+ * - LE_BAD_PARAMETER -- Length of the message is too long. Deprecated, no longer returned.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------

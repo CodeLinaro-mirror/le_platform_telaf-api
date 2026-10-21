@@ -67,7 +67,7 @@
  * SIM and after this taf_sim_GetSelectedCard() will return the newly selected card, not necessarily
  * the one previously set by taf_sim_SelectCard().
  *
- * @b NOTE: The SIM selection is not power off persistent. This function needs to be called at each start-up.
+ * @b NOTE: The SIM selection isn't power off persistent. This function needs to be called at each start-up.
  *
  * @b NOTE: It's highly recommended to wait for a TelAF SIM handler notification after selecting a new SIM
  *          before calling TelAF SIM API functions.
@@ -161,12 +161,12 @@
  * - @ref taf_sim_GetState() -- Retrieves the following SIM states.
  *
  *     - @ref TAF_SIM_PRESENT       -- SIM card is present and locked. This is same as TAF_SIM_INSERTED.
- *     - @ref TAF_SIM_ABSENT        -- SIM card is not present, for example, not inserted.
+ *     - @ref TAF_SIM_ABSENT        -- SIM card isn't present, for example, not inserted.
  *     - @ref TAF_SIM_READY         -- SIM card is present and unlocked.
  *     - @ref TAF_SIM_BLOCKED       -- SIM card is blocked and can't be used unless it's unlocked it. Not supported.
  *     - @ref TAF_SIM_BUSY          -- SIM card is busy, for example, it's getting activated, getting unlocked, etc. Not supported.
  *     - @ref TAF_SIM_POWER_DOWN    -- SIM card is powered OFF. Not supported.
- *     - @ref TAF_SIM_STATE_UNKNOWN -- Unknown SIM state; can occur when the state is not determined.
+ *     - @ref TAF_SIM_STATE_UNKNOWN -- Unknown SIM state; can occur when the state isn't determined.
  *     - @ref TAF_SIM_RESTRICTED    -- SIM card is present but not usable due to carrier restrictions.
  *     - @ref TAF_SIM_ERROR         -- SIM card has error; either card is removed or not readable or illegal.
  *
@@ -176,7 +176,7 @@
  * The handler must follow the below prototype:
  * typedef void(*taf_sim_NewStateHandlerFunc_t)(@ref taf_sim_Id_t simId, @ref taf_sim_States_t simState);
  *
- * When the SIM's state change is notified, the handler function is invoked.
+ * When the SIM's state change isn'tified, the handler function is invoked.
  *
  * @b WARNING: If the input *taf_sim_NewStateHandlerFunc_t is null then this function will kill the
  *             calling client.
@@ -368,7 +368,7 @@ ENUM States
     READY,                     ///< SIM card is present and ready to use.
     BLOCKED,                   ///< SIM card is blocked and can't be used unless it's unlocked. Not supported.
     BUSY,                      ///< SIM card is busy, for example, it's getting activated, getting unlocked, etc. Not supported.
-    POWER_DOWN,                ///< SIM card is powered OFF. Currently this is not supported.
+    POWER_DOWN,                ///< SIM card is powered OFF. Currently this isn't supported.
     STATE_UNKNOWN,             ///< SIM card state is unknown.
     RESTRICTED,                ///< SIM card is present but not usable due to carrier restrictions.
     ERROR                      ///< SIM card has error; either card is removed or not readable or illegal.
@@ -531,8 +531,10 @@ EVENT RefreshChange
  * Creates refresh session.
  *
  * @return
- * - LE_FAULT            Failed.
- * - LE_OK               Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid output reference.
+ * - LE_BUSY -- A refresh transaction is active.
+ * - LE_OK -- Succeeded.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -547,8 +549,10 @@ FUNCTION le_result_t CreateSession
  * Sets the files to be registered for the refresh notifications.
  *
  * @return
- * - LE_FAULT            Failed.
- * - LE_OK               Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid session or file list parameters.
+ * - LE_BUSY -- A refresh transaction is active.
+ * - LE_OK -- Succeeded.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -563,8 +567,9 @@ FUNCTION le_result_t SetRefreshRegisterFiles
  * Sets refresh mode.
  *
  * @return
- * - LE_FAULT            Failed.
- * - LE_OK               Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BUSY -- A refresh transaction is active.
+ * - LE_OK -- Succeeded.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -579,8 +584,11 @@ FUNCTION le_result_t SetRefreshMode
  * Sets refresh allow or disallow.
  *
  * @return
- * - LE_FAULT            Failed.
- * - LE_OK               Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BUSY -- A refresh transaction is active.
+ * - LE_OK -- Succeeded.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -688,10 +696,13 @@ FUNCTION bool IsReady
  * Retrieves the SIM's ICCID.
  *
  * @return
- * - LE_OK                  ICCID was read successfully.
- * - LE_OVERFLOW            Buffer size is too small.
- * - LE_BAD_PARAMETER       Invalid parameters.
- * - LE_NOT_FOUND           Wrong SIM card to operate on.
+ * - LE_OK -- ICCID was read successfully.
+ * - LE_OVERFLOW -- Buffer size is too small.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -706,10 +717,13 @@ FUNCTION le_result_t GetICCID
  * Retrieves the IMSI for the SIM.
  *
  * @return
- * - LE_OVERFLOW         Buffer size is too small.
- * - LE_BAD_PARAMETER    Invalid parameters.
- * - LE_NOT_FOUND        Wrong SIM card to operate on.
- * - LE_OK               IMSI retrieved successfully.
+ * - LE_OVERFLOW -- Buffer size is too small.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- IMSI retrieved successfully.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -724,10 +738,13 @@ FUNCTION le_result_t GetIMSI
  * Retrieves the name of the carrier on which this subscription is made.
  *
  * @return
- * - LE_OVERFLOW         Buffer size is too small.
- * - LE_NOT_FOUND        Wrong SIM card to operate on.
- * - LE_BAD_PARAMETER    Invalid parameters.
- * - LE_OK               Carrier name retrieved successfully.
+ * - LE_OVERFLOW -- Buffer size is too small.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OK -- Carrier name retrieved successfully.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -742,10 +759,13 @@ FUNCTION le_result_t GetHomeNetworkOperator
  * Retrieves the phone number for the SIM subscription.
  *
  * @return
- * - LE_OVERFLOW         Buffer size is too small.
- * - LE_BAD_PARAMETER    Invalid parameters.
- * - LE_NOT_FOUND        Wrong SIM card to operate on.
- * - LE_OK               Phone number retrieved successfully.
+ * - LE_OVERFLOW -- Buffer size is too small.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Phone number retrieved successfully.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -760,10 +780,13 @@ FUNCTION le_result_t GetSubscriberPhoneNumber
  * Retrieves the Moblie network code(MNC) and Mobile country code(MCC) of the carrier to which the phone is connected.
  *
  * @return
- * - LE_OVERFLOW         Buffer size is too small.
- * - LE_NOT_FOUND        Wrong SIM card to operate on.
- * - LE_BAD_PARAMETER    Invalid parameters.
- * - LE_OK               Phone number retrieved successfully.
+ * - LE_OVERFLOW -- Buffer size is too small. Deprecated, use LE_FAULT instead.
+ * - LE_FAULT -- Failed.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OK -- Phone number retrieved successfully.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -790,8 +813,10 @@ FUNCTION Id GetSelectedCard
  * Selects a SIM.
  *
  * @return
- * - LE_FAULT            Failed to select SIM card.
- * - LE_OK               SIM card selected successfully.
+ * - LE_FAULT -- Failed to select SIM card.
+ * - LE_OK -- SIM card selected successfully.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -805,11 +830,13 @@ FUNCTION le_result_t SelectCard
  * Unlocks the Sim card for an app by entering PIN1/PIN2.
  *
  * @return
- * - LE_BAD_PARAMETER   Invalid parameters.
- * - LE_UNDERFLOW       PIN code length is too short (minimum 4 digits).
- * - LE_NOT_FOUND       Wrong SIM card to operate on.
- * - LE_FAULT           Failed to send unlock SIM card by PIN request.
- * - LE_OK              Successfully sent unlock SIM by password request.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_UNDERFLOW -- PIN code length is too short (minimum 4 digits).
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed to send unlock SIM card by PIN request.
+ * - LE_OK -- Successfully sent unlock SIM by password request.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -824,11 +851,14 @@ FUNCTION le_result_t EnterPIN
 /**
  * Changes the PIN1/PIN2.
  *
- * @return LE_BAD_PARAMETER   Invalid SIM slot ID.
- * @return LE_UNDERFLOW       PIN code length is too short (minimum 4 digits).
- * @return LE_NOT_FOUND       Wrong SIM card to operate on.
- * @return LE_FAULT           Failed to send change password for lock SIM card request.
- * @return LE_OK              Successfully sent change SIM lock password request.
+ * @return
+ * - LE_BAD_PARAMETER -- Invalid SIM slot ID.
+ * - LE_UNDERFLOW -- PIN code length is too short (minimum 4 digits).
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed to send change password for lock SIM card request.
+ * - LE_OK -- Successfully sent change SIM lock password request.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -845,8 +875,8 @@ FUNCTION le_result_t ChangePIN
  * Gets the number of remaining PIN1 or PIN2 tries.
  *
  * @return
- * - A negative value           Failed to get the number of remaining PIN insertion tries.
- * - Zero or a positive value   Successfully retrieved the retry count value.
+ * - A negative value -- Failed to get the number of remaining PIN insertion tries.
+ * - Zero or a positive value -- Successfully retrieved the retry count value.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -860,8 +890,11 @@ FUNCTION int32 GetRemainingPINTries
  * Gets the number of remaining PUK tries.
  *
  * @return
- * - LE_BAD_PARAMETER   Invalid SIM slot ID.
- * - LE_OK              Successfully get the number of remaining PUK insertion tries.
+ * - LE_BAD_PARAMETER -- Invalid SIM slot ID.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Successfully get the number of remaining PUK insertion tries.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -875,11 +908,14 @@ FUNCTION le_result_t GetRemainingPUKTries
 /**
  * Unlocks the SIM card and disables the lock request of PIN1/PIN2.
  *
- * @return LE_BAD_PARAMETER   Invalid SIM slot ID.
- * @return LE_UNDERFLOW       PIN code length is too short (minimum 4 digits).
- * @return LE_NOT_FOUND       Wrong SIM card to operate on.
- * @return LE_FAULT           Failed to send disable lock SIM card request.
- * @return LE_OK              Successfully sent disable SIM lock request.
+ * @return
+ * - LE_BAD_PARAMETER -- Invalid SIM slot ID.
+ * - LE_UNDERFLOW -- PIN code length is too short (minimum 4 digits).
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed to send disable lock SIM card request.
+ * - LE_OK -- Successfully sent disable SIM lock request.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -895,11 +931,13 @@ FUNCTION le_result_t Unlock
  * Locks the SIM card and enables the lock request of PIN1/PIN2.
  *
  * @return
- * - LE_BAD_PARAMETER   Invalid SIM slot ID.
- * - LE_UNDERFLOW       PIN code length is too short (minimum 4 digits).
- * - LE_NOT_FOUND       Wrong SIM card to operate on.
- * - LE_FAULT           Failed to send enable lock SIM card request.
- * - LE_OK              Successfully sent the enable SIM lock request.
+ * - LE_BAD_PARAMETER -- Invalid SIM slot ID.
+ * - LE_UNDERFLOW -- PIN code length is too short (minimum 4 digits).
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed to send enable lock SIM card request.
+ * - LE_OK -- Successfully sent the enable SIM lock request.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -915,12 +953,14 @@ FUNCTION le_result_t Lock
  * Unblocks the SIM card by entering PUK1/PUK2 and new PIN1/PIN2.
  *
  * @return
- * - LE_BAD_PARAMETER   Invalid SIM slot ID.
- * - LE_OUT_OF_RANGE    PUK length is not correct (8 digits).
- * - LE_UNDERFLOW       PIN code length is too short (minimum 4 digits).
- * - LE_NOT_FOUND       Wrong SIM card to operate on.
- * - LE_FAULT           Failed to send unlock SIM card request.
- * - LE_OK              Successfully sent the unlock SIM request.
+ * - LE_BAD_PARAMETER -- Invalid SIM slot ID.
+ * - LE_OUT_OF_RANGE -- PUK length isn't correct (8 digits).
+ * - LE_UNDERFLOW -- PIN code length is too short (minimum 4 digits).
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Failed to send unlock SIM card request.
+ * - LE_OK -- Successfully sent the unlock SIM request.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -937,10 +977,13 @@ FUNCTION le_result_t Unblock
  * Requests eUICC identifier(EID) for the slot.
  *
  * @return
- * - LE_BAD_PARAMETER    Invalid SIM slot ID.
- * - LE_OVERFLOW         Buffer size is too small.
- * - LE_FAULT            Failed.
- * - LE_OK               Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_OVERFLOW -- Buffer size is too small.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetEID
@@ -952,11 +995,11 @@ FUNCTION le_result_t GetEID
 //-------------------------------------------------------------------------------------------------
 /**
  * Enables or disables the automatic SIM selection.
- * @b NOTE: Currently this API is not supported.
+ * @b NOTE: Currently this API isn't supported.
  *
  * @return
- * - LE_OK       Succeeded.
- * - LE_FAULT    Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetAutomaticSelection
@@ -967,11 +1010,12 @@ FUNCTION le_result_t SetAutomaticSelection
 //-------------------------------------------------------------------------------------------------
 /**
  * Gets the automatic SIM selection.
- * @b NOTE: Currently this API is not supported.
+ * @b NOTE: Currently this API isn't supported.
  *
  * @return
- * - LE_OK       Succeeded.
- * - LE_FAULT    Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetAutomaticSelection
@@ -984,10 +1028,13 @@ FUNCTION le_result_t GetAutomaticSelection
  * Gets the application types of a SIM.
  *
  * @return
- * - LE_OK             Successfully get types of card applications.
- * - LE_BAD_PARAMETER  Invalid parameter.
- * - LE_NOT_FOUND      Wrong SIM card to operate on.
- * - LE_FAULT          Failed to get types of card applications.
+ * - LE_OK -- Successfully get types of card applications.
+ * - LE_BAD_PARAMETER -- Invalid parameter.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_FAULT -- Failed to get types of card applications.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetAppTypes
@@ -1001,10 +1048,13 @@ FUNCTION le_result_t GetAppTypes
  * Opens a logical channel to the SIM.
  *
  * @return
- * - LE_OK             Successfully opened logical channel request.
- * - LE_BAD_PARAMETER  Invalid parameter.
- * - LE_NOT_FOUND      Wrong SIM card to operate on.
- * - LE_FAULT          Failed to open logical channel.
+ * - LE_OK -- Successfully opened logical channel request.
+ * - LE_BAD_PARAMETER -- Invalid parameter.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_FAULT -- Failed to open logical channel.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t OpenLogicalChannel
@@ -1019,11 +1069,14 @@ FUNCTION le_result_t OpenLogicalChannel
  * Opens a logical channel by AID input to the SIM.
  *
  * @return
- * - LE_OK             Successfully opened logical channel request.
- * - LE_OVERFLOW       Buffer size is too small.
- * - LE_BAD_PARAMETER  Invalid parameter.
- * - LE_NOT_FOUND      Wrong SIM card to operate on.
- * - LE_FAULT          Failed to open logical channel.
+ * - LE_OK -- Successfully opened logical channel request.
+ * - LE_OVERFLOW -- Buffer size is too small.
+ * - LE_BAD_PARAMETER -- Invalid parameter.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_FAULT -- Failed to open logical channel.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t OpenLogicalChannelByAid
@@ -1038,10 +1091,13 @@ FUNCTION le_result_t OpenLogicalChannelByAid
  * Closes a previously opened logical channel to the SIM.
  *
  * @return
- * - LE_OK             Successfully closed the logical channel.
- * - LE_BAD_PARAMETER  Invalid parameter.
- * - LE_NOT_FOUND      Wrong SIM card to operate on.
- * - LE_FAULT          Failed to send the request.
+ * - LE_OK -- Successfully closed the logical channel.
+ * - LE_BAD_PARAMETER -- Invalid parameter.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_FAULT -- Failed to send the request.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t CloseLogicalChannel
@@ -1055,10 +1111,13 @@ FUNCTION le_result_t CloseLogicalChannel
  *  Transmits an APDU to the ICC card over a logical channel.
  *
  * @return
- * - LE_OK             Succeeded.
- * - LE_BAD_PARAMETER  Invalid parameter.
- * - LE_NOT_FOUND      Wrong SIM card to operate on.
- * - LE_FAULT          Failed to transmit APDU.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameter.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_FAULT -- Failed to transmit APDU.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SendApduOnChannel
@@ -1074,10 +1133,13 @@ FUNCTION le_result_t SendApduOnChannel
  * Exchanges APDUs with the SIM on a basic channel.
  *
  * @return
- * - LE_OK             Succeeded.
- * - LE_FAULT          Failed to transmit APDU.
- * - LE_NOT_FOUND      Wrong SIM card to operate on.
- * - LE_BAD_PARAMETER  Invalid parameter.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed to transmit APDU.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_BAD_PARAMETER -- Invalid parameter.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SendApdu
@@ -1092,10 +1154,13 @@ FUNCTION le_result_t SendApdu
  * Sends a command to the SIM.
  *
  * @return
- *      - LE_OK             Succeeded.
- *      - LE_FAULT          Failed.
- *      - LE_BAD_PARAMETER  A parameter is invalid.
- *      - LE_NOT_FOUND      Wrong SIM card to operate on.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- A parameter is invalid.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SendCommand
@@ -1118,16 +1183,18 @@ FUNCTION le_result_t SendCommand
  * The eUICC restarts after switching the profile and the client app must wait for it.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BAD_PARAMETER -- Invalid parameters.
- *      - LE_UNSUPPORTED -- Not supported. This API is not supported for manufacturer MORPHO and VALID.
- *      - LE_FAULT -- Unexpected error.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_UNSUPPORTED -- Not supported. This API isn't supported for manufacturer MORPHO and VALID.
+ * - LE_FAULT -- Unexpected error.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: The eUICC should be in the Ready state.
  *
  * @b NOTE: Ensure the emergency profile is available on the eUICC or an error will be thrown.
  *
- * @b NOTE: This API is not supported for manufacturer MORPHO and VALID.
+ * @b NOTE: This API isn't supported for manufacturer MORPHO and VALID.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t LocalSwapToEmergencyCallSubscription
@@ -1142,16 +1209,18 @@ FUNCTION le_result_t LocalSwapToEmergencyCallSubscription
  * The eUICC restarts after switching the profile and the client app must wait for it.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BAD_PARAMETER -- Invalid parameters.
- *      - LE_UNSUPPORTED -- Not supported.
- *      - LE_FAULT -- Unexpected error.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_UNSUPPORTED -- Not supported.
+ * - LE_FAULT -- Unexpected error.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: The eUICC should be in the Ready state.
  *
  * @b NOTE: Ensure the commercial profile is available on the eUICC or an error will be thrown.
  *
- * @b NOTE: This API is not supported for manufacturer MORPHO and VALID.
+ * @b NOTE: This API isn't supported for manufacturer MORPHO and VALID.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t LocalSwapToCommercialSubscription
@@ -1165,10 +1234,12 @@ FUNCTION le_result_t LocalSwapToCommercialSubscription
  * Powers up or down the SIM.
  *
  * @return
- *     - LE_OK -- Succeeded.
- *     - LE_FAULT -- Failed.
- *     - LE_NOT_FOUND  -- Wrong SIM card to operate on.
- *     - LE_BAD_PARAMETER -- Incorrect parameter(s).
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_BAD_PARAMETER -- Incorrect parameter(s).
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: For Multiple SIM power cycle (ON/OFF) operations, it must wait until completing the
  * previous SIM power cycle operation (if any).
@@ -1185,8 +1256,12 @@ FUNCTION le_result_t SetPower
  * Reset the SIM.
  *
  * @return
- *      - LE_FAULT -- Failed.
- *      - LE_OK -- Succeeded.
+ * - LE_OK -- Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t Reset
@@ -1199,10 +1274,12 @@ FUNCTION le_result_t Reset
  * Checks if the emergency profile is activated for the SIM slot.
  *
  * @return
- *      - LE_OK -- Succeeded.
- *      - LE_BAD_PARAMETER -- Invalid SIM identifier or null ECS pointer.
- *      - LE_NOT_FOUND -- Wrong SIM card to operate on.
- *      - LE_FAULT -- Unexpected error.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid SIM identifier or null ECS pointer.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on. (Reserved, not returned currently.)
+ * - LE_FAULT -- Unexpected error.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1244,8 +1321,8 @@ EVENT IccidChange
  * Creates an empty FPLMN list to insert the FPLMN operators.
  *
  * @return
- *      - Reference to the list object.
- *      - Null pointer if not able to create list reference.
+ * - Reference to the list object.
+ * - Null pointer if not able to create list reference.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION FPLMNList CreateFPLMNList
@@ -1257,9 +1334,11 @@ FUNCTION FPLMNList CreateFPLMNList
  * Adds the FPLMN network into the newly created FPLMN list.
  *
  * @return
- *      - LE_FAULT         Failed.
- *      - LE_OK            Succeeded.
- *      - LE_OVERFLOW      The FPLMN operator can't be inserted into the FPLMN list.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_OVERFLOW -- The FPLMN operator can't be inserted into the FPLMN list. Deprecated, no longer
+ *   returned.
+ * - LE_BAD_PARAMETER -- Invalid MCC or MNC.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t AddFPLMNOperator
@@ -1275,10 +1354,12 @@ FUNCTION le_result_t AddFPLMNOperator
  * taf_sim_ReadFPLMNList().
  *
  * @return
- *      - LE_FAULT         Failed.
- *      - LE_OK            Succeeded.
- *      - LE_OVERFLOW      Mobile country code(MCC)/Mobile network code(MNC) string size is greater than the string length parameter that has
- *                         been specified to this function.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_NOT_FOUND -- The FPLMN list is empty.
+ * - LE_OVERFLOW -- Mobile country code (MCC)/Mobile network code (MNC) string size is greater than the string length parameter that's
+ *                    specified to this function.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetFirstFPLMNOperator
@@ -1293,10 +1374,12 @@ FUNCTION le_result_t GetFirstFPLMNOperator
  * Reads the next FPLMN network from the list of FPLMN objects retrieved with taf_sim_ReadFPLMNList().
  *
  * @return
- *      - LE_FAULT         Failed.
- *      - LE_OK            Succeeded.
- *      - LE_OVERFLOW      Mobile country code(MCC)/Mobile network code(MNC) string size is greater than string length parameter that has
- *                         been specified to this function.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameters.
+ * - LE_NOT_FOUND -- No more FPLMN operators in the list.
+ * - LE_OVERFLOW -- Mobile country code (MCC)/Mobile network code (MNC) string size is greater than string length parameter that's
+ *                    specified to this function.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNextFPLMNOperator
@@ -1311,8 +1394,8 @@ FUNCTION le_result_t GetNextFPLMNOperator
  * Reads the FPLMN list from the SIM.
  *
  * @return
- *      - Reference to the list object.
- *      - Null pointer if the FPLMN list is not able to read from the SIM.
+ * - Reference to the list object.
+ * - Null pointer if the FPLMN list isn't able to read from the SIM.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION FPLMNList ReadFPLMNList
@@ -1339,8 +1422,10 @@ FUNCTION DeleteFPLMNList
  * Writes the FPLMN list into the SIM.
  *
  * @return
- *      - LE_FAULT         Failed.
- *      - LE_OK            Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_OK -- Succeeded.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -1354,8 +1439,11 @@ FUNCTION le_result_t WriteFPLMNList
 /**
  * Gets the SIM slot count.
  *
- * @return LE_FAULT            Failed to retrieve the slot count.
- * @return LE_OK               The slot count was retrieved successfully.
+ * @return
+ * - LE_FAULT -- Failed to retrieve the slot count.
+ * - LE_OK -- The slot count was retrieved successfully.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //------------------------------------------------------------------------------------------------
@@ -1371,8 +1459,9 @@ FUNCTION le_result_t GetSlotCount
  * registered on this session, it's removed as part of the deletion.
  *
  * @return
- * - LE_FAULT            Failed.
- * - LE_OK               Succeeded.
+ * - LE_FAULT -- Failed.
+ * - LE_BUSY -- A refresh transaction is active.
+ * - LE_OK -- Succeeded.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -1380,4 +1469,3 @@ FUNCTION le_result_t DeleteSession
 (
     Refresh refreshSessionRef IN   ///< Refresh session reference.
 ) = 56;
-//-------------------------------------------------------------------------------------------------

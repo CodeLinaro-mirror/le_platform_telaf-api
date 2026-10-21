@@ -172,7 +172,11 @@ EVENT Message
  *
  * @return
  * - LE_OK -- Succeeded.
- * - LE_BAD_PARAMETER -- Message is too long.
+ * - LE_BAD_PARAMETER -- Message is too long. Deprecated, no longer returned.
+ * - LE_UNSUPPORTED -- The SAP transport protocol request isn't supported.
+ * - LE_FAULT -- The message is invalid, unknown, or not allowed in the current connection or card state.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  */
 //------------------------------------------------------------------------------------------------
