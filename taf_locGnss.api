@@ -102,11 +102,11 @@
  *
  * @subsection taf_locGnss_EnableDisable Enable/disable Location Service
  *
- * The taf_locGnss_Enable API initializes the Location Service and prepares the TelAF
+ * The taf_locGnss_Enable() API initializes the Location Service and prepares the TelAF
  * location service to serve further requests after setting up internal states.
  *
- * Through the taf_locGnss_Disable API, the Location Service is de-initialized and location
- * service disallows any further requests until it is enabled again via taf_locGnss_Enable.
+ * Through the taf_locGnss_Disable() API, the Location Service is de-initialized and location
+ * service disallows any further requests until it is enabled again via taf_locGnss_Enable().
  *
  * By default, when the service starts up, the Location Service is initialized
  * and is ready to serve incoming requests.
@@ -125,7 +125,7 @@
  *
  * @subsection taf_locGnss_StartStop  Start/stop Location Service
  *
- * taf_locGnss_Start and taf_locGnss_Stop can be used to control the location service.
+ * taf_locGnss_Start() and taf_locGnss_Stop() can be used to control the location service.
  * @verbatim
    if(taf_locGnss_Start() == LE_OK)
    {
@@ -402,7 +402,8 @@
  *
  * @b NOTE: All supported NMEA sentences are enabled by default. The configuration set by this API is persistent after device reboots.
  *
- * The taf_locGnss_GetNmeaSentences() function gets the bitmask which are configured by the API taf_locGnss_SetNmeaSentences.
+ * The taf_locGnss_GetNmeaSentences() function gets the bitmask which are configured by the API
+ * taf_locGnss_SetNmeaSentences().
  * @verbatim
    taf_locGnss_NmeaBitMask_t nmeaMask;
    if(taf_locGnss_GetNmeaSentences(&nmeaMask)== LE_OK)

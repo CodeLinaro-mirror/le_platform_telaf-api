@@ -304,11 +304,12 @@
  *
  *  - taf_radio_GetRatOfSignalMetrics() -- Gets RATs of signal metrics.
  *
- *  - taf_radio_GetGsmSignalMetrics() / taf_radio_GetUmtsSignalMetrics() / taf_radio_GetLteSignalMetrics() /
- *    taf_radio_GetCdmaSignalMetrics() / taf_radio_GetNr5gSignalMetrics() /taf_radio_GetGsmSignalMetricsSs() /
+ *  - taf_radio_GetGsmSignalMetrics() / taf_radio_GetUmtsSignalMetrics() /
+ *    taf_radio_GetLteSignalMetrics() / taf_radio_GetCdmaSignalMetrics() /
+ *    taf_radio_GetNr5gSignalMetrics() / taf_radio_GetGsmSignalMetricsSs() /
  *    taf_radio_GetUmtsSignalMetricsEcio() / taf_radio_GetLteSignalMetricsRssi()-- Gets
  *    GSM/UMTS/LTE/CDMA/NR5G signal metrics, these APIs should be called after calling
- *    taf_radio_GetRatOfSignalMetrics to get the valid RAT. If the return value is
+ *    taf_radio_GetRatOfSignalMetrics() to get the valid RAT. If the return value is
  *    INVALID_SIGNAL_STRENGTH_VALUE, it indicates that the signal metrics are unknown or not
  *    detectable.
  *

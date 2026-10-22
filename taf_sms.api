@@ -64,7 +64,8 @@
  *
  * @section c_taf_sms_Delete Deleting a message object
  *
- * When a message object is no longer used, call taf_sms_Delete to free the resources and delete the object.
+ * When a message object is no longer used, call taf_sms_Delete() to free the resources and delete
+ * the object.
  *
  * - taf_sms_Delete() -- Deletes the object.
  *

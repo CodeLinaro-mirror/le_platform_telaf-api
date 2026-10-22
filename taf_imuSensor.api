@@ -164,8 +164,8 @@
     le_result_t result = taf_imuSensor_SelfTest(sensorRef,TAF_IMUSENSOR_POSITIVE,&timestamp);
    @endverbatim
  *
- * The taf_imuSensor_AddSelfTestFailedHandler is used by client to register handler to be triggered
- * by service when a sensor fails in voluntary self test.
+ * The taf_imuSensor_AddSelfTestFailedHandler() is used by client to register handler to be
+ * triggered by service when a sensor fails in voluntary self test.
  *
  * @verbatim
     void TestSensorFailedEvent(taf_imuSensor_SelfTestEventRef_t eventRef,

@@ -32,7 +32,7 @@
  *
  * @section c_taf_net_route_management Route management
  *
- * Routes can be changed using taf_net_ChangeRoute with the interface name, destination address,
+ * Routes can be changed using taf_net_ChangeRoute() with the interface name, destination address,
  * prefix length, metric, and isAdd passed as parameters.
  *
  * The following example shows how to change a route. This example adds a route with interface
@@ -56,7 +56,8 @@
  * Gateway management provides APIs to set, backup, restore system default gateway, and query
  * interface gateway, including IPv4 and IPv6 addresses.
  *
- * The default gateway can be set using taf_net_SetDefaultGW with the interface name passed as a parameter.
+ * The default gateway can be set using taf_net_SetDefaultGW() with the interface name passed as a
+ * parameter.
  * The gateway addresses of the interface will be retrieved and set into the system.
  *
  * The following example shows how to set the default gateway. This example sets the system default gateways
@@ -86,7 +87,7 @@
  *
  * @section c_taf_net_DNS_management DNS management
  *
- * DNS can be set using taf_net_SetDNS with the interface name passed as the parameter.
+ * DNS can be set using taf_net_SetDNS() with the interface name passed as the parameter.
  * The DNS addresses of the interface will be retrieved and set into the system including
  * the primary IPv4 and IPv6 addresses and secondary IPv4 and IPv6 addresses.
  *
@@ -113,7 +114,7 @@
  *
  * Static destination NAT can be added, removed, and retrieved for the default PDN and on-demand PDN.
  *
- * Static destination NAT can be added using taf_net_AddDestNatEntryOnDefaultPdn with the
+ * Static destination NAT can be added using taf_net_AddDestNatEntryOnDefaultPdn() with the
  * private IP address, private port, global port, and IP protocol type passed as parameters.
  * The destination NAT will be added into iptables if the default PDN is brought up.
  *
@@ -149,9 +150,10 @@
  *
  * VLAN management provides APIs for VLAN creation, VLAN binding, and VLAN information querying.
  *
- * VLAN can be created using taf_net_CreateVlan with VLAN ID and isAccelerated passed as parameters.
- * After VLAN is created, the application can use taf_net_AddVlanInterface to add VLAN
- * interface and then use taf_net_BindVlanWithProfile to bind VLAN with profile.
+ * VLAN can be created using taf_net_CreateVlan() with VLAN ID and isAccelerated passed as
+ * parameters.
+ * After VLAN is created, the application can use taf_net_AddVlanInterface() to add VLAN
+ * interface and then use taf_net_BindVlanWithProfile() to bind VLAN with profile.
  *
  * The following example shows how to create a VLAN. This example creates a VLAN with VLAN ID 5,
  * and the VLAN will not be accelerated. The return value is the VLAN reference.
@@ -170,7 +172,7 @@
  * - taf_net_RemoveVlan()       -- Removes a VLAN.
  * - taf_net_GetVlanById()      -- Gets a VLAN reference.
 
- * A VLAN interface can be added using taf_net_AddVlanInterface with VLAN reference and interface
+ * A VLAN interface can be added using taf_net_AddVlanInterface() with VLAN reference and interface
  * type passed as parameters.
  *
  * The following example shows how to add a VLAN interface. This example adds a VLAN interface
@@ -204,7 +206,7 @@
  * - taf_net_IsVlanAccelerated()      -- Checks if the VLAN is accelerated.
  * - taf_net_GetVlanBoundProfileId()  -- Gets the profile ID bound with this VLAN.
  *
- * VLAN can be bound with a profile using taf_net_BindVlanWithProfile with the VLAN reference and
+ * VLAN can be bound with a profile using taf_net_BindVlanWithProfile() with the VLAN reference and
  * profile ID passed as parameters.
  *
  * The following example shows how to bind VLAN with a profile. This example binds VLAN with
@@ -213,7 +215,7 @@
    result = taf_net_BindVlanWithProfile(vlanReference, 5);
    @endverbatim
  *
- * The API taf_net_UnbindVlanFromProfile can be used to unbind VLAN from a profile.
+ * The API taf_net_UnbindVlanFromProfile() can be used to unbind VLAN from a profile.
  *
  * @b NOTE: If binding VLAN with the default profile ID, the system will automatically reboot
  * after 5 seconds.
@@ -227,9 +229,10 @@
  * adding and removing sessions, setting UDP ports, starting and stopping tunnels, and querying L2TP
  * information.
  *
- * Tunnels can be created using taf_net_CreateTunnel. After creating a tunnel, the application can
- * use taf_net_SetTunnelUdpPort to set the UDP port for UDP encapsulation protocol, taf_net_AddSession
- * to add a session to the tunnel, and then taf_net_StartTunnel to start the tunnel.
+ * Tunnels can be created using taf_net_CreateTunnel(). After creating a tunnel, the application can
+ * use taf_net_SetTunnelUdpPort() to set the UDP port for UDP encapsulation protocol,
+ * taf_net_AddSession() to add a session to the tunnel, and then taf_net_StartTunnel() to start the
+ * tunnel.
  *
  * The following example shows how to create a tunnel. This example creates a tunnel with IP
  * encapsulation protocol, local tunnel ID 1, peer tunnel ID 1, peer IP address fd53:7cb8:383:5::2,
@@ -243,7 +246,7 @@
    }
    @endverbatim
  *
- * An application can synchrounously start a tunnel using taf_net_StartTunnel with the tunnel
+ * An application can synchrounously start a tunnel using taf_net_StartTunnel() with the tunnel
  * reference passed as a parameter.
  *
  * @verbatim
@@ -255,8 +258,8 @@
    }
    @endverbatim
  *
- * An application can asynchrounously start a tunnel using taf_net_StartTunnelAsync with the tunnel
- * reference and handler function passed as parameters.
+ * An application can asynchrounously start a tunnel using taf_net_StartTunnelAsync() with the
+ * tunnel reference and handler function passed as parameters.
  *
  * @verbatim
    taf_net_StartTunnelAsync(tunnelRef,StartTunnelAsyncHandlerFunc,NULL);
@@ -312,7 +315,7 @@
  * authentication method type, setting and getting LAN interface, and adding and removing SOCKS
  * associations between usernames and profile IDs.
  *
- * SOCKS can be enabled using taf_net_EnableSocks. After setting the authentication method type
+ * SOCKS can be enabled using taf_net_EnableSocks(). After setting the authentication method type
  * and LAN interface, and adding the association the application can enable SOCKS.
  *
  * The following example shows how to enable SOCKS. This example starts a SOCKS application which
@@ -327,7 +330,7 @@
    }
    @endverbatim
  *
- * An application can asynchrounously enable SOCKS using taf_net_EnableSocksAsync with a handler
+ * An application can asynchrounously enable SOCKS using taf_net_EnableSocksAsync() with a handler
  * function passed as a parameter.
  *
  * @verbatim
@@ -384,7 +387,7 @@
    }
    @endverbatim
  *
- * An application can enable GSB using taf_net_EnableGsb after adding GSB. The following example
+ * An application can enable GSB using taf_net_EnableGsb() after adding GSB. The following example
  * shows how to enable GSB.
  *
  * @verbatim

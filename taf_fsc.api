@@ -98,9 +98,9 @@
 
     @endcode
  *
- * @b NOTE: Storage will be unlocked after calling taf_fsc_GetStorageRef.
+ * @b NOTE: Storage will be unlocked after calling taf_fsc_GetStorageRef().
  *
- * After calling taf_fsc_GetStorageRef, the generated key for the specified directory is added
+ * After calling taf_fsc_GetStorageRef(), the generated key for the specified directory is added
  * to the kernel keyring, meaning that the storage is in the Unlocked state and the client app
  * can access the directory without calling taf_fsc_UnlockStorage().
  *

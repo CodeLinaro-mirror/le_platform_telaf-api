@@ -190,7 +190,8 @@
  * - taf_ecall_ResetMsdAdditionalData() -- Resets the additional data of the the vehicle.
  * - taf_ecall_SetMsdEuroNCAPLocationOfImpact() -- Sets the location of impact for Euro NCAP additional data of the vehicle.
  * - taf_ecall_SetMsdEuroNCAPRolloverDetected() -- Sets the rollover detected for Euro NCAP additional data of the vehicle.
- * - taf_ecall_ResetMsdEuroNCAPLocationOfImpact() -- Resets the rollover detected for Euro NCAP additional data of the vehicle.
+ * - taf_ecall_ResetMsdEuroNCAPRolloverDetected() -- Resets the rollover detected for Euro NCAP
+ *   additional data of the vehicle.
  * - taf_ecall_SetMsdEuroNCAPIIDeltaV() -- Sets the IIDeltaV for Euro NCAP additional data of the vehicle.
  * - taf_ecall_SetMsdTimeStamp() -- Sets the MSD timestamp as the given value.
  * - taf_ecall_ResetMsdTimeStamp() -- Resets the MSD timestamp to the system time before session start.

@@ -207,7 +207,7 @@
  * the object when done with it.
  *
  * The accessor functions are:
- * - taf_locPos_sample_Get2DLocation -- Triggered inside NavigationHandler() function to get
+ * - taf_locPos_sample_Get2DLocation() -- Triggered inside NavigationHandler() function to get
  *   positionSampleRef.
  *
  * @verbatim
