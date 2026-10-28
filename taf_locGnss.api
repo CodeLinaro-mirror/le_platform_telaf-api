@@ -3130,6 +3130,10 @@ FUNCTION le_result_t GetLeapSeconds
  *  - LE_OUT_OF_RANGE  The retrieved time is invalid.
  *  - LE_OK            Succeeded.
  *
+ * @b NOTE: gpsTimeOfWeek is limited to millisecond resolution. For nanosecond resolution,
+ *       use @ref taf_locGnss_GetGnssSystemTime() with constellation set to GPS instead.
+ *
+ *
  * @b NOTE: If the caller passes an invalid position sample reference or null pointers to this
  *       function, it is a fatal error and the client will be killed.
  */
@@ -4940,3 +4944,107 @@ FUNCTION le_result_t GetDataResolution
     DataType    dataType    IN,    ///< Location field group to query.
     Resolution  resolution  OUT    ///< Current resolution for that field group.
 ) = 113;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the GNSS system time for a specified week-based constellation
+ * (GPS, GALILEO, BEIDOU, QZSS, or NAVIC) from a position sample.
+ *
+ * A single position sample may carry a valid system time entry for more than one
+ * constellation at the same time. This function returns the entry for the constellation
+ * requested by the caller, independently of any other constellation's entry.
+ *
+ * @return
+ *  - LE_OK            Succeeded.
+ *  - LE_FAULT         Failed to retrieve the GNSS system time.
+ *  - LE_OUT_OF_RANGE  The requested constellation isn't a week-based constellation, or the
+ *                     position sample doesn't carry a valid system time entry for it.
+ *
+ * @b NOTE: For GLONASS system time, use @ref taf_locGnss_GetGlonassSystemTime() instead.
+ *       GLONASS uses a different (four-year/day/time-of-day) time representation.
+ *
+ * @b NOTE: systemTimeOfWeek is the system time-of-week value reported by the underlying
+ *       GNSS implementation, in milliseconds. This function doesn't apply
+ *       systemClkTimeBias to it. systemClkTimeBias is the clock time bias associated with
+ *       systemTimeOfWeek, in nanoseconds. systemClkTimeBiasUnc is its single-sided
+ *       maximum uncertainty, and isn't necessarily the total end-to-end uncertainty of the
+ *       bias-corrected time. When systemClkTimeBias is available, the caller can compute
+ *       the bias-corrected system time of week, in nanoseconds, as:
+ *           correctedTimeOfWeekNs = systemTimeOfWeek * 1,000,000 - systemClkTimeBias
+ *       The result must be normalized (systemWeek adjusted) if it crosses a week boundary.
+ *       systemTimeOfWeek/systemClkTimeBias/systemClkTimeBiasUnc are independently valid
+ *       from each other. If the underlying implementation doesn't provide a value,
+ *       systemClkTimeBias is set to INT64_MAX and/or systemClkTimeBiasUnc is set to
+ *       UINT64_MAX, while systemWeek/systemTimeOfWeek remain valid and the function still
+ *       returns LE_OK.
+ *
+ * @b NOTE: If the caller passes an invalid position sample reference or a null output pointer
+ *       to this function, it's a fatal error and the client will be killed.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetGnssSystemTime
+(
+    Sample     positionSampleRef    IN,  ///< Position sample reference.
+    GnssSystem constellation        IN,  ///< Week-based constellation for which to query the
+                                         ///< system time.
+    uint32     systemWeek           OUT, ///< System week number of the requested constellation.
+    uint64     systemTimeOfWeek     OUT, ///< System time-of-week value reported by the
+                                         ///< underlying GNSS implementation, in
+                                         ///< milliseconds.
+    int64      systemClkTimeBias    OUT, ///< Clock time bias associated with
+                                         ///< systemTimeOfWeek, in nanoseconds. Can be
+                                         ///< positive or negative. INT64_MAX if unavailable.
+    uint64     systemClkTimeBiasUnc OUT  ///< Single-sided max uncertainty of
+                                         ///< systemClkTimeBias, in nanoseconds. UINT64_MAX
+                                         ///< if unavailable.
+) = 114;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the GLONASS system time from a position sample.
+ *
+ * @return
+ *  - LE_OK            Succeeded.
+ *  - LE_FAULT         Failed to retrieve the GLONASS system time.
+ *  - LE_OUT_OF_RANGE  The position sample doesn't carry a valid GLONASS system time entry.
+ *
+ * @b NOTE: gloDays may independently be 65535 (unknown) even when this function returns
+ *       LE_OK and the other output parameters are valid. The receiver may know the GLONASS
+ *       time of day without yet resolving the specific day of the four-year interval.
+ *       Check gloDays against UINT16_MAX before using it, the same way gloClkTimeBias/
+ *       gloClkTimeBiasUnc are checked against INT64_MAX/UINT64_MAX.
+ *
+ * @b NOTE: gloTimeOfDay is the GLONASS time-of-day value reported by the underlying GNSS
+ *       implementation, in milliseconds. This function doesn't apply gloClkTimeBias to it.
+ *       gloClkTimeBias is the clock time bias associated with gloTimeOfDay, in
+ *       nanoseconds. gloClkTimeBiasUnc is its single-sided maximum uncertainty, and isn't
+ *       necessarily the total end-to-end uncertainty of the bias-corrected time. When
+ *       gloClkTimeBias is available, the caller can compute the bias-corrected GLONASS time
+ *       of day, in nanoseconds, as:
+ *           correctedGloTimeOfDayNs = gloTimeOfDay * 1,000,000 - gloClkTimeBias
+ *       The result must be normalized (gloDays/gloFourYear adjusted) if it crosses a day
+ *       boundary. gloTimeOfDay/gloClkTimeBias/gloClkTimeBiasUnc are independently valid
+ *       from gloFourYear/gloDays and from each other. If the underlying implementation
+ *       doesn't provide a value, gloClkTimeBias is set to INT64_MAX and/or gloClkTimeBiasUnc is
+ *       set to UINT64_MAX, while the other output parameters remain valid and the function
+ *       still returns LE_OK.
+ *
+ * @b NOTE: If the caller passes an invalid position sample reference or a null output pointer
+ *       to this function, it's a fatal error and the client will be killed.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetGlonassSystemTime
+(
+    Sample positionSampleRef  IN,   ///< Position sample reference.
+    uint8  gloFourYear        OUT,  ///< GLONASS four-year number since 1996.
+    uint16 gloDays            OUT,  ///< GLONASS day number in the four-year interval.
+                                    ///< UINT16_MAX if unknown.
+    uint64 gloTimeOfDay       OUT,  ///< GLONASS time-of-day value reported by the underlying
+                                    ///< GNSS implementation, in milliseconds.
+    int64  gloClkTimeBias     OUT,  ///< Clock time bias associated with gloTimeOfDay, in
+                                    ///< nanoseconds. Can be positive or negative. INT64_MAX
+                                    ///< if unavailable.
+    uint64 gloClkTimeBiasUnc  OUT   ///< Single-sided max uncertainty of gloClkTimeBias, in
+                                    ///< nanoseconds. UINT64_MAX if unavailable.
+) = 115;
+
