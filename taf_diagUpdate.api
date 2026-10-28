@@ -18,7 +18,7 @@
  *
  * All functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag update service.
+ * The following example shows how to bind to the diag update service.
  *
  * @verbatim
    bindings:
@@ -32,7 +32,7 @@
  * A diag update service reference can be got using taf_diagUpdate_GetService().
  * Use the returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag update server-service-instance.
+ * The following example shows how to set up a diag update server-service-instance.
  *
  * @code
    taf_diagUpdate_ServiceRef_t diagUpdateSvcRef;    // Service reference
@@ -231,7 +231,7 @@
           (taf_diagUpdate_RxDwnldMsgHandlerFunc_t)RxReqDwnldEventHandler, NULL);
    LE_ASSERT(RxReqDwnldMsgHandlerRef != NULL);
 
-   // To remove the handler function, when it is not needed.
+   // To remove the handler function, when it's not needed.
    taf_diagUpdate_RemoveRxDwnldMsgHandler(RxReqDwnldMsgHandlerRef);
    @endcode
  *
@@ -283,7 +283,7 @@
 
    LE_ERROR_IF((DiagNrcStatusRef == NULL), "taf_diagUpdate_AddNrcStatusHandler returns NULL!");
 
-   // To remove the handler function when it is not needed.
+   // To remove the handler function when it's not needed.
    taf_diagUpdate_RemoveNrcStatusHandler(DiagNrcStatusRef);
 
   @endcode
@@ -505,7 +505,7 @@ FUNCTION Service GetService
 /**
  * Sets VLAN ID to the service to filter RequestFileTransfer/TransferData/
  * RequestTransferExit requests.
- * If the VLAN ID is not found or does not existed, it will return an error.
+ * If the VLAN ID is not found or doesn't existed, it will return an error.
  * This function shall be called before registering RxFileXferMsgHandler,
  * RxXferDataMsgHandler and RxXferExitMsgHandler.
  *

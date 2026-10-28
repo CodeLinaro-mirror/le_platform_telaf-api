@@ -17,7 +17,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the Diag IDPS service.
+ * The following example shows how to bind to the Diag IDPS service.
  *
  * @verbatim
    bindings:
@@ -31,7 +31,7 @@
  * Get a Diag IDPS service reference using taf_diagIDPS_GetService(securityLevel) with the
  * securityLevel passed as a parameter. Use the returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a Diag IDPS server-service-instance.
+ * The following example shows how to set up a Diag IDPS server-service-instance.
  *
  * @code
    taf_diagIDPS_ServiceRef_t svcRef;    // Service reference
@@ -93,7 +93,7 @@
       return result;
    }
 
-   // To remove the handler function, when it is not needed.
+   // To remove the handler function, when it's not needed.
    taf_diagIDPS_RemoveStatusHandler(handlerRef);
 
   @endcode
@@ -154,7 +154,7 @@ FUNCTION Service GetService
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Sets VLAN ID to the service. If the VLAN ID is not found or does not exist, it will return an
+ * Sets VLAN ID to the service. If the VLAN ID is not found or doesn't exist, it will return an
  * error.
  *
  * @instaging

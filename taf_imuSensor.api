@@ -18,7 +18,7 @@
  *
  * The functions of this API are provided by the @b tafImuSensorSvc application service.
  *
- * The following example illustrates how to bind to Sensor services.
+ * The following example shows how to bind to Sensor services.
  *
  * @verbatim
    bindings:
@@ -185,8 +185,8 @@
  *
  * TelAF Sensor Management Service provides APIs to receive notifications when the active sensor
  * configuration changes. The client calls taf_imuSensor_AddConfigUpdateHandler() to register a
- * callback that is triggered by the service whenever the sensor's sampling rate, batch count, or
- * rotation setting is updated (e.g., after a successful taf_imuSensor_Activate() call). The
+ * callback that's triggered by the service whenever the sensor's sampling rate, batch count, or
+ * rotation setting is updated (for example after a successful taf_imuSensor_Activate() call). The
  * handler receives the new sampling rate (Hz), batch count, and a flag indicating whether data
  * rotation is active. The client must call taf_imuSensor_RemoveConfigUpdateHandler() to
  * unregister the handler when notifications are no longer needed.
@@ -211,8 +211,8 @@
  *
  * TelAF Sensor Management Service provides APIs to receive notifications when the sensor
  * capability status changes. The client calls taf_imuSensor_AddCapabilityUpdateHandler() to register a
- * callback that is triggered by the service whenever the sensor's availability, enabled state, or
- * capability bitmask are updated. If the underlying platform adaptor does not support capability
+ * callback that's triggered by the service whenever the sensor's availability, enabled state, or
+ * capability bitmask are updated. If the underlying platform adaptor doesn't support capability
  * notifications, the service immediately delivers a synthetic notification with the current
  * sensor state upon handler registration. The client must call
  * taf_imuSensor_RemoveCapabilityUpdateHandler() to unregister the handler when notifications are no
@@ -371,7 +371,7 @@ FUNCTION Sensor GetNextSensor
 
 //------------------------------------------------------------------------------------------------
 /**
- *  Retrieves the ID for the given sensor reference.
+ *  Retrieves the ID for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -388,7 +388,7 @@ FUNCTION le_result_t GetId
 
 //------------------------------------------------------------------------------------------------
 /**
- *  Retrieves the name of the given sensor reference.
+ *  Retrieves the name of the specified sensor reference.
  *
  * @instaging
  * @return
@@ -406,7 +406,7 @@ FUNCTION le_result_t GetName
 
 //------------------------------------------------------------------------------------------------
 /**
- *  Retrieves the vendor name for the given sensor reference.
+ *  Retrieves the vendor name for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -423,7 +423,7 @@ FUNCTION le_result_t GetVendorName
 
 //------------------------------------------------------------------------------------------------
 /**
- *  Retrieves the version for the given sensor reference.
+ *  Retrieves the version for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -441,7 +441,7 @@ FUNCTION le_result_t GetVersion
 
 //------------------------------------------------------------------------------------------------
 /**
- *  Retrieves the type for the given sensor reference.
+ *  Retrieves the type for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -459,7 +459,7 @@ FUNCTION le_result_t GetType
 
 //------------------------------------------------------------------------------------------------
 /**
- * Retrieves the supported sensor sampling rates information for the given sensor reference.
+ * Retrieves the supported sensor sampling rates information for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -477,7 +477,7 @@ FUNCTION le_result_t GetSupportedSamplingRate
 //------------------------------------------------------------------------------------------------
 /**
  * Retrieves the sensor batch information like maximum and minimum batch count supported
- * for the given sensor reference.
+ * for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -495,7 +495,7 @@ FUNCTION le_result_t GetSupportedBatchCount
 
 //------------------------------------------------------------------------------------------------
 /**
- * Retrieves the sensor range supported for the given sensor reference.
+ * Retrieves the sensor range supported for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -515,7 +515,7 @@ FUNCTION le_result_t GetRange
 
 //------------------------------------------------------------------------------------------------
 /**
- *  Retrieves the sensor resolution for the given sensor reference.
+ *  Retrieves the sensor resolution for the specified sensor reference.
  *
  * @instaging
  * @return
@@ -549,7 +549,7 @@ FUNCTION le_result_t DeleteSensorList
 
 //-----------------------------------------------------------------------------------------------
 /**
- * Sets the euler angles for new reference coordinate system to get rotated sensor data. It is
+ * Sets the euler angles for new reference coordinate system to get rotated sensor data. It's
  * advised to use this api before activating the sensor. The angle values should be in
  * range of [0 , 360] degrees.
  *
@@ -609,13 +609,13 @@ FUNCTION le_result_t Deactivate
 /**
  * Initiates self test for sensor. If there are active data acquisition sessions corresponding to
  * sensor, then LE_BUSY is returned and timestamp will correspond to previous self test performed
- * for given sensor. If there are no active data acquisition sessions corresponding to sensor, then
- * the self test performed for given sensor.
+ * for specified sensor. If there are no active data acquisition sessions corresponding to sensor, then
+ * the self test performed for specified sensor.
  *
  * @instaging
  * @return
  * - LE_NOT_FOUND     Invalid client.
- * - LE_BUSY          Cannot initiate self test as sensor busy.
+ * - LE_BUSY          Can't initiate self test as sensor busy.
  * - LE_TIMEOUT       On timeout.
  * - LE_BAD_PARAMETER Self test mode not supported.
  * - LE_FAULT         Self test failed.

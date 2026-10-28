@@ -22,7 +22,7 @@
  *
  * The functions of this API are provided by the @b tafDidStoreSvc platform service.
  *
- * The following example illustrates how to bind to the diag DataIDStore service.
+ * The following example shows how to bind to the diag DataIDStore service.
  *
  * @verbatim
    bindings:
@@ -36,7 +36,7 @@
  * Get a diag DataID storage service reference using the taf_diagDidStore_GetService() API. Use
  * the returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag DataID storage server service instance.
+ * The following example shows how to set up a diag DataID storage server service instance.
  *
  * @code
    taf_diagDidStore_ServiceRef_t svcRef;    // Service reference
@@ -47,7 +47,7 @@
    @endcode
  *
  * - taf_diagDidStore_Read() -- Reads the data record of the DID.
- * - taf_diagDidStore_Write() -- Writes the data record to given DID.
+ * - taf_diagDidStore_Write() -- Writes the data record to specified DID.
  *
  * An application must call taf_diagDidStore_AddDataIdChangeHandler() first to register a handler
  * for a DataID to get the change notification. To receive notifications for additional DataID, an
@@ -92,7 +92,7 @@
     return result;
    }
 
-   // To remove the handler function, when it is not needed.
+   // To remove the handler function, when it's not needed.
    taf_diagDidStore_RemoveDataIdChangeHandler(handlerRef);
    @endcode
  *
@@ -158,7 +158,7 @@ FUNCTION le_result_t Read
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Writes the data record to given Data ID.
+ * Writes the data record to specified Data ID.
  *
  * @note The process exits if an invalid reference is passed.
  *

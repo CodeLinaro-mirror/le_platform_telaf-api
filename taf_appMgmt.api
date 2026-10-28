@@ -42,7 +42,7 @@
  *
  * The Application Management service provides APIs to control and query user applications.
  *
- * @note This service does not support read-only (RO) systems.
+ * @note This service doesn't support read-only (RO) systems.
  *
  * @section taf_appMgmt_binding IPC interfaces binding
  *
@@ -207,7 +207,7 @@ FUNCTION le_result_t GetVersion
  * @return
  *  - LE_OK -- App started or probation-start queued.
  *  - LE_DUPLICATE -- App is already running.
- *  - LE_BUSY -- System cannot start the app yet.
+ *  - LE_BUSY -- System can't start the app yet.
  *  - LE_FAULT -- Start request failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -220,7 +220,7 @@ FUNCTION le_result_t Start
 /**
  * Stops an app.
  *
- * @b NOTE: Apps in install, probation, or rollback cannot be stopped.
+ * @b NOTE: Apps in install, probation, or rollback can't be stopped.
  *
  * @return
  *  - LE_OK -- App stopped successfully.
@@ -237,12 +237,12 @@ FUNCTION le_result_t Stop
 /**
  * Uninstalls an app.
  *
- * @b NOTE: Apps in install, probation, or rollback cannot be uninstalled.
+ * @b NOTE: Apps in install, probation, or rollback can't be uninstalled.
  *
  * @return
  *  - LE_OK -- App uninstalled successfully.
- *  - LE_NOT_FOUND -- App does not exist.
- *  - LE_BUSY -- System cannot remove the app yet.
+ *  - LE_NOT_FOUND -- App doesn't exist.
+ *  - LE_BUSY -- System can't remove the app yet.
  *  - LE_FAULT -- App is in a managed update workflow or removal failed.
  */
 //--------------------------------------------------------------------------------------------------

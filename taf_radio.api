@@ -79,7 +79,7 @@
  *
  * The functions of this API are provided by the @b tafRadioSvc service.
  *
- * The following example illustrates how to bind to the Radio service.
+ * The following example shows how to bind to the Radio service.
  * @verbatim
  *
    bindings:
@@ -91,11 +91,11 @@
  *
  * @section c_taf_radio_power Power management
  *
- * Users can power on or power off the radio, but by default it is powered on.
+ * Users can power on or power off the radio, but by default it's powered on.
  *
  * - taf_radio_SetRadioPower() / taf_radio_GetRadioPower() -- Sets/gets radio power status.
  *
- * The following example illustrates powering on the radio.
+ * The following example shows powering on the radio.
  *
  * @code
  *
@@ -129,7 +129,7 @@
  *
  *  - taf_radio_GetPlatformSpecificRegistrationErrorCode() -- Gets the network registration error code.
  *
- * The following example illustrates network registration.
+ * The following example shows network registration.
  *
  * @code
  *
@@ -164,7 +164,7 @@
  *
  *  - taf_radio_GetServiceDomainPreferences() -- Gets the network register mode.
  *
- * The following example illustrates getting service domain.
+ * The following example shows getting service domain.
  *
  * @code
  *
@@ -205,7 +205,7 @@
  *
  *  - taf_radio_GetPreferredOperatorDetails() -- Gets the operator details.
  *
- * The following example illustrates preferred operator list management.
+ * The following example shows preferred operator list management.
  *
  * @code
  *
@@ -249,7 +249,7 @@
  *
  *  - taf_radio_SetRatPreferences() / taf_radio_GetRatPreferences() -- Sets/gets RAT peferences.
  *
- * The following example illustrates RAT change indication.
+ * The following example shows RAT change indication.
  *
  * @code
  *
@@ -275,7 +275,7 @@
  * - taf_radio_AddPacketSwitchedChangeHandler() / taf_radio_RemovePacketSwitchedChangeHandler() -- Adds/removes
  *   PS change handler.
  *
- * The following example illustrates the PS change indication.
+ * The following example shows the PS change indication.
  *
  * @code
  *
@@ -326,7 +326,7 @@
  *    and delta.This API needs to be called before taf_radio_SetSignalStrengthIndThresholds() and
  *    taf_radio_SetSignalStrengthIndDelta().
  *
- * The following example illustrates getting LTE signal metrics.
+ * The following example shows getting LTE signal metrics.
  *
  * @code
  *
@@ -352,7 +352,7 @@
    @endcode
  *
  *
- * The following example illustrates setting the signal strength reporting criteria.
+ * The following example shows setting the signal strength reporting criteria.
  *
  * The signal strength notifications are sent based on the configurations of delta or threshold on
  * the RAT(s) list. Additionally, the hysteresis dB can be applied on top of the threshold list.
@@ -393,7 +393,7 @@
  * If the hysteresis(dB or ms) value is set to 0, the signal strength notification criteria just
  * considers the threshold or delta. Once configured, the hysteresis value for a signal strength
  * type is retained, until explicitly reconfigured to 0 again or device reboot.
- * This configuration is a global setting. The signal strength setting does not persist through
+ * This configuration is a global setting. The signal strength setting doesn't persist through
  * device reboot and needs to be configured again. Default signal strength configuration is set
  * after a device reboot.
  *
@@ -480,12 +480,12 @@
  *
  *  - taf_radio_IsCellularNetworkAvailable() -- Checks if the network is available.
  *
- *  - taf_radio_IsCellularNetworkHome() -- Checks if it is the home network.
+ *  - taf_radio_IsCellularNetworkHome() -- Checks if it's the home network.
  *
  *  - taf_radio_IsCellularNetworkForbidden() -- Checks if the network is forbidden.
  *
  * When users fail to register to the current network, they may scan and find the nearby networks, and register to
- * an available network with MCC and MNC manually. The following example illustrates network scanning.
+ * an available network with MCC and MNC manually. The following example shows network scanning.
  *
  * @code
  *
@@ -523,7 +523,7 @@
  *
  * @section c_taf_radio_ratCapability RAT capability information
  *
- * Users can get the number of SIMs and RAT capabilities in given slot.
+ * Users can get the number of SIMs and RAT capabilities in specified slot.
  *
  *
  *  - taf_radio_GetHardwareSimConfig() --
@@ -534,10 +534,10 @@
  *
  *  - taf_radio_GetHardwareSimRatCapabilities() --
  *    simRatCapMask - Gets the supported SIM RAT capabilities which intersects with the device
- *    supported RAT capabilities and the device supported RAT capabilities in given slot.
- *    deviceRatCapMask - Gets the supported device RAT capabilities supported in given slot.
+ *    supported RAT capabilities and the device supported RAT capabilities in specified slot.
+ *    deviceRatCapMask - Gets the supported device RAT capabilities supported in specified slot.
  *
- * The following example illustrates the API usage.
+ * The following example shows the API usage.
  *
  * @code
  *
@@ -560,7 +560,7 @@
  * Two complementary handler paths are available:
  *
  *  - taf_radio_GetRatSvcStatus() --
- *    Gets the current RAT service status for the given phone. The status is retrieved from the
+ *    Gets the current RAT service status for the specified phone. The status is retrieved from the
  *    network status reference obtained using taf_radio_GetNetStatus().
  *
  *  - taf_radio_AddServiceStatusChangeHandler() / taf_radio_RemoveServiceStatusChangeHandler() --
@@ -580,11 +580,11 @@
  *    Adds/removes a general network status change handler. When the
  *    @c TAF_RADIO_NET_STATUS_IND_BIT_MASK_RAT_SVC_STATUS bit is set in the received bitmask,
  *    the handler can call taf_radio_GetRatSvcStatus() to retrieve the current RAT service
- *    status. This path does not support per-status bitmask filtering; the handler is invoked
+ *    status. This path doesn't support per-status bitmask filtering; the handler is invoked
  *    for every RAT service status change regardless of the new value.
  *
  *
- * The following example illustrates both API paths.
+ * The following example shows both API paths.
  *
  * @code
  *
@@ -638,7 +638,7 @@
    taf_radio_ServiceStatusChangeHandlerRef_t refC =
        taf_radio_AddServiceStatusChangeHandler(allMasks, 0, MyServiceStatusHandler, NULL);
 
-   // Remove handlers when they are no longer needed.
+   // Remove handlers when they're no longer needed.
    taf_radio_RemoveServiceStatusChangeHandler(refA);
    taf_radio_RemoveServiceStatusChangeHandler(refB);
    taf_radio_RemoveServiceStatusChangeHandler(refC);
@@ -677,25 +677,25 @@
  *
  * @section c_taf_radio_ims IMS (IP multimedia subsystem) information
  *
- * Users can set and get the IMS registration status, service status and configurations in given slot.
+ * Users can set and get the IMS registration status, service status and configurations in specified slot.
  *
- *  - taf_radio_GetImsRegStatus() -- Gets the IMS registration status in given slot.
+ *  - taf_radio_GetImsRegStatus() -- Gets the IMS registration status in specified slot.
  *
- *  - taf_radio_GetImsSvcStatus() -- Gets the IMS service status (including Voice over IMS and SMS) in given slot.
+ *  - taf_radio_GetImsSvcStatus() -- Gets the IMS service status (including Voice over IMS and SMS) in specified slot.
  *
  *  - taf_radio_SetImsSvcCfg() -- Sets the IMS service configurations (including IMS, Voice over IMS, Voice
- *     over NR, SMS over IMS, RTT) in given slot.
+ *     over NR, SMS over IMS, RTT) in specified slot.
  *    @b WARNING: Disabling Voice over NR will result in the user equipment (UE) defaulting to support NR5G voice
  *       over EPS fallback. To enable Voice over NR, both IMS and Voice over IMS must be enabled.
  *
  *  - taf_radio_GetImsSvcCfg() -- Gets the IMS service (IMS, Voice over IMS, Voice over NR, SMS over IMS, RTT)
- *    configurations in given slot.
+ *    configurations in specified slot.
  *
- *  - taf_radio_SetImsUserAgent() -- Sets the IMS SIP User Agent configuration in given slot.
+ *  - taf_radio_SetImsUserAgent() -- Sets the IMS SIP User Agent configuration in specified slot.
  *
- *  - taf_radio_GetImsUserAgent() -- Gets the IMS SIP User Agent configuration in given slot.
+ *  - taf_radio_GetImsUserAgent() -- Gets the IMS SIP User Agent configuration in specified slot.
  *
- *  - taf_radio_GetImsPdpError() -- Gets the IMS PDP error in given slot.
+ *  - taf_radio_GetImsPdpError() -- Gets the IMS PDP error in specified slot.
  *
  *  - taf_radio_AddImsRegStatusChangeHandler() / taf_radio_RemoveImsRegStatusChangeHandler() -- Adds/removes
  *    handler for IMS registration status change.
@@ -703,7 +703,7 @@
  *  - taf_radio_AddImsStatusChangeHandler() / taf_radio_RemoveImsStatusChangeHandler() -- Adds/removes
  *    handler for IMS status change.
  *
- * The following example illustrates the API usage.
+ * The following example shows the API usage.
  *
  * @code
 
@@ -769,7 +769,7 @@
  * Users can set and get the device operating mode (online, airplane, offline, etc.) and subscribe
  * to operating mode changes.
  *
- *  - taf_radio_SetOperatingMode() -- Sets the operating mode (e.g., online, airplane).
+ *  - taf_radio_SetOperatingMode() -- Sets the operating mode (for example online, airplane).
  *
  *  - taf_radio_GetOperatingMode() -- Gets the current operating mode.
  *
@@ -981,7 +981,7 @@
  * Users can get detailed network status including RAT service status and LTE CS capability.
  * The network status reference is a per-phone cached object.
  *
- *  - taf_radio_GetNetStatus() -- Gets the network status reference for a given phone.
+ *  - taf_radio_GetNetStatus() -- Gets the network status reference for a specified phone.
  *
  *  - taf_radio_GetRatSvcStatus() -- Gets the RAT service status (no service, limited, service,
  *    limited regional, power save).
@@ -1042,7 +1042,7 @@
  *
  * @section c_taf_radio_carrier_aggregation Carrier Aggregation (CA) information
  *
- * Users can query Carrier Aggregation (CA) information for a given phone ID and RAT.
+ * Users can query Carrier Aggregation (CA) information for a specified phone ID and RAT.
  * CA information is accessed through a CA information reference (CAInfo). Currently, the
  * RAT-specific CA detail getters are provided for LTE only. CA change notifications are used to
  * report LTE CA activation status and active component carrier (CC) count changes.
@@ -1056,7 +1056,7 @@
  *
  * APIs:
  *
- *  - taf_radio_GetCAInformation() -- Gets a CA information reference for a given phone ID and RAT.
+ *  - taf_radio_GetCAInformation() -- Gets a CA information reference for a specified phone ID and RAT.
  *    Currently only LTE (TAF_RADIO_RAT_LTE) is supported.
  *
  *  - taf_radio_DeleteCAInformation() -- Deletes/releases the CA information reference.
@@ -1082,7 +1082,7 @@
  *    applicable when the CAInfo reference was created for LTE.
  *
   *  - taf_radio_AddCAInfoHandler() reports CA activation status and active CC count changes.
- *    PCell/SCell detail-only changes do not trigger this handler. The CAInfo reference passed to
+ *    PCell/SCell detail-only changes don't trigger this handler. The CAInfo reference passed to
  *    the handler is the service-owned live cached reference for the phone ID and RAT. Applications
  *    can use that reference to query the latest CA information through the CA getters.
  *
@@ -1097,7 +1097,7 @@
  *  - The CAInfo reference must be released by taf_radio_DeleteCAInformation() to avoid resource
  *    leaks.
  *
- * The following example illustrates how to query LTE CA information.
+ * The following example shows how to query LTE CA information.
  *
  * @code
  *
@@ -1497,11 +1497,11 @@ ENUM NetRejCause
     NET_REJ_CAUSE_ILLEGAL_MS,                        ///< Illegal Mobile Station (MS); network
                                                      ///< refuses service to the MS either because
                                                      ///< an identity of the MS is not acceptable
-                                                     ///< to the network or because the MS does not
+                                                     ///< to the network or because the MS doesn't
                                                      ///< pass the authentication check.
     NET_REJ_CAUSE_IMSI_UNKNOWN_VLR,                  ///< IMSI unknown in Visitors Location Register
                                                      ///< (VLR).
-    NET_REJ_CAUSE_IMEI_NOT_ACCEPTED,                 ///< Network does not accept emergency call
+    NET_REJ_CAUSE_IMEI_NOT_ACCEPTED,                 ///< Network doesn't accept emergency call
                                                      ///< establishment using an IMEI or not accept
                                                      ///< attach procedure for emergency services
                                                      ///< using an IMEI.
@@ -1509,7 +1509,7 @@ ENUM NetRejCause
     NET_REJ_CAUSE_GPRS_SERVICES_NOT_ALLOWED,         ///< Not allowed to operate GPRS services.
     NET_REJ_CAUSE_GPRS_NON_GPRS_NOT_ALLOWED,         ///< Not allowed to operate either GPRS or
                                                      ///< non-GPRS services.
-    NET_REJ_CAUSE_MS_IDENTITY_FAILED,                ///< The network cannot derive the MS's
+    NET_REJ_CAUSE_MS_IDENTITY_FAILED,                ///< The network can't derive the MS's
                                                      ///< identity from the P-TMSI/GUTI.
     NET_REJ_CAUSE_IMPLICITLY_DETACHED,               ///< Network has implicitly detached the MS.
     NET_REJ_CAUSE_PLMN_NOT_ALLOWED,                  ///< If the network initiates a detach request
@@ -1534,8 +1534,8 @@ ENUM NetRejCause
                                                      ///< AUTHENTICATION REQUEST
                                                      ///< or AUTHENTICATION_AND_CIPHERING REQUEST
                                                      ///< message is out of range.
-    NET_REJ_CAUSE_CONGESTION,                        ///< Network cannot serve a request from the MS
-                                                     ///< because of congestion.
+    NET_REJ_CAUSE_CONGESTION,                        ///< Network can't serve a request from the MS
+                                                     ///< due to congestion.
     NET_REJ_CAUSE_GSM_AUTHENTICATION_UNACCEPTABLE,   ///< GSM authentication unacceptable.
     NET_REJ_CAUSE_NOT_AUTHORIZED = 25,               ///< Not authorized for this CSG.
     NET_REJ_CAUSE_SMS_PROVIDED_VIA_GPRS = 28,        ///< SMS provided via GPRS in this routing
@@ -1543,7 +1543,7 @@ ENUM NetRejCause
     NET_REJ_CAUSE_SERVICE_OPTION_NOT_SUPPORTED = 32, ///< Service option not supported.
     NET_REJ_CAUSE_SERVICE_OPTION_NOT_SUBCRIBED,      ///< Requested service option not subscribed.
     NET_REJ_CAUSE_SERVICE_OPTION_OUT_OF_ORDER,       ///< Service option temporarily out of order.
-    NET_REJ_CAUSE_CALL_NOT_IDENTIFIED = 38,          ///< Call cannot be identified.
+    NET_REJ_CAUSE_CALL_NOT_IDENTIFIED = 38,          ///< Call can't be identified.
     NET_REJ_CAUSE_NO_PDP_CONTEXT_ACTIVATED = 40,     ///< No PDP context activated.
     NET_REJ_CAUSE_RETRY_FOR_NEW_CELL = 48,           ///< Retry upon entry into a new cell.
     NET_REJ_CAUSE_INCORRECT_MESSAGE = 95,            ///< Semantically incorrect message.
@@ -1811,7 +1811,7 @@ BITMASK RatBitMask
 
 //--------------------------------------------------------------------------------------------------
 /**
- * 2G/3G band bit mask (64 bits)
+ * 2G/3G band bitmask (64 bits)
  */
 //--------------------------------------------------------------------------------------------------
 BITMASK BandBitMask
@@ -2334,7 +2334,7 @@ EVENT CellInfoChange
  * Event to report Carrier Aggregation (CA) information changes.
  *
  * @b NOTE: Currently only LTE is supported. The event is reported when LTE CA activation status or
- *          active component carrier count changes. PCell/SCell detail-only changes are not reported
+ *          active component carrier count changes. PCell/SCell detail-only changes aren't reported
  *          as CA events. The CAInfo reference delivered to the handler can be used with the LTE CA
  *          getters to read CA information associated with the event.
  */
@@ -2720,7 +2720,7 @@ FUNCTION PreferredOperator GetNextPreferredOperator
 
 //--------------------------------------------------------------------------------------------------
 /**
- *  Gets the details of the given preferred operator.
+ *  Gets the details of the specified preferred operator.
  *
  * @return
  *  - LE_OK -- Succeeded.
@@ -3494,8 +3494,8 @@ FUNCTION bool IsCellularNetworkAvailable
  *  Checks if scan operator is home network.
  *
  * @return
- *  - True -- It is home network.
- *  - False -- Invalid reference or it is not home network.
+ *  - True -- It's home network.
+ *  - False -- Invalid reference or it's not home network.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION bool IsCellularNetworkHome
@@ -4080,7 +4080,7 @@ FUNCTION le_result_t GetHardwareSimConfig
 
 //--------------------------------------------------------------------------------------------------
 /**
- *  Gets the RAT capabilities supported by hardware and SIM based on a given phone ID.
+ *  Gets the RAT capabilities supported by hardware and SIM based on a specified phone ID.
  *
  * @return
  *  - LE_OK -- Succeeded.
@@ -4329,7 +4329,7 @@ FUNCTION le_result_t GetNrIconType
  * @b NOTE: The returned CAInfo reference is generated for the requested phone ID and RAT. Applications
  *          can use the LTE CA getters with this reference to read the CA information obtained for that
  *          query, including status, active CC count, and PCell/SCell details. The returned reference
- *          must be released with taf_radio_DeleteCAInformation() when it is no longer needed. Currently
+ *          must be released with taf_radio_DeleteCAInformation() when it's no longer needed. Currently
  *          only LTE is supported.
  *
  * @return

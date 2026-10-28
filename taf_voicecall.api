@@ -78,7 +78,7 @@
  *
  * The functions of this API are provided by the @b tafVoiceCallSvc application service.
  *
- * The following example illustrates how to bind to the Voice Call service.
+ * The following example shows how to bind to the Voice Call service.
  * @verbatim
    bindings:
    {
@@ -113,7 +113,7 @@
  * To hang up a voice call, an application can use taf_voicecall_End().
  *
  * Applications must use taf_voicecall_Delete() to release the @ref taf_voicecall_CallRef_t voice call
- * reference object when it is no longer used.
+ * reference object when it's no longer used.
  *
  * <HR>
  *
@@ -228,7 +228,7 @@ EVENT State
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Starts a call according to a given phone number and slot ID.
+ * Starts a call according to a specified phone number and slot ID.
  *
  * @return
  * - Reference to the voice call.
@@ -244,7 +244,7 @@ FUNCTION Call Start
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Stops a call according to the given reference ID.
+ * Stops a call according to the specified reference ID.
  *
  * @return
  * - LE_OK -- Succeeded.
@@ -258,7 +258,7 @@ FUNCTION le_result_t End
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Deletes a call according to the given call reference.
+ * Deletes a call according to the specified call reference.
  *
  * @return
  * - LE_OK -- Succeeded.

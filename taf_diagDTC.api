@@ -17,7 +17,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag DTC service.
+ * The following example shows how to bind to the diag DTC service.
  *
  * @verbatim
    bindings:
@@ -32,7 +32,7 @@
  * taf_diagDTC_GetAllService(). Use the
  * returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag DTC server-service-instance for single
+ * The following example shows how to set up a diag DTC server-service-instance for single
  * DTC.
  *
  * @code
@@ -43,7 +43,7 @@
    LE_ASSERT(singleSvcRef != NULL);
    @endcode
  *
- * The following example illustrates how to set up a diag DTC server-service-instance for all DTC.
+ * The following example shows how to set up a diag DTC server-service-instance for all DTC.
  *
  * @code
    taf_diagDTC_AllServiceRef_t allSvcRef;    // Service reference for all DTC
@@ -56,21 +56,21 @@
  * After getting the service reference, an application can call taf_diagDTC_AddStatusHandler() or
  * taf_diagDTC_GetAllService() to register a status change handler.
  *
- * The following example illustrates how to register a status change handler for single DTC.
+ * The following example shows how to register a status change handler for single DTC.
  *
  * @code
    dtcStatusRef = taf_diagDTC_AddStatusHandler(singleSvcRef,
             (taf_diagDTC_StatusHandlerFunc_t)dtcStatusChangeHandler, NULL);
    @endcode
  *
- * The following example illustrates how to register a status change handler for all DTC.
+ * The following example shows how to register a status change handler for all DTC.
  *
  * @code
    allDtcStatusRef = taf_diagDTC_AddAllStatusHandler(allSvcRef,
             (taf_diagDTC_AllStatusHandlerFunc_t)allDtcStatusChangeHandler, NULL);
    @endcode
  *
- * The following example illustrates how to register a clear DTC status change handler for single
+ * The following example shows how to register a clear DTC status change handler for single
  * DTC.
  *
  * @code
@@ -78,7 +78,7 @@
             (taf_diagDTC_ClearStatusHandlerFunc_t)clearDtcStatusChangeHandler, NULL);
    @endcode
  *
- * The following example illustrates how to register a clear all DTC status change handler for
+ * The following example shows how to register a clear all DTC status change handler for
  * all DTC.
  *
  * @code
@@ -88,7 +88,7 @@
  * An application can call taf_diagDTC_AddActivationStatusHandler() to register an activation
  * status change handler.
  *
- * The following example illustrates how to register an activation status change handler for the
+ * The following example shows how to register an activation status change handler for the
  * single DTC.
  *
  * @code
@@ -99,7 +99,7 @@
  * The following APIs are supported for single DTC:
  *
  * - taf_diagDTC_GetService() -- Gets service reference for single DTC.
- * - taf_diagDTC_GetCode() -- Gets the DTC code for the given DTC reference.
+ * - taf_diagDTC_GetCode() -- Gets the DTC code for the specified DTC reference.
  * - taf_diagDTC_ReadStatus() -- Reads DTC status.
  * - taf_diagDTC_SetActivationStatus() -- Sets activation status.
  * - taf_diagDTC_GetActivationStatus() -- Gets activation status.
@@ -321,7 +321,7 @@ EVENT ClearStatus
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the DTC code for the given DTC reference.
+ * Gets the DTC code for the specified DTC reference.
  *
  * @instaging
  * @return
@@ -338,7 +338,7 @@ FUNCTION le_result_t GetCode
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the fault detection counter for the given DTC reference.
+ * Gets the fault detection counter for the specified DTC reference.
  *
  * @instaging
  * @return
@@ -472,7 +472,7 @@ FUNCTION le_result_t ClearInfo
  *
  * @instaging
  * @return
- *     - NULL -- If the DTC was not found or the DTC data list is empty.
+ *     - NULL -- If the DTC wasn't found or the DTC data list is empty.
  *     - Others -- The DTC data list reference.
  */
 //--------------------------------------------------------------------------------------------------
@@ -487,7 +487,7 @@ FUNCTION DataList GetDataList
  *
  * @instaging
  * @return
- *     - NULL -- The DTC data list does not exist.
+ *     - NULL -- The DTC data list doesn't exist.
  *     - Others -- The first DTC data reference.
  */
 //--------------------------------------------------------------------------------------------------
@@ -502,7 +502,7 @@ FUNCTION Data GetFirstData
  *
  * @instaging
  * @return
- *     - NULL -- The DTC data list or the next interface does not exist.
+ *     - NULL -- The DTC data list or the next interface doesn't exist.
  *     - Others -- The next DTC data reference.
  */
 //--------------------------------------------------------------------------------------------------
@@ -518,7 +518,7 @@ FUNCTION Data GetNextData
  * @instaging
  * @return
  *     - LE_OK -- Succeeded.
- *     - LE_NOT_FOUND -- DTC data list was not found.
+ *     - LE_NOT_FOUND -- DTC data list wasn't found.
  *     - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -534,7 +534,7 @@ FUNCTION le_result_t DeleteDataList
  * @instaging
  * @return
  *     - LE_OK -- Succeeded.
- *     - LE_NOT_FOUND -- DTC data was not found.
+ *     - LE_NOT_FOUND -- DTC data wasn't found.
  *     - LE_BAD_PARAMETER -- Bad parameter.
  *     - LE_FAULT -- Failed.
  */
@@ -552,7 +552,7 @@ FUNCTION le_result_t GetDataDtcCode
  * @instaging
  * @return
  *     - LE_OK -- Succeeded.
- *     - LE_NOT_FOUND -- DTC data was not found.
+ *     - LE_NOT_FOUND -- DTC data wasn't found.
  *     - LE_BAD_PARAMETER -- Bad parameter.
  *     - LE_FAULT -- Failed.
  */
@@ -560,7 +560,7 @@ FUNCTION le_result_t GetDataDtcCode
 FUNCTION le_result_t GetDataType
 (
     Data dataRef  IN,                  ///< DTC data reference.
-    DataType dataType  OUT             ///< Data type.
+    DataType dataType  OUT              ///< Data type.
 ) =20;
 
 //--------------------------------------------------------------------------------------------------
@@ -570,7 +570,7 @@ FUNCTION le_result_t GetDataType
  * @instaging
  * @return
  *     - LE_OK -- Succeeded.
- *     - LE_NOT_FOUND -- DTC data was not found.
+ *     - LE_NOT_FOUND -- DTC data wasn't found.
  *     - LE_BAD_PARAMETER -- Bad parameter.
  *     - LE_FAULT -- Failed.
  */
@@ -588,7 +588,7 @@ FUNCTION le_result_t GetRecordNumber
  * @instaging
  * @return
  *     - LE_OK -- Succeeded.
- *     - LE_NOT_FOUND -- DTC data was not found.
+ *     - LE_NOT_FOUND -- DTC data wasn't found.
  *     - LE_BAD_PARAMETER -- Bad parameter.
  *     - LE_FORMAT_ERROR -- Data type is not snapshot data.
  *     - LE_FAULT -- Failed.
@@ -607,7 +607,7 @@ FUNCTION le_result_t GetDataId
  * @instaging
  * @return
  *     - LE_OK -- Succeeded.
- *     - LE_NOT_FOUND -- DTC data was not found.
+ *     - LE_NOT_FOUND -- DTC data wasn't found.
  *     - LE_BAD_PARAMETER -- Bad parameter.
  *     - LE_FAULT -- Failed.
  */

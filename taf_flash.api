@@ -183,7 +183,7 @@ REFERENCE Volume;
 //--------------------------------------------------------------------------------------------------
 ENUM OpenMode
 {
-    READ_ONLY = 1, ///< Read-only.
+    READ_ONLY = 1, ///< read only.
     WRITE_ONLY,    ///< Write-only.
     READ_WRITE     ///< Read and write.
 };

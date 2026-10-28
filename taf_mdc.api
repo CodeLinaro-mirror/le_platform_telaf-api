@@ -43,14 +43,14 @@ USETYPES taf_dcs.api;
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Starts a permanent synchronous data cellular session for the given profile reference.
+ * Starts a permanent synchronous data cellular session for the specified profile reference.
  *
  * @returns
  * - LE_OK                           Successfully made the data call.
  * - LE_BAD_PARAMETER                At least one bad parameter was passed.
- * - LE_NOT_FOUND                    Parameter is invalid or cannot create the data call.
+ * - LE_NOT_FOUND                    Parameter is invalid or can't create the data call.
  * - LE_OUT_OF_RANGE                 PDP type is unknown.
- * - LE_DUPLICATE                    A data session is already connected for the given profile.
+ * - LE_DUPLICATE                    A data session is already connected for the specified profile.
  * - LE_BUSY                         Profile is in use.
  * - LE_IN_PROGRESS                  Session start is already in progress.
  * - LE_TIMEOUT                      Timed out while attempting to make the data call.
@@ -66,14 +66,14 @@ FUNCTION le_result_t StartSession
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Starts a permanent asynchronous data cellular session for the given profile reference.
+ * Starts a permanent asynchronous data cellular session for the specified profile reference.
  *
  * @returns
  * - LE_OK                           Successfully made the data call.
  * - LE_BAD_PARAMETER                At least one bad parameter was passed.
- * - LE_NOT_FOUND                    Parameter is invalid or cannot create the data call.
+ * - LE_NOT_FOUND                    Parameter is invalid or can't create the data call.
  * - LE_OUT_OF_RANGE                 PDP type is unknown.
- * - LE_DUPLICATE                    A data session is already connected for the given profile.
+ * - LE_DUPLICATE                    A data session is already connected for the specified profile.
  * - LE_BUSY                         Profile is in use.
  * - LE_IN_PROGRESS                  Session start is already in progress.
  * - LE_TIMEOUT                      Timed out while attempting to make the data call.
@@ -89,11 +89,11 @@ FUNCTION le_result_t StartSessionAsync
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Synchronously stops a permanent data cellular session for the given profile reference.
+ * Synchronously stops a permanent data cellular session for the specified profile reference.
  *
  * @returns
  * - LE_OK                           Successfully stopped the data call.
- * - LE_NOT_FOUND                    Could not find the data call to stop.
+ * - LE_NOT_FOUND                    Couldn't find the data call to stop.
  * - LE_OUT_OF_RANGE                 PDP type is unknown.
  * - LE_BAD_PARAMETER                At least one bad parameter was passed.
  * - LE_IN_PROGRESS                  Session stop is already in progress.
@@ -110,11 +110,11 @@ FUNCTION le_result_t StopSession
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Asynchronously stops a permanent data cellular session for the given profile reference.
+ * Asynchronously stops a permanent data cellular session for the specified profile reference.
  *
  * @returns
  * - LE_OK                           Successfully stopped the data call.
- * - LE_NOT_FOUND                    Could not find the data call to stop.
+ * - LE_NOT_FOUND                    Couldn't find the data call to stop.
  * - LE_OUT_OF_RANGE                 PDP type is unknown.
  * - LE_BAD_PARAMETER                At least one bad parameter was passed.
  * - LE_IN_PROGRESS                  Session stop is already in progress.

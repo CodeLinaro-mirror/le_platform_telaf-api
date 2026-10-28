@@ -26,7 +26,7 @@
  *
  * The functions of this service are provided by the @b tafWlanSvc application service.
  *
- * The following example illustrates how to bind to the WLAN AP service.
+ * The following example shows how to bind to the WLAN AP service.
  * @verbatim
    bindings:
    {

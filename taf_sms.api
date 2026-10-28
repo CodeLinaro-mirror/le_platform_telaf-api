@@ -46,7 +46,7 @@
  *
  * The functions of this API are provided by the @b tafSMSSvc application service.
  *
- * The following example illustrates how to bind to the SMS service.
+ * The following example shows how to bind to the SMS service.
  * @verbatim
  *
    bindings:
@@ -93,7 +93,7 @@
  *
  * - taf_sms_SetPDU() -- Sets the message with PDU format.
  *
- * The following example illustrates creating, setting up, and deleting a text message object.
+ * The following example shows creating, setting up, and deleting a text message object.
  *
  * @code
 
@@ -128,7 +128,7 @@
 
  * @endcode
  *
- * The following example illustrates setting and reading UCS-2 content. Each uint16_t element is
+ * The following example shows setting and reading UCS-2 content. Each uint16_t element is
  * the UCS-2 code unit value. For example, 0x8FD9 represents Unicode code point U+8FD9. In the
  * SMS TP-User-Data, this value is represented by protocol bytes 0x8F followed by 0xD9.
  *
@@ -159,8 +159,8 @@
     {
         for (size_t i = 0; i < rxLen; i++)
         {
-            // %04X prints uppercase hexadecimal, e.g. 8FD9.
-            // %04x prints lowercase hexadecimal, e.g. 8fd9.
+            // %04X prints uppercase hexadecimal, for example 8FD9.
+            // %04x prints lowercase hexadecimal, for example 8fd9.
             // Both are only display formats for the same uint16_t value.
             LE_INFO("UCS2[%zu] = 0x%04X", i, rxUcs2[i]);
         }
@@ -212,11 +212,11 @@
  * - @ref TAF_SMS_STORAGE_SIM
  *     - The maximum number of messages that can be stored is based on the SIM card.
  *     - When the storage is 100% full, clients can still get incoming message notifications and get
- * the contents of new messages, but new messages will not be persistent after power cycle.
+ * the contents of new messages, but new messages won't be persistent after power cycle.
  * - @ref TAF_SMS_STORAGE_NONE
  *     - Notify only.
  *     - Clients get incoming message notifications and can get the content of new messages, but the
- * messages will not be persistent after power cycle.
+ * messages won't be persistent after power cycle.
  *
  * Preferred storage configuration is persistent in service config tree and can be accessed by the following APIs.
  *
@@ -238,7 +238,7 @@
  *
  * HLOS storage provides more functions to maintain messsage configurations.
  *
- * - taf_sms_LockFromStorage() -- Marks a message as locked and the marked message cannot be deleted.
+ * - taf_sms_LockFromStorage() -- Marks a message as locked and the marked message can't be deleted.
  * - taf_sms_UnlockFromStorage() -- Marks a message as unlocked and the marked message can be deleted.
  *
  * @section c_taf_sms_SmsCenter SMS center configuration
@@ -539,7 +539,7 @@ HANDLER FullStorageHandler
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Event for information on full storage notifications.
+ * Event for information about full storage notifications.
  */
 //--------------------------------------------------------------------------------------------------
 EVENT FullStorageEvent
@@ -549,7 +549,7 @@ EVENT FullStorageEvent
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the first message in the given list.
+ * Gets the first message in the specified list.
  *
  * @return
  * The first message reference in the message list.
@@ -691,14 +691,14 @@ FUNCTION le_result_t SetBinary
  *                  byte of that UCS-2 character in the SMS TP-User-Data.
  *
  *                  Callers should assign numeric uint16 values, for example
- *                  0x8FD9 for U+8FD9. Do not construct the array by copying raw
+ *                  0x8FD9 for U+8FD9. Don't construct the array by copying raw
  *                  PDU bytes into uint16 memory, because uint16 memory layout is
  *                  platform dependent.
  *
  *                  The API uses uint16 numeric values, not hexadecimal strings.
  *                  Therefore hexadecimal letter case has no effect on the value:
  *                  0x8FD9 and 0x8fd9 are identical in C. Documentation, logs, and
- *                  examples normally print UCS-2 values in uppercase hexadecimal
+ *                  examples usually print UCS-2 values in uppercase hexadecimal
  *                  for readability, but callers may use either uppercase or
  *                  lowercase hex literals when constructing the uint16 values.
  *
@@ -868,7 +868,7 @@ FUNCTION le_result_t GetBinary
  *                   effect on the value. For example, if the returned value is
  *                   numeric 0x8FD9, printing it with %04X displays "8FD9", while
  *                   printing it with %04x displays "8fd9". Both representations
- *                   refer to the same uint16 value.
+ *                   reference the same uint16 value.
  *
  * @return
  * - LE_NOT_FOUND -- Invalid message.
@@ -1044,7 +1044,7 @@ FUNCTION MarkUnread
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Marks a message's lock status as locked; the message cannot be deleted from storage.
+ * Marks a message's lock status as locked; the message can't be deleted from storage.
  *
  * @return
  * - LE_NOT_FOUND -- Invalid message.

@@ -79,7 +79,7 @@
  *
  * The functions of this API are provided by the @b tafLocationSvc application service.
  *
- * The following example illustrates how to bind to the Location service.
+ * The following example shows how to bind to the Location service.
  * @verbatim
    bindings:
    {
@@ -105,8 +105,8 @@
  * The taf_locGnss_Enable() API initializes the Location Service and prepares the TelAF
  * location service to serve further requests after setting up internal states.
  *
- * Through the taf_locGnss_Disable() API, the Location Service is de-initialized and location
- * service disallows any further requests until it is enabled again via taf_locGnss_Enable().
+ * Through the taf_locGnss_Disable API, the Location Service is de-initialized and location
+ * service disallows any further requests until it's enabled again via taf_locGnss_Enable().
  *
  * By default, when the service starts up, the Location Service is initialized
  * and is ready to serve incoming requests.
@@ -259,7 +259,7 @@
    @endverbatim
  *
  * The GNSS fix position is calculated by the GNSS engine. Its state can be retrieved with the
- * taf_locGnss_GetPositionState() function. The GNSS fix position states are given by the taf_locGnss_FixState_t
+ * taf_locGnss_GetPositionState() function. The GNSS fix position states are specified by the taf_locGnss_FixState_t
  * enum. The API is triggered inside the PositionHandlerFunction() function to get fix state
  * from the position sample reference.
  * @verbatim
@@ -335,7 +335,7 @@
  * @subsection taf_locGnss_SetGetMinElevation GNSS minimum elevation selection
  *
  * The taf_locGnss_SetMinElevation() function sets the GNSS minimum elevation.
- * Satellites with elevation lower than the minimum elevation will will not be used in computation of position.
+ * Satellites with elevation lower than the minimum elevation will won't be used in computation of position.
  * @verbatim
    uint8_t  minElevation;
    minElevation = 40;
@@ -610,11 +610,11 @@
    }
    @endverbatim
  *
- * - taf_locGnss_ConfigureEngineState() -- Triggered to set the engine state for the given engine type.
+ * - taf_locGnss_ConfigureEngineState() -- Triggered to set the engine state for the specified engine type.
  * @verbatim
    if(taf_locGnss_ConfigureEngineState(TAF_LOCGNSS_ENGINE_TYPE_SPE,TAF_LOCGNSS_ENGINE_STATE_SUSPENDED) == LE_OK)
    {
-     // Process after successfully configuring Engine state for the given Engine type
+     // Process after successfully configuring Engine state for the specified Engine type
    }
    @endverbatim
  *
@@ -1146,7 +1146,7 @@
  * Create a DGNSS injection source
  * with the specified input format.
  *
- * @b NOTE: Only one DGNSS injection source is permitted system-wide at any given time.
+ * @b NOTE: Only one DGNSS injection source is permitted system-wide at any specified time.
  * If the same client calls this API again with the same format, the previously
  * created source reference is returned.
  * If the same client calls this API with a different format, a new source
@@ -1426,7 +1426,7 @@ ENUM State
     STATE_READY,            ///< The Location service state is ready.
     STATE_ACTIVE,           ///< The Location service state is active.
     STATE_DISABLED,         ///< The Location service state is disabled.
-    STATE_MAX               ///< Do not use this state value.
+    STATE_MAX               ///< Don't use this state value.
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -1561,11 +1561,11 @@ BITMASK LocCapabilityType
 //--------------------------------------------------------------------------------------------------
 ENUM LocEngineType
 {
-    LOC_ENGINE_UNKNOWN,     ///< Unknown engine type bit. Do not use it.
+    LOC_ENGINE_UNKNOWN,     ///< Unknown engine type bit. Don't use it.
     LOC_ENGINE_FUSED,       ///< Indicate that the fused/default position is needed to be
                             ///< reported back for the tracking sessions. The default position
                             ///< is the propagated/aggregated reports from all engines running
-                            ///< on the system (e.g.: DR/SPE/PPE) according to QTI algorithm.
+                            ///< on the system (for example: DR/SPE/PPE) according to QTI algorithm.
     LOC_ENGINE_SPE,         ///< Indicate that the unmodified SPE position is needed to be
                             ///< reported back for the tracking sessions.
     LOC_ENGINE_PPE,         ///< Indicate that the unmodified PPE position is needed to be
@@ -1707,7 +1707,7 @@ ENUM DataType
  *
  * @b NOTE:
  *      On failure, NULL is returned.
- *      When the GNSS session was not started, last position sample reference cannot be fetched,
+ *      When the GNSS session wasn't started, last position sample reference can't be fetched,
  *      so null position sample reference will be returned.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1724,7 +1724,7 @@ FUNCTION Sample GetLastSampleRef
  *  - LE_FAULT Failed.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPositionState
@@ -1738,7 +1738,7 @@ FUNCTION le_result_t GetPositionState
  * Releases the position sample per client session.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION ReleaseSampleRef
@@ -1760,16 +1760,16 @@ FUNCTION ReleaseSampleRef
  *
  * @b NOTE: The latitude and longitude values are based on the WGS84 standard coordinate system.
  *
- * @b NOTE: The latitude and longitude values are given in degrees with 6 decimal places like:
+ * @b NOTE: The latitude and longitude values are specified in degrees with 6 decimal places like:
  *       Latitude +48858300 = 48.858300 degrees North
  *       Longitude +2294400 = 2.294400 degrees East
- *       The latitude and longitude values are given in degrees, minutes, seconds in NMEA frame.
+ *       The latitude and longitude values are specified in degrees, minutes, seconds in NMEA frame.
  *
  * @b NOTE: In case the function returns LE_OUT_OF_RANGE, some of the retrieved parameters may be
  *       valid. Compare them with INT32_MAX.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLocation
@@ -1787,7 +1787,7 @@ FUNCTION le_result_t GetLocation
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the position sample direction as per client session. Direction of movement is the
+ * Gets the position sample direction according to client session. Direction of movement is the
  * direction that the vehicle or person is actually moving.
  *
  * @return
@@ -1795,7 +1795,7 @@ FUNCTION le_result_t GetLocation
  *  - LE_OUT_OF_RANGE  At least one of the retrieved parameters is invalid.
  *  - LE_OK            Succeeded.
  *
- * @b NOTE: Direction and direction accuracy are given in degrees with 1 decimal place: 1755 = 175.5
+ * @b NOTE: Direction and direction accuracy are specified in degrees with 1 decimal place: 1755 = 175.5
  * degrees.
  * Direction ranges from 0 to 359.9 degrees, where 0 is True North.
  *
@@ -1805,7 +1805,7 @@ FUNCTION le_result_t GetLocation
  * @b NOTE: directionPtr and directionAccuracyPtr can be set to NULL if not needed.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetDirection
@@ -1833,7 +1833,7 @@ FUNCTION le_result_t GetDirection
  *       valid. Compare them with INT32_MAX.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
  *
  * @b NOTE: altitudePtr and altitudeAccuracyPtr can be set to NULL if not needed.
  */
@@ -1864,7 +1864,7 @@ FUNCTION le_result_t GetAltitude
  *       valid. Compare them with UINT32_MAX.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
  *
  *
  * @b WARNING: The horizontal speed accuracy is platform dependent.
@@ -1896,7 +1896,7 @@ FUNCTION le_result_t GetHorizontalSpeed
  *       valid. Compare them with INT32_MAX.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
  *
  *
  * @b WARNING: The vertical speed accuracy is platform dependent.
@@ -1921,7 +1921,7 @@ FUNCTION le_result_t GetVerticalSpeed
 
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
  *
  *
  * This function is deprecated; le_gnss_GetLeapSeconds should be used instead.
@@ -1944,13 +1944,13 @@ FUNCTION le_result_t  GetGpsLeapSeconds
  *  - LE_OK            Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or null pointers to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
 */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetDate
 (
     Sample positionSampleRef IN, ///< Position sample reference.
-    uint16 year OUT,             ///< UTC year A.D., e.g., 2022.
+    uint16 year OUT,             ///< UTC year A.D., for example 2022.
     uint16 month OUT,            ///< UTC month of the year; range is 1 to 12.
     uint16 day OUT               ///< UTC days of the month; range is 1 to 31.
 ) = 14;
@@ -1965,7 +1965,7 @@ FUNCTION le_result_t GetDate
  *  - LE_OK            Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or null pointers to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
 */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetTime
@@ -1996,7 +1996,7 @@ FUNCTION le_result_t Enable
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Starts a GNSS session by triggering engine reports to receive the fixes as per client.
+ * Starts a GNSS session by triggering engine reports to receive the fixes according to client.
  *
  * @return
  *  - LE_FAULT         Failed.
@@ -2127,7 +2127,7 @@ FUNCTION le_result_t GetConstellation
 ENUM ConstellationArea
 {
     UNSET_AREA,               ///< Unset area for constellation.
-    WORLDWIDE_AREA,           ///< World wide area for constellation.
+    WORLDWIDE_AREA,           ///< worldwide area for constellation.
     OUTSIDE_US_AREA           ///< Outside US area for constellation.
 };
 
@@ -2509,7 +2509,7 @@ ENUM LocationAggregationType
 {
     LOC_OUTPUT_ENGINE_FUSED,        ///< This is the propagated/aggregated report
                                     ///< from the fixes of all engines running on the
-                                    ///< system (e.g., DR/SPE/PPE).
+                                    ///< system (for example DR/SPE/PPE).
     LOC_OUTPUT_ENGINE_SPE,          ///< This fix is the unmodified fix from modem GNSS engine.
     LOC_OUTPUT_ENGINE_PPE,          ///< This is the unmodified fix from PPP engine.
     LOC_OUTPUT_ENGINE_VPE           ///< This is the unmodified fix from VPE engine.
@@ -2524,8 +2524,8 @@ ENUM LocationReliability
 {
     RELIABILITY_UNKNOWN  = -1,    ///< Unknown location reliability.
     RELIABILITY_NOT_SET  = 0,     ///< Location reliability is not set. The reliability
-                                  ///< of this position report could not be determined.
-                                  ///< It could be unreliable/reliable.
+                                  ///< of this position report couldn't be determined.
+                                  ///< It can be unreliable/reliable.
     RELIABILITY_VERY_LOW = 1,     ///< Location reliability is very low.
                                   ///< Use it at your own risk.
     RELIABILITY_LOW = 2,          ///< Location reliability is low, little, or no
@@ -2660,7 +2660,7 @@ ENUM ReportStatus {
     REPORT_STATUS_UNKNOWN = -1,      ///< Report status is unknown.
     REPORT_STATUS_SUCCESS = 0,       ///< Report status is successful. The engine is able to calculate the desired fix.
                                      ///< Most of the fields in position sample will be valid.
-    REPORT_STATUS_INTERMEDIATE = 1,  ///< Report is still in progress. The engine has not completed its
+    REPORT_STATUS_INTERMEDIATE = 1,  ///< Report is still in progress. The engine hasn't completed its
                                      ///< calculations when this report was generated. Accuracy of various
                                      ///< fields is non-optimal. Only some of the fields in position sample
                                      ///< will be valid.
@@ -2677,7 +2677,7 @@ ENUM ReportStatus {
 ENUM XtraDataStatus
 {
     XTRA_DATA_STATUS_UNKNOWN,   ///< If XTRA feature is disabled or if XTRA feature is enabled,
-                                ///< but XTRA daemon has not yet retrieved the assistance data status
+                                ///< but XTRA daemon hasn't yet retrieved the assistance data status
                                 ///< from modem on early stage of device bootup, XTRA data status
                                 ///< will be unknown.
     XTRA_DATA_STATUS_NOT_AVAIL, ///< If XTRA feature is enabled, but XTRA data is not present
@@ -2727,10 +2727,10 @@ STRUCT DrParams
                           ///< dead reckoning positioning engine. The multiplicative scale factor is
                           ///< applied to the received vehicle speed value (in meters/second) to
                           ///< obtain the true vehicle speed. Range is 0.9 to 1.1.
-                          ///< @b NOTE: The scale factor is specific to a given vehicle make and model.
+                          ///< @b NOTE: The scale factor is specific to a specified vehicle make and model.
     double speedFactorUnc;///< Vehicle speed scale factor uncertainty (68% confidence) configuration
                           ///< input for the dead reckoning positioning engine. Range is 0.0 to 0.1.
-                          ///< @b NOTE: The scale factor uncertainty is specific to a given
+                          ///< @b NOTE: The scale factor uncertainty is specific to a specified
                           ///< vehicle make and model.
     double gyroFactor;    ///< Gyroscope scale factor configuration input for the dead reckoning
                           ///< positioning engine.The multiplicative scale factor is applied
@@ -2829,7 +2829,7 @@ STRUCT GnssMeasurementInfo {
   GnssSystem gnssConstellation; ///< Specifies GNSS Constellation Type
 
   uint16 gnssSvId;              ///< GNSS SV ID
-                                ///< For SV ID information, refer to @SvUsedInPosition.
+                                ///< For SV ID information, see @SvUsedInPosition.
 };
 
 //------------------------------------------------------------------------------------------------
@@ -2911,7 +2911,7 @@ FUNCTION State GetState
  *       valid. Compare them with UINT8_MAX.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
 */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetSatellitesStatus
@@ -2932,7 +2932,7 @@ FUNCTION le_result_t GetSatellitesStatus
  *  - LE_FAULT         Failed.
  *  - LE_NOT_PERMITTED The Location service state is not ready.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error and the
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
  *       client will be killed.
 */
 //--------------------------------------------------------------------------------------------------
@@ -2946,14 +2946,14 @@ FUNCTION le_result_t GetAcquisitionRate
  * Gets the TTFF in milliseconds per client session.
  *
  * @return
- *  - LE_BUSY          Not fixed position and TTFF cannot be measured.
+ *  - LE_BUSY          Not fixed position and TTFF can't be measured.
  *  - LE_NOT_PERMITTED The Location service state is not enabled or not started.
  *  - LE_OK            Succeeded.
  *  - LE_FAULT         Failed.
  *
  * @b NOTE: This API is intended exclusively for testing purposes.
  *
- *       Please follow these steps before initiating the tests:
+ *       Follow these steps before initiating the tests:
  *       1.Set the AUTO_START_GNSS parameter in the /etc/gps.conf file to zero and reboot the device
  *       to apply the changes.
  *       2.Ensure all other GNSS clients are disabled.
@@ -2962,10 +2962,10 @@ FUNCTION le_result_t GetAcquisitionRate
  *       rate and is the most precise acquisition at 100ms (10Hz).
  *
  *       In case of start and hot start, the TTFF only represents the time between starting or
- *       restarting to receive the reports and receiving first fix reports since these APIs do not
+ *       restarting to receive the reports and receiving first fix reports since these APIs don't
  *       restart the underlying GNSS engine.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error and the
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
  *       client will be killed.
 */
 //--------------------------------------------------------------------------------------------------
@@ -2995,7 +2995,7 @@ FUNCTION le_result_t GetTtff
  *       valid.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
 */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetSatellitesInfo
@@ -3021,7 +3021,7 @@ FUNCTION le_result_t GetSatellitesInfo
  *  - LE_OK            Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetTimeAccuracy
@@ -3043,13 +3043,13 @@ FUNCTION le_result_t GetTimeAccuracy
  * @b NOTE: The epoch time is the number of seconds elapsed.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetEpochTime
 (
     Sample positionSampleRef  IN, ///< Position sample reference.
-    uint64 milliseconds OUT       ///< Epoch time in milli seconds since Jan 1, 1970.
+    uint64 milliseconds OUT       ///< Epoch time in milliseconds since Jan 1, 1970.
 ) = 30;
 
 //--------------------------------------------------------------------------------------------------
@@ -3081,11 +3081,12 @@ FUNCTION le_result_t SetDopResolution
  *  - LE_OK            Succeeded.
  *
  *
- * @b NOTE: The DOP value is given with 3 decimal places by default, i.e., DOP value 2200 = 2.200
+ * @b NOTE: The DOP value is specified with 3 decimal places by default; for example, DOP value
+ *       2200 = 2.200
  *       The resolution can be modified by calling the @c taf_locGnss_SetDopResolution() function.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetDilutionOfPrecision
@@ -3106,7 +3107,7 @@ FUNCTION le_result_t GetDilutionOfPrecision
  * @b NOTE: Insertion of each UTC leap second is usually decided about six months in advance by the
  *       International Earth Rotation and Reference Systems Service (IERS).
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is considered a fatal
+ * @b NOTE: If the caller passes a null pointer to this function, it's considered a fatal
  *       error and the client will be killed.
  *
  * @b NOTE: If the return value of a parameter is INT32_MAX/UINT64_MAX, the parameter is not valid.
@@ -3132,7 +3133,7 @@ FUNCTION le_result_t GetLeapSeconds
  *  - LE_OK            Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position sample reference or null pointers to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetGpsTime
@@ -3214,7 +3215,7 @@ FUNCTION le_result_t ForceFactoryRestart
  *  - LE_NOT_PERMITTED The Location service state is not enabled or not started.
  *  - LE_OK            Succeeded.
  *
- * @b NOTE: This API can be used to restart the Location service. It is equivalent calling taf_locGnss_Stop()
+ * @b NOTE: This API can be used to restart the Location service. It's equivalent calling taf_locGnss_Stop()
  *       and taf_locGnss_Start().
  */
 //--------------------------------------------------------------------------------------------------
@@ -3284,7 +3285,7 @@ FUNCTION le_result_t StartMode
  *  - LE_FAULT       Failed.
  *  - LE_NOT_PERMITTED The Location service state is not enabled or not started.
  *
- * @b NOTE: If the caller passes n null pointer to this function, it is a fatal error and the
+ * @b NOTE: If the caller passes n null pointer to this function, it's a fatal error and the
  *       client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3306,8 +3307,8 @@ FUNCTION le_result_t GetMinElevation
  * @b WARNING: This function may be subject to limitations depending on the platform.
  *
  * @b NOTE: Some NMEA sentences are unsupported depending on the platform.
- *       Setting an unsuported NMEA sentence will not report an error but
- *       we cannot receive the NMEA callback function to fetch the same.
+ *       Setting an unsuported NMEA sentence won't report an error but
+ *       we can't receive the NMEA callback function to fetch the same.
  *
  *
  */
@@ -3326,7 +3327,7 @@ FUNCTION le_result_t SetNmeaSentences
  *  - LE_FAULT          Failed.
  *  - LE_NOT_PERMITTED  Location service is neither ready nor active.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error and the
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
  *       client will be killed.
  *
  */
@@ -3350,7 +3351,7 @@ FUNCTION le_result_t GetNmeaSentences
  *  - LE_OUT_OF_RANGE   Dead reckoning parameters out of range.
  *  - LE_NOT_PERMITTED  Location service is not ready.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error, the
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error, the
  *       client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3383,7 +3384,7 @@ FUNCTION le_result_t GetSupportedNmeaSentences
  *  - LE_FAULT          Failed.
  *  - LE_NOT_PERMITTED  Location service is not ready.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error and the
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
  *       client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3403,7 +3404,7 @@ FUNCTION le_result_t ConfigureEngineState
  *  - LE_FAULT          Failed.
  *  - LE_NOT_PERMITTED  Location service is not active.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error and the
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
  *       client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3423,7 +3424,7 @@ FUNCTION le_result_t ConfigureRobustLocation
  *  - LE_FAULT          Failed.
  *  - LE_NOT_PERMITTED  Location service is not active.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error and the
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error and the
  *       client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3493,7 +3494,7 @@ FUNCTION le_result_t ConfigureSecondaryBandConstellations
  *  - LE_FAULT          Failed.
  *  - LE_NOT_PERMITTED  The Location service is not in the Active state.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 
@@ -3501,7 +3502,7 @@ FUNCTION le_result_t ConfigureSecondaryBandConstellations
 FUNCTION le_result_t GetMagneticDeviation
 (
     Sample positionSampleRef    IN, ///< Position sample reference.
-    int32 magneticDeviationPtr  OUT ///< MagneticDeviation in degrees. It is the difference between
+    int32 magneticDeviationPtr  OUT ///< MagneticDeviation in degrees. It's the difference between
                                     ///< the bearing to true north and the bearing shown on magnetic
                                     ///< compass. The deviation is positive when the magnetic north
                                     ///< is east of true north.
@@ -3517,20 +3518,20 @@ FUNCTION le_result_t GetMagneticDeviation
  *  - LE_FAULT          Failed.
  *  - LE_NOT_PERMITTED  The Location service is not in the Active state.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetEllipticalUncertainty
 (
     Sample positionSampleRef          IN, ///< Position sample reference.
-    uint32 horUncEllipseSemiMajorPtr OUT, ///< Horizontal semi-major elliptical uncertainty. It is
+    uint32 horUncEllipseSemiMajorPtr OUT, ///< Horizontal semi-major elliptical uncertainty. It's
                                           ///< semi-major axis of horizontal elliptical uncertainty.
                                           ///< Units: Meters Uncertainty is defined with 39% confidence level.
-    uint32 horUncEllipseSemiMinorPtr OUT, ///< Horizontal semi-minor elliptical uncertainty. It is
+    uint32 horUncEllipseSemiMinorPtr OUT, ///< Horizontal semi-minor elliptical uncertainty. It's
                                           ///< semi-minor axis of horizontal elliptical uncertainty.
                                           ///< Units: Meters Uncertainty is defined with 39% confidence level.
-    uint8  horConfidencePtr          OUT  ///< Horizontal confidence level. It is defined with 39% confidence level.
+    uint8  horConfidencePtr          OUT  ///< Horizontal confidence level. It's defined with 39% confidence level.
 ) = 55;
 
 //--------------------------------------------------------------------------------------------------
@@ -3543,7 +3544,7 @@ FUNCTION le_result_t GetEllipticalUncertainty
  *  - LE_BAD_PARAMETER  Invalid lever arm parameter provided.
  *  - LE_NOT_PERMITTED  The Location service is not in the ready state.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3562,7 +3563,7 @@ FUNCTION le_result_t SetLeverArmConfig
  *  - LE_BAD_PARAMETER  Invalid engine type parameter provided.
  *  - LE_NOT_PERMITTED  The Location service is not in the ready state.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3582,7 +3583,7 @@ FUNCTION le_result_t SetEngineType
  *
  * @b NOTE: When robust location is enabled, comformity index will be returned.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3605,7 +3606,7 @@ FUNCTION le_result_t GetConformityIndex
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3625,7 +3626,7 @@ FUNCTION le_result_t GetCalibrationData
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3645,7 +3646,7 @@ FUNCTION le_result_t GetBodyFrameData
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3670,7 +3671,7 @@ FUNCTION le_result_t GetVRPBasedLLA
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3692,7 +3693,7 @@ FUNCTION le_result_t GetVRPBasedVelocity
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3712,7 +3713,7 @@ FUNCTION le_result_t GetSvUsedInPosition
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  *
  * @deprecated This function is deprecated.  Use taf_locGnss_GetNavigationSolution instead.
@@ -3721,7 +3722,7 @@ FUNCTION le_result_t GetSvUsedInPosition
 FUNCTION le_result_t GetSbasCorrection
 (
     Sample positionSampleRef IN,    ///< Position sample reference.
-    uint32 sbasMaskPtr OUT          ///< SBAS bit mask @ref taf_locGnss_SbasBitMask.
+    uint32 sbasMaskPtr OUT          ///< SBAS bitmask @ref taf_locGnss_SbasBitMask.
 ) = 64;
 
 //--------------------------------------------------------------------------------------------------
@@ -3734,7 +3735,7 @@ FUNCTION le_result_t GetSbasCorrection
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3753,15 +3754,15 @@ FUNCTION le_result_t GetPositionTechnology
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLocationInfoValidity
 (
     Sample positionSampleRef IN,    ///< Position sample reference.
-    uint32 validityMaskPtr OUT,     ///< Validity bit mask. @ref LocationInfoValidity
-    uint64 validityExMaskPtr OUT    ///< Validity ex bit mask. @ref LocationInfoExValidity
+    uint32 validityMaskPtr OUT,     ///< Validity bitmask. @ref LocationInfoValidity
+    uint64 validityExMaskPtr OUT    ///< Validity ex bitmask. @ref LocationInfoExValidity
 ) = 66;
 
 //--------------------------------------------------------------------------------------------------
@@ -3774,14 +3775,14 @@ FUNCTION le_result_t GetLocationInfoValidity
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLocationOutputEngParams
 (
     Sample positionSampleRef IN,    ///< Position sample reference.
-    uint16 engMaskPtr OUT,          ///< Engine type bit mask. @ref EngineMask
+    uint16 engMaskPtr OUT,          ///< Engine type bitmask. @ref EngineMask
                                     ///< This parameter is valid only when engine
                                     ///< type is TAF_LOCGNSS_LOC_OUTPUT_ENGINE_FUSED.
     uint16 engTypePtr OUT           ///< Location engine type. @ref LocationAggregationType
@@ -3797,7 +3798,7 @@ FUNCTION le_result_t GetLocationOutputEngParams
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3818,7 +3819,7 @@ FUNCTION le_result_t GetReliabilityInformation
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3849,7 +3850,7 @@ FUNCTION le_result_t GetStdDeviationAzimuthInfo
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3867,12 +3868,12 @@ FUNCTION le_result_t GetRealTimeInformation
  * @return
  *  - LE_OK             Succeeded.
  *  - LE_FAULT          Failed.
- *  - LE_BAD_PARAMETER  The given positionSampleRef is invalid.
+ *  - LE_BAD_PARAMETER  The specified positionSampleRef is invalid.
  *  - LE_OUT_OF_RANGE   The retrieved parameter is invalid.
  *  - LE_NO_MEMORY      The array length of measInfoPtr is zero.
  *  - LE_OVERFLOW       The array length of measInfoPtr is greater than MEASUREMENT_INFO_MAX.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3890,17 +3891,17 @@ FUNCTION le_result_t GetMeasurementUsageInfo
  * @return
  *  - LE_OK             Succeeded.
  *  - LE_FAULT          Failed.
- *  - LE_BAD_PARAMETER  The given positionSampleRef is invalid.
+ *  - LE_BAD_PARAMETER  The specified positionSampleRef is invalid.
  *  - LE_NO_MEMORY      The reportStatus is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetReportStatus
 (
     Sample positionSampleRef IN,    ///< Position sample reference.
-    int32 reportStatus OUT          ///< Engine type bit mask @ref taf_locGnss_ReportStatus.
+    int32 reportStatus OUT          ///< Engine type bitmask @ref taf_locGnss_ReportStatus.
 ) = 72;
 
 //--------------------------------------------------------------------------------------------------
@@ -3913,7 +3914,7 @@ FUNCTION le_result_t GetReportStatus
  *  - LE_BAD_PARAMETER  The positionSampleRef is invalid.
  *  - LE_NO_MEMORY      The altMeanSeaLevel is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3935,7 +3936,7 @@ FUNCTION le_result_t GetAltitudeMeanSeaLevel
  *  - LE_NO_MEMORY      The array length of sVIdsPtr is zero.
  *  - LE_OVERFLOW       The array length of sVIdsPtr is greater than MEASUREMENT_INFO_MAX.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3947,7 +3948,7 @@ FUNCTION le_result_t GetSVIds
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the satellite's vehicle information of a given constellation
+ * Gets the satellite's vehicle information of a specified constellation
  * per client session.
  *
  * @instaging
@@ -3964,7 +3965,7 @@ FUNCTION le_result_t GetSVIds
  *          Valid SBAS station ID ranges are 120–158 and 183–191.
  *
  * @b NOTE: If the caller passes an invalid position sample reference to this function,
- *       it is a fatal error and the client will be killed.
+ *       it's a fatal error and the client will be killed.
 */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetSatellitesInfoEx
@@ -4002,7 +4003,7 @@ FUNCTION le_result_t SetMinGpsWeek
  * configured via SetMinGpsWeek can not be applied to the GNSS standard position engine(SPE)
  * when the engine is in middle of a session. In poor GPS signal condition, the session may
  * take up to 255 seconds to finish. If after 255 seconds of invoking SetMinGpsWeek, the
- * returned value still does not match, then the caller need to reapply the setting by invoking
+ * returned value still doesn't match, then the caller need to reapply the setting by invoking
  * SetMinGpsWeek again.
  *
  * @return
@@ -4021,7 +4022,7 @@ FUNCTION le_result_t GetMinGpsWeek
 //------------------------------------------------------------------------------------------------
 /**
  * Gets the GNSS capability information per client session.
- * To know capability bit mask @ref LocCapabilityType.
+ * To know capability bitmask @ref LocCapabilityType.
  *
  * @return
  *  - LE_OK             Succeeded.
@@ -4061,7 +4062,7 @@ FUNCTION le_result_t SetNmeaConfiguration
     NmeaBitMask nmeaMask          IN,  ///< Bitmask for enabled NMEA sentence types.
     GeodeticDatumType datumType   IN,  ///< Specify the datum type to be configured.
     LocEngineType engineType      IN   ///< Specify the Engine type for which Nmea sentences
-                                       ///< should be generated. Also refer to @ref LocEngineType
+                                       ///< should be generated. Also see @ref LocEngineType
 ) = 79;
 
 //------------------------------------------------------------------------------------------------
@@ -4078,7 +4079,7 @@ FUNCTION le_result_t SetNmeaConfiguration
 FUNCTION le_result_t GetXtraStatus
 (
     XtraStatusParams xtraParams OUT ///< Specify XTRA assistant data's current status,
-                                    ///< validity, and whether it is enabled.
+                                    ///< validity, and whether it's enabled.
 ) = 80;
 
 //------------------------------------------------------------------------------------------------
@@ -4123,7 +4124,7 @@ FUNCTION le_result_t SetDRConfigValidity
  *  - LE_OK             Succeeded.
  *  - LE_FAULT          Failed.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  * and the client will be killed.
  */
 
@@ -4131,8 +4132,8 @@ FUNCTION le_result_t SetDRConfigValidity
 FUNCTION le_result_t GetGptpTime
 (
     Sample positionSampleRef IN, ///< Position sample reference.
-    uint64 gPtpTime OUT,         ///< Gptp time stamp in nanoseconds.
-    uint64 gPtpTimeUnc OUT       ///< Gptp time stamp uncertainty in nanoseconds.
+    uint64 gPtpTime OUT,         ///< Gptp timestamp in nanoseconds.
+    uint64 gPtpTimeUnc OUT       ///< Gptp timestamp uncertainty in nanoseconds.
 ) = 83;
 
 //--------------------------------------------------------------------------------------------------
@@ -4159,7 +4160,7 @@ FUNCTION le_result_t DeleteDRSensorCalData
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4180,7 +4181,7 @@ FUNCTION le_result_t GetDRSolutionStatus
 
  *
  * @b NOTE: If the caller passes an invalid position sample reference or a null pointer to this
- *       function, it is a fatal error and the client will be killed.
+ *       function, it's a fatal error and the client will be killed.
  *
  *
 */
@@ -4401,7 +4402,7 @@ EVENT Measurement
 //--------------------------------------------------------------------------------------------------
 /**
  * Gets the frequency for GNSS measurements generated at NHz or not per client session.
- * For NHz, we only support 10-NHz here for the HIGH_RATE_MEASUREMENT and 1HZ for MEASUREMENT in GnssReportType.
+ * For NHz, this API supports 10-NHz here for the HIGH_RATE_MEASUREMENT and 1HZ for MEASUREMENT in GnssReportType.
  *
  * @instaging
  *
@@ -4473,7 +4474,7 @@ FUNCTION le_result_t GetMeasurementsData
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Releases the measurement sample as per client session.
+ * Releases the measurement sample according to client session.
  *
  * @instaging
  *
@@ -4551,26 +4552,26 @@ FUNCTION le_result_t  GetMeasDataValidityMask
  */
 //--------------------------------------------------------------------------------------------------
 BITMASK NavigationSolutionType {
-    NAV_SBAS_SOLUTION_IONO,           ///< Bit mask to specify whether
+    NAV_SBAS_SOLUTION_IONO,           ///< Bitmask to specify whether
                                       ///< SBAS ionospheric solution is used.
-    NAV_SBAS_SOLUTION_FAST,           ///< Bit mask to specify whether
+    NAV_SBAS_SOLUTION_FAST,           ///< Bitmask to specify whether
                                       ///< SBAS fast solution is used.
-    NAV_SBAS_SOLUTION_LONG,           ///< Bit mask to specify whether
+    NAV_SBAS_SOLUTION_LONG,           ///< Bitmask to specify whether
                                       ///< SBAS long solution is used.
-    NAV_SBAS_INTEGRITY,               ///< Bit mask to specify whether
+    NAV_SBAS_INTEGRITY,               ///< Bitmask to specify whether
                                       ///< SBAS integrity information is used.
-    NAV_DGNSS_SOLUTION,               ///< Bit mask to specify whether
+    NAV_DGNSS_SOLUTION,               ///< Bitmask to specify whether
                                       ///< DGNSS solution is used.
-    NAV_RTK_SOLUTION,                 ///< Bit mask to specify whether
+    NAV_RTK_SOLUTION,                 ///< Bitmask to specify whether
                                       ///< RTK solution is used.
-    NAV_PPP_SOLUTION,                 ///< Bit mask to specify whether
+    NAV_PPP_SOLUTION,                 ///< Bitmask to specify whether
                                       ///< PPP solution is used.
-    NAV_RTK_FIXED_SOLUTION,           ///< Bit mask to specify whether RTK fixed solution is used.
+    NAV_RTK_FIXED_SOLUTION,           ///< Bitmask to specify whether RTK fixed solution is used.
                                       ///< If only solution RTK is set,
                                       ///< fixes shall be treated as RTK_FLOAT solution.
                                       ///< If both solutions RTK and RTK_FIXED are set,
                                       ///< fixes shall be treated as RTK_FIXED solution.
-    NAV_ONLY_SBAS_CORRECTED_SV_USED   ///< Bit mask to specify
+    NAV_ONLY_SBAS_CORRECTED_SV_USED   ///< Bitmask to specify
                                       ///< only SBAS corrected SV is used.
 };
 
@@ -4586,13 +4587,13 @@ BITMASK NavigationSolutionType {
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   If the retrieved parameter is invalid.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 FUNCTION le_result_t GetNavigationSolution
 (
     Sample positionSampleRef IN,       ///< Position sample reference.
-    uint32 navSolution OUT          ///< Navigation solution bit mask @ref taf_locGnss_NavigationSolutionType.
+    uint32 navSolution OUT          ///< Navigation solution bitmask @ref taf_locGnss_NavigationSolutionType.
 ) = 98;
 
 //--------------------------------------------------------------------------------------------------
@@ -4605,7 +4606,7 @@ FUNCTION le_result_t GetNavigationSolution
  *  - LE_OK             Succeeded.
  *  - LE_FAULT          Failed.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 FUNCTION le_result_t GetDgnssStationIds
@@ -4646,7 +4647,7 @@ REFERENCE DgnssSource;
 //--------------------------------------------------------------------------------------------------
 /**
  * Creates a DGNSS source.
- * Only one source is permitted at any given time. If a new source is to be used, user must call
+ * Only one source is permitted at any specified time. If a new source is to be used, user must call
  * taf_locGnss_ReleaseDgnssSource() to release the previous source before calling this function.
  *
  * @instaging
@@ -4779,8 +4780,8 @@ FUNCTION le_result_t ConfigureOsnma
  * Sets the integrity risk level to be used by the specified modem engine for protection level
  * calculation in the position report.
  *
- * @b NOTE: If this API is not called for a particular engine, the engine will not calculate
- *       protection levels and will not include them in its position report.
+ * @b NOTE: If this API is not called for a particular engine, the engine won't calculate
+ *       protection levels and won't include them in its position report.
  *
  * @b NOTE: The valid range of the integrity risk is [1, 4e9 - 1], corresponding to an
  *       actual probability range of [2.5e-10, 1 - 2.5e-10].
@@ -4791,7 +4792,7 @@ FUNCTION le_result_t ConfigureOsnma
  *  - LE_OK             Succeeded.
  *  - LE_FAULT          Failed.
  *  - LE_NOT_PERMITTED  The Location service state is not ready or active.
- *  - LE_NOT_SUPPORTED  Protection levels are not supported by the specified engine.
+ *  - LE_NOT_SUPPORTED  Protection levels aren't supported by the specified engine.
  *  - LE_OUT_OF_RANGE   The integrityRisk parameter is outside the valid range.
  *
  */
@@ -4815,10 +4816,10 @@ FUNCTION le_result_t SetEngineIntegrityRisk
  *  - LE_FAULT          Failed.
  *
  * @b NOTE: This API is valid only if integrity risk has been configured and is within
- *       the valid range. If integrity risk is disabled, protection levels will not
+ *       the valid range. If integrity risk is disabled, protection levels won't
  *       be available and this API will return LE_FAULT.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //------------------------------------------------------------------------------------------------
@@ -4833,7 +4834,7 @@ FUNCTION le_result_t GetProtectionLevels
 //------------------------------------------------------------------------------------------------
 /**
  * Gets BaselineLength per client session.
- * BaselineLength means the distance between the basestation and the receiver.
+ * BaselineLength means the distance between the base station and the receiver.
  *
  * @instaging
  *
@@ -4841,7 +4842,7 @@ FUNCTION le_result_t GetProtectionLevels
  *  - LE_OK             Succeeded.
  *  - LE_FAULT          Failed.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //------------------------------------------------------------------------------------------------
@@ -4863,7 +4864,7 @@ FUNCTION le_result_t GetBaselineLength
  *  - LE_OK             Succeeded.
  *  - LE_FAULT          Failed.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //------------------------------------------------------------------------------------------------
@@ -4879,7 +4880,7 @@ FUNCTION le_result_t GetAgeOfCorrections
  * of protection level parameters.
  *
  * @b NOTE: Valid range is [1, 4e9 - 1]. Values outside the valid range mean the integrity risk
- * is disabled. When integrity risk is disabled, protection level parameters will not be available.
+ * is disabled. When integrity risk is disabled, protection level parameters won't be available.
  *
  * @instaging
  *
@@ -4888,7 +4889,7 @@ FUNCTION le_result_t GetAgeOfCorrections
  *  - LE_FAULT          Failed.
  *  - LE_OUT_OF_RANGE   The integrityRiskUsed parameter is outside the valid range.
  *
- * @b NOTE: If the caller passes a null pointer to this function, it is a fatal error
+ * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  *       and the client will be killed.
  */
 //------------------------------------------------------------------------------------------------
@@ -4907,7 +4908,7 @@ FUNCTION le_result_t GetIntegrityRiskUsed
  *
  * @return
  *   - LE_OK               Succeeded.
- *   - LE_BAD_PARAMETER    Invalid dataType or resolution provided.
+ *   - LE_BAD_PARAMETER    Invalid data type or resolution provided.
  *   - LE_NOT_PERMITTED The Location service state is not ready or active.
  *   - LE_FAULT            Failed.
  *
@@ -4916,7 +4917,7 @@ FUNCTION le_result_t GetIntegrityRiskUsed
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetDataResolution
 (
-    DataType   dataType   IN,   ///< Location field group to configure.
+    DataType   dataType    IN,   ///< Location field group to configure.
     Resolution resolution IN    ///< Decimal place resolution to apply.
 ) = 112;
 
@@ -4929,7 +4930,7 @@ FUNCTION le_result_t SetDataResolution
  *
  * @return
  *   - LE_OK               Succeeded.
- *   - LE_BAD_PARAMETER    Invalid dataType or resolution provided.
+ *   - LE_BAD_PARAMETER    Invalid data type or resolution provided.
  *   - LE_NOT_PERMITTED The Location service state is not ready or active.
  *   - LE_FAULT            Failed.
  *
@@ -4938,6 +4939,6 @@ FUNCTION le_result_t SetDataResolution
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetDataResolution
 (
-    DataType    dataType    IN,    ///< Location field group to query.
+    DataType    dataType     IN,    ///< Location field group to query.
     Resolution  resolution  OUT    ///< Current resolution for that field group.
 ) = 113;

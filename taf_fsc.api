@@ -51,7 +51,7 @@
  *
  * The functions of this API are provided by the @b tafKeyStoreSvc application service.
  *
- * The following example illustrates how to bind to the FS-Crypt service.
+ * The following example shows how to bind to the FS-Crypt service.
  * @verbatim
    bindings:
    {
@@ -63,7 +63,7 @@
  *
  * FS-Crypt storage can be initialized by calling taf_fsc_GetStorageRef() with the specified
  * directory path as the input parameter. If the specified directory doesn't exist in the current system,
- * a new one with the given name will be created. A storage reference is returned to the client for
+ * a new one with the specified name will be created. A storage reference is returned to the client for
  * FS-Crypt storage operations.
  *
  * Applications only call the following interfaces to finish storage manipulation and there is no need
@@ -75,7 +75,7 @@
  * - taf_fsc_UnlockStorage() -- Adds an FS-Crypt key to the kernel keyring to unlock the directory.
  * - taf_fsc_DeleteStorage() -- Cleans the FS-Crypt directory and ecryption key.
  *
- * The following example illustrates how to initialize FS-Crypt storage and lock the directory.
+ * The following example shows how to initialize FS-Crypt storage and lock the directory.
  * @code
     le_result_t result;
     taf_fsc_StorageRef_t storageRef = taf_fsc_GetStorageRef("/app/test", &result);
@@ -145,7 +145,7 @@ REFERENCE Storage;
  * The detailed status is reported in the 'result' output parameter:
  *     - LE_OK            -- Succeeded.
  *     - LE_NOT_PERMITTED -- Operation not permitted (for example, insufficient permission on the directory).
- *     - LE_NOT_FOUND     -- The specified directory or required key material could not be found/created.
+ *     - LE_NOT_FOUND     -- The specified directory or required key material couldn't be found/created.
  *     - LE_FAULT         -- Other internal error in process.
  */
 //--------------------------------------------------------------------------------------------------
@@ -162,7 +162,7 @@ FUNCTION Storage GetStorageRef
  * @return
  *     - LE_OK -- Succeeded.
  *     - LE_BAD_PARAMETER -- Bad parameter(s).
- *     - LE_NOT_FOUND -- The key does not exist or is not provisioned.
+ *     - LE_NOT_FOUND -- The key doesn't exist or is not provisioned.
  *     - LE_FAULT -- Error in process.
  */
 //--------------------------------------------------------------------------------------------------
@@ -178,7 +178,7 @@ FUNCTION le_result_t LockStorage
  * @return
  *     - LE_OK -- Succeeded.
  *     - LE_BAD_PARAMETER -- Bad parameter(s).
- *     - LE_NOT_FOUND -- Key does not exist.
+ *     - LE_NOT_FOUND -- Key doesn't exist.
  *     - LE_FAULT -- Error in process.
  */
 //--------------------------------------------------------------------------------------------------
@@ -194,7 +194,7 @@ FUNCTION le_result_t UnlockStorage
  * @return
  *     - LE_OK -- Succeeded.
  *     - LE_BAD_PARAMETER -- Bad parameter(s).
- *     - LE_NOT_FOUND -- Key does not exist.
+ *     - LE_NOT_FOUND -- Key doesn't exist.
  *     - LE_FAULT -- Error in process.
  */
 //--------------------------------------------------------------------------------------------------

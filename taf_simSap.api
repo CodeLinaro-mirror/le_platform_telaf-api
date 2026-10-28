@@ -76,13 +76,13 @@
  * bridge between RSIM and the host applications. This allows an application to convey APDU
  * requests to the remote SIM and help APDU to get responses from the modem through the RSIM service.
  * A SAP service is needed for applications that want to communicate through RSIM service related
- * to SIM I/O e.g. APDU, ATR sends messages to the SIM which located at remote side.
+ * to SIM I/O for example APDU, ATR sends messages to the SIM which located at remote side.
  *
  * @section taf_simSap_binding IPC interfaces binding
  *
  * The functions of this API are provided by the @b tafRemoteSimSvc application service.
  *
- * The following example illustrates how to bind to the SAP service.
+ * The following example shows how to bind to the SAP service.
  * @verbatim
    bindings:
    {
@@ -121,7 +121,7 @@
    @endverbatim
  *
  * Applications must use @ref taf_simSap_RemoveMessageHandler() to release the @ref taf_simSap_MessageHandlerRef_t
- * message handler reference object when it is no longer used.
+ * message handler reference object when it's no longer used.
  *
  * <HR>
  *

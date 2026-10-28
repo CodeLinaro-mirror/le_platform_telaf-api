@@ -77,14 +77,14 @@
  * A remote SIM profile is needed for applications that want to add, delete, enable, or disable
  * a SIM profile locally or remotely.
  *
- * @b NOTE: These APIs are designed solely for trial purposes and are not intended for use in
+ * @b NOTE: These APIs are designed only for trial purposes and aren't intended for use in
  * commercial deployments.
  *
  * @section taf_simRsp_binding IPC interfaces binding
  *
  * The functions this API are provided by the @b tafSimCardSvc application service.
  *
- * The follwoing example illustrates how to bind to the Remote SIM Profile service.
+ * The follwoing example shows how to bind to the Remote SIM Profile service.
  * @verbatim
    bindings:
    {
@@ -117,7 +117,7 @@
  * profileId passed as parameters.
  *
  * Applications must use @ref taf_simRsp_RemoveProfileDownloadHandler() to release the @ref taf_simRsp_ProfileDownloadHandlerRef_t
- * download handler reference object when it is no longer used.
+ * download handler reference object when it's no longer used.
  *
  * <HR>
  *
@@ -186,7 +186,7 @@ ENUM PolicyRuleType
 {
     PROFILE_DISABLE_NOT_ALLOWED,     ///< Disabling the profile is not allowed.
     PROFILE_DELETE_NOT_ALLOWED,      ///< Deletion of the profile is not allowed.
-    PROFILE_DELETE_ON_DISABLE,       ///< Deletion of the profile is required when it is successfully disabled.
+    PROFILE_DELETE_ON_DISABLE,       ///< Deletion of the profile is required when it's successfully disabled.
 };
 
 /**
@@ -209,8 +209,8 @@ ENUM DownloadErrorCause
     MEMORY,                           ///< Error due to no memory.
     UNSUPPORTED_PROFILE_CLASS,        ///< Unsupported profile class.
     PPR_NOT_ALLOWED,                  ///< Profile policy rules not allowed.
-    END_USER_REJECTION,               ///< End user rejection.
-    END_USER_POSTPONED,               ///< End user postponed.
+    END_USER_REJECTION,               ///< User rejection.
+    END_USER_POSTPONED,               ///< User postponed.
 };
 
 /**
@@ -218,8 +218,8 @@ ENUM DownloadErrorCause
  */
 ENUM UserConsentReasonType
 {
-    USER_REJECTION = 0,          ///< End user rejection.
-    USER_POSTPONED               ///< End user postponed.
+    USER_REJECTION = 0,          ///< User rejection.
+    USER_POSTPONED               ///< User postponed.
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -288,7 +288,7 @@ EVENT  ProfileUserConsent
 HANDLER  ProfileConfirmationCodeHandler
 (
     taf_sim.Id         slotId  IN,                 ///< SIM slot ID.
-    string             profileName[NAME_LEN]  IN   ///< Profile name.
+    string             profileName[NAME_LEN]  IN   ///< Profilename.
 );
 
 //-------------------------------------------------------------------------------------------------

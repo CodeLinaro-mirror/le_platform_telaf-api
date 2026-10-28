@@ -49,7 +49,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag DoIP service.
+ * The following example shows how to bind to the diag DoIP service.
  *
  * @verbatim
    bindings:
@@ -63,7 +63,7 @@
  * A diag DoIP service reference can be got using taf_diagDoIP_GetService().
  * Use the returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag DoIP server-service-instance.
+ * The following example shows how to set up a diag DoIP server-service-instance.
  *
  * @code
    taf_diagDoIP_ServiceRef_t svcRef;    // Service reference
@@ -227,7 +227,7 @@ REFERENCE Service;
 //-------------------------------------------------------------------------------------------------
 FUNCTION Service GetService
 (
-    uint16 Identifier  IN    ///< For DoIP node, it is logical address.
+    uint16 Identifier  IN    ///< For DoIP node, it's logical address.
 ) = 0;
 
 //--------------------------------------------------------------------------------------------------
@@ -272,7 +272,7 @@ FUNCTION le_result_t GetVIN
 /**
  * Sets the EID(Entify Identification) into DoIP stack.
  *
- * @b NOTE: if the EID is "a2:8c:ed:3e:38:14", please input "a28ced3e3814".
+ * @b NOTE: For an EID of "a2:8c:ed:3e:38:14", give "a28ced3e3814" to @c eid.
  *
  * @b NOTE: The process exits if an invalid reference is passed.
  *
@@ -312,7 +312,7 @@ FUNCTION le_result_t GetEID
 /**
  * Sets the GID(Group Identification) into DoIP stack.
  *
- * @b NOTE: if the GID is "a2:8c:ed:3e:38:14", please input "a28ced3e3814".
+ * @b NOTE: For a GID of "a2:8c:ed:3e:38:14", give "a28ced3e3814" to @c gid.
  *
  * @b NOTE: The process exits if an invalid reference is passed.
  *
@@ -384,7 +384,7 @@ EVENT Event
 (
     Service svcRef  IN,         ///< Service reference.
     uint16 vlanId IN,           ///< Rx event of specific interface's VLAN ID.
-                                ///< If the interface does not have a VLAN ID, input 0.
+                                ///< If the interface doesn't have a VLAN ID, input 0.
     EventHandler handler IN     ///< DoIP event handler.
 ) = (7,8);
 

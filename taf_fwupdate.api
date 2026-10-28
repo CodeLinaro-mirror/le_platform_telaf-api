@@ -95,7 +95,7 @@ DEFINE MAX_VERS_LEN = 256;
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Reboots the device to the active slot.
+ * restarts the device to the active slot.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION RebootToActive

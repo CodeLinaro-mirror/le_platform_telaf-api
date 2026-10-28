@@ -49,7 +49,7 @@
  *
  * All functions of this API are provided by the @b tafDataCallSvc application service.
  *
- * The following example illustrates how to bind to the data call service.
+ * The following example shows how to bind to the data call service.
  *
  * @verbatim
    bindings:
@@ -146,8 +146,8 @@
  * - taf_dcs_GetDefaultPhoneIdAndProfileId() -- Gets the default phone ID and profile index.
  * - taf_dcs_SetDefaultProfileIndexEx() -- Sets the default profile corresponding to the specified phone ID and profile index.
  * - taf_dcs_GetDefaultProfileIndexEx() -- Gets the default profile corresponding to the specified phone ID.
- * - taf_dcs_GetProfileEx() -- Gets the profile reference for the given phone ID and profile index.
- * - taf_dcs_GetPhoneId() -- Gets the phone ID for the given profile reference.
+ * - taf_dcs_GetProfileEx() -- Gets the profile reference for the specified phone ID and profile index.
+ * - taf_dcs_GetPhoneId() -- Gets the phone ID for the specified profile reference.
  * - taf_dcs_GetPhoneIdByInterfaceName() -- Gets the phone ID by the interface name.
  *
  * @section c_taf_dcs_manage_profiles Managing profiles
@@ -1040,7 +1040,7 @@ ENUM HwAccelerationState
  *
  * @struct taf_dcs_StateInfo_t
  * @var taf_dcs_StateInfo_t::ipType
- * The pdp type of this event, e.g., which pdp (IPv4/IPv6) is supported on a CONNECTED event.
+ * The pdp type of this event, for example which pdp (IPv4/IPv6) is supported on a CONNECTED event.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1074,14 +1074,14 @@ STRUCT RoamingStatusInd
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Starts a synchronous data cellular session for the given profile reference.
+ * Starts a synchronous data cellular session for the specified profile reference.
  *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed
  *  - LE_NOT_FOUND -- Parameter is invalid or couldn't create the data call.
  *  - LE_OUT_OF_RANGE -- PDP type is unknown.
- *  - LE_DUPLICATE -- If the data session is already connected for the given profile.
+ *  - LE_DUPLICATE -- If the data session is already connected for the specified profile.
  *  - LE_IN_PROGRESS -- The profile is in use and a data call is in progress.
  *  - LE_TIMEOUT -- Timed out when attempting to make the data call.
  *  - LE_NOT_POSSIBLE -- Data profile is not yet created.
@@ -1115,7 +1115,7 @@ HANDLER AsyncSessionHandler
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Starts (asynchronously) a cellular data session for the given profile reference.
+ * Starts (asynchronously) a cellular data session for the specified profile reference.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1127,7 +1127,7 @@ FUNCTION StartSessionAsync
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Stops (synchronously) a cellular data session for the given profile reference.
+ * Stops (synchronously) a cellular data session for the specified profile reference.
  *
  * @return
  *  - LE_OK            -- Succeeded.
@@ -1148,7 +1148,7 @@ FUNCTION le_result_t StopSession
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Stops (asynchronously) a cellular data session for the given profile reference.
+ * Stops (asynchronously) a cellular data session for the specified profile reference.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1166,7 +1166,7 @@ FUNCTION StopSessionAsync
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
  *  - LE_NOT_POSSIBLE -- Invalid status.
- *  - LE_NOT_FOUND -- Cannot find the interface name.
+ *  - LE_NOT_FOUND -- Can't find the interface name.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetInterfaceName
@@ -1254,7 +1254,7 @@ HANDLER ThrottledStatusHandler
 //--------------------------------------------------------------------------------------------------
 /**
  * Event to report APN throttled status. The handler will be called separately for every APN
- * that is throttled or unthrottled.
+ * that's throttled or unthrottled.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -1289,7 +1289,7 @@ HANDLER HwAccelerationStateHandler
  * acceleration path.<br>
  * If reported state is TAF_DCS_HW_ACCELERATION_ACTIVE: Data calls that are started after
  * this event invocation will be hardware accelerated. Data calls that are already started will
- * continue without hardware acceleration. Clients could stop and restart active data calls in
+ * continue without hardware acceleration. Clients can stop and restart active data calls in
  * order to use hardware acceleration.
  *
  * @instaging
@@ -1612,7 +1612,7 @@ FUNCTION le_result_t SetDefaultProfileIndex
  *
  * Traffic from devices tethered to MDM via default network interfaces such as eth0, ecm0, and mhi0
  * will be directed to rmnet_data that was brought up with default profile. Traffic initiated within
- * MDM or EAP that is destined for WAN network and is not bound to a WAN interface will be routed by
+ * MDM or EAP that's destined for WAN network and is not bound to a WAN interface will be routed by
  * default to WAN network corresponding to the default profile index.
  *
  * @return
@@ -1646,7 +1646,7 @@ FUNCTION le_result_t GetDefaultProfileIndexEx
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the profile reference for the given profile index.
+ * Gets the profile reference for the specified profile index.
  *
  * @b NOTE: For Dual Sim-Single Active (DSSA) mode and Dual Sim-Dual Active (DSDA) mode, this API gets
  * the profile reference with phone ID 1.
@@ -1665,7 +1665,7 @@ FUNCTION Profile GetProfile
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the profile reference for the given phone ID and profile ID.
+ * Gets the profile reference for the specified phone ID and profile ID.
  *
  * @return
  *  - NULL -- Error.
@@ -1693,7 +1693,7 @@ FUNCTION Profile GetProfileEx
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_DUPLICATE -- Profile already created.
  *  - Others -- Failed.
  */
@@ -1705,13 +1705,13 @@ FUNCTION le_result_t CreateProfile
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Deletes the profile with the given reference. Once a profile is deleted, the profile reference is
+ * Deletes the profile with the specified reference. Once a profile is deleted, the profile reference is
  * no longer valid.
  *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_BUSY -- Profile connection state is not DISCONNECTED. App should stop data and then delete
  *               the profile.
  *  - LE_FAULT -- Failed.
@@ -1724,9 +1724,9 @@ FUNCTION le_result_t DeleteProfile
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the profile index for the given profile reference.
+ * Gets the profile index for the specified profile reference.
  *
- * @b NOTE: This API will be depreacted. Please use taf_dcs_GetProfileId().
+ * @b NOTE: This API will be depreacted. Use taf_dcs_GetProfileId().
  *
  * @return
  *  - uint32 -- The profile index.
@@ -1740,11 +1740,11 @@ FUNCTION uint32 GetProfileIndex
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the profile ID for the given profile reference.
+ * Gets the profile ID for the specified profile reference.
  *
  * @return
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - Others -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1758,12 +1758,12 @@ FUNCTION le_result_t GetProfileId
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the phone ID for the given profile reference.
+ * Gets the phone ID for the specified profile reference.
  *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_FAULT -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1779,7 +1779,7 @@ FUNCTION le_result_t GetPhoneId
  *
  * @return
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_FAULT -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1812,7 +1812,7 @@ FUNCTION le_result_t GetAPN
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_FAULT -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1846,7 +1846,7 @@ FUNCTION le_result_t GetProfileName
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_FAULT -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1863,7 +1863,7 @@ FUNCTION le_result_t SetTechPreference
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetTechPreference
@@ -1911,7 +1911,7 @@ FUNCTION le_result_t GetApnTypes
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_FAULT -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1944,7 +1944,7 @@ FUNCTION Pdp GetPDP
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- Could not retrieve the profile information.
+ *  - LE_NOT_FOUND -- Couldn't retrieve the profile information.
  *  - LE_FAULT -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2093,7 +2093,7 @@ FUNCTION le_result_t GetAPNThrottledPLMN
  *  - LE_BAD_PARAMETER -- Parameter error.
  *  - LE_NOT_POSSIBLE  -- Data profile is not created.
  *  - LE_UNAVAILABLE   -- Data call is not active.
- *  - LE_NOT_FOUND     -- Internal context cannot be found.
+ *  - LE_NOT_FOUND     -- Internal context can't be found.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetMaxDataBitRates
@@ -2116,7 +2116,7 @@ FUNCTION le_result_t GetMaxDataBitRates
  *  - LE_BAD_PARAMETER -- Parameter error.
  *  - LE_NOT_POSSIBLE  -- Data profile is not created.
  *  - LE_UNAVAILABLE   -- Data call is still active.
- *  - LE_NOT_FOUND     -- Internal context cannot be found.
+ *  - LE_NOT_FOUND     -- Internal context can't be found.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetCallEndReason
@@ -2166,7 +2166,7 @@ FUNCTION le_result_t GetQosId
 
 //--------------------------------------------------------------------------------------------------
 /**
- *  Gets the details of the given QOS flow parameter mask.
+ *  Gets the details of the specified QOS flow parameter mask.
  *
  * @instaging
  *
@@ -2535,7 +2535,7 @@ FUNCTION le_result_t GetThroughputQuality
  *
  * @return
  *  - LE_OK        -- Succeeded.
- *  - LE_NOT_FOUND -- Profile reference was not found.
+ *  - LE_NOT_FOUND -- Profile reference wasn't found.
  *  - LE_FAULT     -- Failed.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2544,7 +2544,6 @@ FUNCTION le_result_t SetInterface
     Profile profileRef             IN, ///< The profile reference.
     string  inteface[NAME_MAX_LEN] IN  ///< The interface name.
 ) = 80;
-
 
 //--------------------------------------------------------------------------------------------------
 /**
@@ -2609,7 +2608,7 @@ REFERENCE TcpKeepAliveOffload;
 /**
  * Registers a TCP connection to monitor for keep-alive offload.
  *
- * Enabling a monitor does not, by itself, start sending keep-alive packets. Use
+ * Enabling a monitor doesn't, by itself, start sending keep-alive packets. Use
  * taf_dcs_StartTcpKeepAliveOffload() on the returned reference.
  *
  * @instaging
@@ -2639,7 +2638,7 @@ FUNCTION le_result_t EnableTcpMonitor
  *
  * @return
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_FOUND -- The monitor reference was not found.
+ *  - LE_NOT_FOUND -- The monitor reference wasn't found.
  *  - LE_UNSUPPORTED -- Not supported by the platform.
  *  - LE_TIMEOUT -- Response timed out.
  *  - LE_FAULT -- Failed.
@@ -2662,7 +2661,7 @@ FUNCTION le_result_t DisableTcpMonitor
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- At least one bad parameter was passed.
- *  - LE_NOT_FOUND -- The monitor reference was not found.
+ *  - LE_NOT_FOUND -- The monitor reference wasn't found.
  *  - LE_DUPLICATE -- An offload is already active for this monitor.
  *  - LE_UNSUPPORTED -- Not supported by the platform.
  *  - LE_TIMEOUT -- Response timed out.
@@ -2686,7 +2685,7 @@ FUNCTION le_result_t StartTcpKeepAliveOffload
  *
  * @return
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_FOUND -- The offload reference was not found.
+ *  - LE_NOT_FOUND -- The offload reference wasn't found.
  *  - LE_UNSUPPORTED -- Not supported by the platform.
  *  - LE_TIMEOUT -- Response timed out.
  *  - LE_FAULT -- Failed.

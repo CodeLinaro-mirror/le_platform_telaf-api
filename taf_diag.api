@@ -19,7 +19,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag service.
+ * The following example shows how to bind to the diag service.
  *
  * @verbatim
    bindings:
@@ -30,10 +30,10 @@
  *
  * @section c_taf_diag_enableCondition_API Enable condition API
  *
- * taf_diag_SetEnableCondition() can be used to set enable condition status for given enable ID
+ * taf_diag_SetEnableCondition() can be used to set enable condition status for specified enable ID
  * to fulfilled or not fulfilled.
  *
- * The following example illustrates how to set the enable condition to fulfilled.
+ * The following example shows how to set the enable condition to fulfilled.
  *
  * @code
    le_result_t result = taf_diagEvent_SetEnableCondition(ENABLE_CONDITION_ID, true);
@@ -44,10 +44,10 @@
    }
    @endcode
  *
- * taf_diag_GetEnableConditionStatus() can be used to get enable condition status for given
+ * taf_diag_GetEnableConditionStatus() can be used to get enable condition status for specified
  * enable ID.
  *
- * The following example illustrates how to get the enable condition status.
+ * The following example shows how to get the enable condition status.
  *
  * @code
    bool enableStatus = taf_diag_GetEnableConditionStatus(ENABLE_CONDITION_ID);
@@ -68,7 +68,7 @@
  * Get a diag service reference using taf_diag_GetService(). Use the returned
  * reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag server-service-instance.
+ * The following example shows how to set up a diag server-service-instance.
  *
  * @code
    taf_diag_ServiceRef_t svcRef;    // Service reference
@@ -131,7 +131,7 @@
             (taf_diag_StateChangeHandlerFunc_t)TesterStateEventHandler, NULL);
    LE_ERROR_IF((handlerRef == NULL), "taf_diag_AddTesterStateHandler returns NULL!");
 
-   // To remove the handler function, when it is not needed.
+   // To remove the handler function, when it's not needed.
    taf_diag_RemoveTesterStateHandler(handlerRef);
 
    // To release the tester state msg after getting the state change notification.
@@ -289,7 +289,7 @@ FUNCTION Service GetService
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Sets VLAN ID to the service. If the VLAN ID is not found or does not exist, it will return an
+ * Sets VLAN ID to the service. If the VLAN ID is not found or doesn't exist, it will return an
  * error.
  *
  * @instaging
@@ -468,7 +468,7 @@ FUNCTION le_result_t RemoveSvc
  *
  * @instaging
  *
- * @b NOTE: Only use this API in restart scenarios. After it is called, the diag service stops
+ * @b NOTE: Only use this API in restart scenarios. After it's called, the diag service stops
  * working and TCP communication must be re-established once the system restarts.
  *
  * @result

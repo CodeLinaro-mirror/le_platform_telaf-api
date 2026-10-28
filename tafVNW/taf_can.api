@@ -41,7 +41,7 @@
  * <HR>
  *
  * A controller area network (CAN) is a robust vehicle bus standard designed to allow
- * microcontrollers and devices to communicate with each other. It is a high-integrity
+ * microcontrollers and devices to communicate with each other. It's a high-integrity
  * serial bus system for networking intelligent devices and has emerged as the standard
  * in-vehicle network.
  *
@@ -49,7 +49,7 @@
  *
  * The functions of this API are provided by the @b tafCanSvc application service.
  *
- * The following example illustrates how to bind to the CAN service.
+ * The following example shows how to bind to the CAN service.
  * @verbatim
    bindings:
    {
@@ -85,7 +85,7 @@
  *
  * @subsection c_taf_can_SetFilter Set filter
  *
- * Sets filter to receive CAN frame for the given frame ID.
+ * Sets filter to receive CAN frame for the specified frame ID.
  * Applications can set filters with taf_can_SetFilter().
  *
  * In the example code snippet, the filter is set to receive CAN frames for frame ID "0x123"
@@ -102,8 +102,8 @@
  *
  * @subsection c_taf_can_loopback_EnableDisable Enable/disable loopback
  *
- * If local loopback is enabled, the messages sent from the given interface (can0/can1/..)
- * are looped back to the same CAN interface, so all applications bound with the given
+ * If local loopback is enabled, the messages sent from the specified interface (can0/can1/..)
+ * are looped back to the same CAN interface, so all applications bound with the specified
  * CAN interface can receive the message.
  *
  * Applications can enable or disable loopback with the taf_can_EnableLoopback()
@@ -150,7 +150,7 @@
  * - taf_can_IsFdSupported() -- Checks whether the device supports FD frames or not.
  *
  * - taf_can_EnableFdFrame() -- If the device supports CAN FD frames then it needs to enable
- *                              it because it is off by default. Once CAN-FD frame is enabled,
+ *                              it because it's off by default. Once CAN-FD frame is enabled,
  *                              the application can send both CAN frames and CAN FD frames.
  *
  * - taf_can_GetFdStatus() -- Checks whether the CAN FD frame is enabled or not.
@@ -359,14 +359,14 @@ REFERENCE CanFrame;
 
 FUNCTION CanInterface CreateCanInf
 (
-    string infName[INTERFACE_NAME_MAX_LEN] IN,    ///< CAN interface name, e.g., can0, can1, etc.
+    string infName[INTERFACE_NAME_MAX_LEN] IN,    ///< CAN interface name, for example can0, can1, etc.
     InfProtocol canInfType IN                     ///< CAN interface type.
 ) = 0;
 
 //-------------------------------------------------------------------------------------------------
 
 /**
- * Sets a filter to receive CAN frame for the given frame ID.
+ * Sets a filter to receive CAN frame for the specified frame ID.
  *
  * @return
  * - LE_OK -- Filter successfully set.
@@ -386,7 +386,7 @@ FUNCTION le_result_t SetFilter
 //-------------------------------------------------------------------------------------------------
 
 /**
- * Enables loopback message sending from the given CAN interface (can0/can1/..).
+ * Enables loopback message sending from the specified CAN interface (can0/can1/..).
  *
  * @return
  * - LE_OK -- Local loopback successfully enabled.
@@ -405,7 +405,7 @@ FUNCTION le_result_t EnableLoopback
 //-------------------------------------------------------------------------------------------------
 
 /**
- * Disables loopback message sending from the given CAN interface (can0/can1/..).
+ * Disables loopback message sending from the specified CAN interface (can0/can1/..).
  *
  * @return
  * - LE_OK -- Local loopback successfully disabled.

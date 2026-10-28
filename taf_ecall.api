@@ -29,7 +29,7 @@
  * TafECallSvc allows users to start an eCall, talk/converse through an eCall, send MSD
  * information, and send location info to PSAPs.
  *
- * The following example illustrates how to bind to eCall services.
+ * The following example shows how to bind to eCall services.
  *
  * @verbatim
    bindings:
@@ -45,7 +45,8 @@
  * - taf_ecall_ForceOnlyMode() -- This API makes the eCall operating mode eCall only. Only emergency
  *   numbers should be used to start eCall sessions in this mode. The modem may not try to register
  *   with the cellular network. The modem is forced to behave as only eCalls are allowed regardless
- *   of the the U/SIM operation mode. This change persists through device reboot, i.e., power cycles.
+ *   of the the U/SIM operation mode. This change persists through device reboot, for example,
+ *   power cycles.
  *
  * - taf_ecall_ForcePersistentOnlyMode() -- This function is deprecated and taf_ecall_ForceOnlyMode()
  *   should be used instead.
@@ -59,7 +60,7 @@
  *   operation mode of the modem or NAD.
  *   The various operation modes can be:
  *   - @ref TAF_ECALL_MODE_NORMAL -- The modem acts as the U/SIM eCall operation mode.
- *   - @ref TAF_ECALL_MODE_ECALL -- eCall only mode as per U/SIM operation mode or forced by
+ *   - @ref TAF_ECALL_MODE_ECALL -- eCall only mode according to U/SIM operation mode or forced by
  *                                  the application through the taf_ecall_ForceOnlyMode() API.
  *   - @ref TAF_ECALL_MODE_FORCED_PERSISTENT_ONLY -- Deprecated.
  *
@@ -128,7 +129,7 @@
  *
  * @section taf_ecall_timer_configuration NAD eCall deregistration time
  *
- * Network Access Device (NAD), i.e. the modem, deregistration allows the device to remain
+ * Network Access Device (NAD), for example the modem, deregistration allows the device to remain
  * registered to the network for an amount of time after the eCall is ended, either remotely or
  * the user hangs up locally using taf_ecall_End().
  * The deregistration duration can be set using the taf_ecall_SetNadDeregistrationTime() API and
@@ -139,12 +140,12 @@
  * network for a duration of time and then automatically deregisters from the network upon
  * expiration of the timer.
  *
- * Moreover, when NAD (i.e. Modem) is in <b>eCall Only</b> mode and an eCall has been cleared-down
+ * Moreover, when NAD (for example Modem) is in <b>eCall Only</b> mode and an eCall has been cleared-down
  * by the PSAP or by taf_ecall_End(), then a user can terminate eCall registration anytime after
  * T9 but before T10 expiration by calling the taf_ecall_TerminateRegistration() API.
  *
  * The taf_ecall_SetNadClearDownFallbackTime() API is used to set the time value of a
- * <em>clear down fallback timer</em> which starts when an eCall connects, so that if the NAD does not receive a clear
+ * <em>clear down fallback timer</em> which starts when an eCall connects, so that if the NAD doesn't receive a clear
  * down indication from network or a clear down message (AL-ACK) from the PSAP during an ecall and then
  * automatically triggers an eCall end upon expiration of the timer.
  *
@@ -160,7 +161,7 @@
  * @section taf_ecall_redial_configuration NAD eCall initial failed
  *
  * The dial parameters for a failed initial call in the Europe regulatory eCall system can be set using the following
- * APIs. Note that this configuration is not persistent after modem reboots. The range of the number of redial attempts
+ * APIs. Note that this configuration is not persistent after a modem reset. The range of the number of redial attempts
  * is [1,10] and the default value is 10. The default dial intervals between dial attempts are follows and users can
  * set the initial dial interval to be equal to or greater than the default value.
  * - 1st redial interval: the default value is 5 seconds and the supported range is from 5 to 30 seconds.
@@ -174,10 +175,10 @@
  * If another application wants to use the eCall service when a session is already active, the
  * taf_ecall_StartManual(), taf_ecall_StartAutomatic(), taf_ecall_StartTest(), taf_ecall_StartPrivate()
  * functions will return
- * @ref LE_BUSY error and the eCall session which is in progress will not be interrupted or disturbed.
+ * @ref LE_BUSY error and the eCall session which is in progress won't be interrupted or disturbed.
  * The application may get the session progress 'state' using API like @ref taf_ecall_GetState() and
  * @ref taf_ecall_AddStateChangeHandler().
- * A manual eCall cannot disturb an automatic eCall and vice-versa.
+ * A manual eCall can't disturb an automatic eCall and vice-versa.
  *
  * @section taf_ecall_msd Minimum Set of Data (MSD)
  *
@@ -193,7 +194,7 @@
  * - taf_ecall_ResetMsdEuroNCAPRolloverDetected() -- Resets the rollover detected for Euro NCAP
  *   additional data of the vehicle.
  * - taf_ecall_SetMsdEuroNCAPIIDeltaV() -- Sets the IIDeltaV for Euro NCAP additional data of the vehicle.
- * - taf_ecall_SetMsdTimeStamp() -- Sets the MSD timestamp as the given value.
+ * - taf_ecall_SetMsdTimeStamp() -- Sets the MSD timestamp as the specified value.
  * - taf_ecall_ResetMsdTimeStamp() -- Resets the MSD timestamp to the system time before session start.
  * - taf_ecall_SetMsdControlBits() -- Sets the MSD control automatic activation and test call bits.
  *
@@ -215,7 +216,7 @@
  * publication is prepared by Technical Committee CEN/TC 278 "Intelligent Transport Systems") or import
  * an MSD with maximum length of 255 bytes for Private eCall over IMS.
  *
- * @b WARNING: The imported MSD does not consider the values provided by the
+ * @b WARNING: The imported MSD doesn't consider the values provided by the
  *             taf_ecall_SetMsdXxx() APIs. It overwrites any MSD imported or encoded previously.
  *
  * @b WARNING: The imported MSD may overwrite the control flags (automatic and test eCall) set by
@@ -256,7 +257,7 @@
  * To end an emergency call, an application can use taf_ecall_End().
  *
  * Applications must use taf_ecall_Delete() to release @ref taf_ecall_CallRef_t emergency call
- * reference object when it is no longer used.
+ * reference object when it's no longer used.
  *
  * @section taf_ecall_usage_flow Typical application call flow
  *
@@ -393,9 +394,9 @@ ENUM State
     STATE_ENDED,                              ///< Call stopped.
     STATE_RESET,                              ///< Not supported.
     STATE_COMPLETED,                          ///< Not supported.
-    STATE_FAILED,                             ///< If the modem crashes or reboots while an eCall is in progress, the system will report
+    STATE_FAILED,                             ///< If the modem crashes or undergoes a modem reset while an eCall is in progress, the system will report
                                               ///< a "modem unavailable" event to eCall service. This state indicates that the modem is
-                                              ///< temporarily inaccessible and cannot continue the eCall operation.
+                                              ///< temporarily inaccessible and can't continue the eCall operation.
     STATE_END_OF_REDIAL_PERIOD,               ///< Ended call of the redial period.
     STATE_T2_EXPIRED,                         ///< T2 timer expired.
     STATE_TIMEOUT_T3,                         ///< Not  supported.
@@ -431,7 +432,7 @@ ENUM State
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Recently terminated call end reasons (normally ended or failed).
+ * Recently terminated call end reasons (usually ended or failed).
  */
 //-------------------------------------------------------------------------------------------------
 ENUM TerminationReason
@@ -507,7 +508,7 @@ ENUM TerminationReason
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Recently terminated call redial reason (normally ended or failed).
+ * Recently terminated call redial reason (usually ended or failed).
  */
 //-------------------------------------------------------------------------------------------------
 ENUM TerminationRedialReason
@@ -516,9 +517,9 @@ ENUM TerminationRedialReason
    TERMINATION_REDIAL_REASON_CALL_ORIG_FAILURE = 1,      ///< Redial will be attempted due to eCall origination failure.
    TERMINATION_REDIAL_REASON_CALL_DROP = 2,              ///< Redial will be attempted as the eCall is terminated
                                                          ///< before thereciept of MSD Transmission status.
-   TERMINATION_REDIAL_REASON_MAX_REDIAL_ATTEMPTED = 3,   ///< Redial will not be attempted as the maximum redial count
+   TERMINATION_REDIAL_REASON_MAX_REDIAL_ATTEMPTED = 3,   ///< Redial won't be attempted as the maximum redial count
                                                          ///< is reached.
-   TERMINATION_REDIAL_REASON_CALL_CONNECTED = 4,         ///< Redial will not be attempted as the eCall was connected
+   TERMINATION_REDIAL_REASON_CALL_CONNECTED = 4,         ///< Redial won't be attempted as the eCall was connected
                                                          ///< successfully.
 };
 
@@ -543,7 +544,7 @@ ENUM Type
 //-------------------------------------------------------------------------------------------------
 ENUM HlapTimerStatus {
     TIMER_STATUS_UNKNOWN,    ///< Unknown.
-    TIMER_STATUS_INACTIVE,   ///< eCall HLAP timer has not started or it has stopped/expired.
+    TIMER_STATUS_INACTIVE,   ///< eCall HLAP timer hasn't started or it has stopped/expired.
     TIMER_STATUS_ACTIVE      ///< eCall HLAP timer has started but not yet stopped/expired.
 };
 
@@ -599,7 +600,7 @@ FUNCTION Call Create
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Releases (frees) a call reference according to the given eCall reference.
+ * Releases (frees) a call reference according to the specified eCall reference.
  *
  */
 //-------------------------------------------------------------------------------------------------
@@ -610,7 +611,7 @@ FUNCTION Delete
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Switches to eCall only mode according to the given phone ID.
+ *  Switches to eCall only mode according to the specified phone ID.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -622,13 +623,13 @@ FUNCTION Delete
 FUNCTION le_result_t ForceOnlyMode
 (
      uint8              phoneId  IN     ///< Unique identifier for the phone, typically based on
-                                        ///< SIM card slot (e.g., 1 for SIM1, 2 for SIM2) on a dual
+                                        ///< SIM card slot (for example 1 for SIM1, 2 for SIM2) on a dual
                                         ///< SIM device.
 ) = 4;
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Switches to persistent eCall Only mode according to the given phone ID.
+ *  Switches to persistent eCall Only mode according to the specified phone ID.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -641,13 +642,13 @@ FUNCTION le_result_t ForceOnlyMode
 FUNCTION le_result_t ForcePersistentOnlyMode
 (
      uint8              phoneId  IN     ///< Unique identifier for the phone, typically based on
-                                        ///< SIM card slot (e.g., 1 for SIM1, 2 for SIM2) on a dual
+                                        ///< SIM card slot (for example 1 for SIM1, 2 for SIM2) on a dual
                                         ///< SIM device.
 ) = 5;
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Exits eCall Only mode and switches to Normal mode according to the given phone ID.
+ *  Exits eCall Only mode and switches to Normal mode according to the specified phone ID.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -659,13 +660,13 @@ FUNCTION le_result_t ForcePersistentOnlyMode
 FUNCTION le_result_t ExitOnlyMode
 (
      uint8              phoneId  IN     ///< Unique identifier for the phone, typically based on
-                                        ///< SIM card slot (e.g., 1 for SIM1, 2 for SIM2) on a dual
+                                        ///< SIM card slot (for example 1 for SIM1, 2 for SIM2) on a dual
                                         ///< SIM device.
 ) = 6;
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Gets the ecall operating mode according to the given phone ID.
+ * Gets the ecall operating mode according to the specified phone ID.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -677,7 +678,7 @@ FUNCTION le_result_t ExitOnlyMode
 FUNCTION le_result_t GetConfiguredOperationMode
 (
     uint8             phoneId  IN,     ///< Unique identifier for the phone, typically based on
-                                       ///< SIM card slot (e.g., 1 for SIM1, 2 for SIM2) on a dual
+                                       ///< SIM card slot (for example 1 for SIM1, 2 for SIM2) on a dual
                                        ///< SIM device.
     OpMode             opMode  OUT     ///< Operating mode.
 ) = 7;
@@ -870,7 +871,7 @@ FUNCTION le_result_t SetMsdPosition
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdPositionN1
@@ -896,7 +897,7 @@ FUNCTION le_result_t SetMsdPositionN1
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdPositionN2
@@ -914,7 +915,7 @@ FUNCTION le_result_t SetMsdPositionN2
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Sets the number of passengers according to the given eCall reference.
+ *  Sets the number of passengers according to the specified eCall reference.
  *
  * @return
  *      - LE_BAD_PARAMETER -- Bad eCall reference.
@@ -922,7 +923,7 @@ FUNCTION le_result_t SetMsdPositionN2
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdPassengersCount
@@ -941,7 +942,7 @@ FUNCTION le_result_t SetMsdPassengersCount
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdAdditionalData
@@ -962,7 +963,7 @@ FUNCTION le_result_t SetMsdAdditionalData
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t ResetMsdAdditionalData
@@ -980,7 +981,7 @@ FUNCTION le_result_t ResetMsdAdditionalData
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdEuroNCAPLocationOfImpact
@@ -999,7 +1000,7 @@ FUNCTION le_result_t SetMsdEuroNCAPLocationOfImpact
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdEuroNCAPRolloverDetected
@@ -1018,7 +1019,7 @@ FUNCTION le_result_t SetMsdEuroNCAPRolloverDetected
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t ResetMsdEuroNCAPRolloverDetected
@@ -1036,7 +1037,7 @@ FUNCTION le_result_t ResetMsdEuroNCAPRolloverDetected
  *      - LE_OK -- Succeeded.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdEuroNCAPIIDeltaV
@@ -1049,7 +1050,7 @@ FUNCTION le_result_t SetMsdEuroNCAPIIDeltaV
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Sets the MSD timestamp as the given value according to the given eCall reference.
+ * Sets the MSD timestamp as the specified value according to the specified eCall reference.
  *
  * @return
  *      - LE_BAD_PARAMETER -- Bad eCall reference.
@@ -1057,11 +1058,11 @@ FUNCTION le_result_t SetMsdEuroNCAPIIDeltaV
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *      - LE_BUSY -- An eCall session is in progress.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given. This API should be called
+ * @b NOTE: The process exits when an invalid eCall reference is specified. This API should be called
  *       before eCall session starts and the same timestamp should be consistently used within
- *       the given incident. The MSD timestamp will be populated using the configured value
+ *       the specified incident. The MSD timestamp will be populated using the configured value
  *       during the initial message generation and in all subsequent MSD transmissions within
- *       the given incident.
+ *       the specified incident.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdTimeStamp
@@ -1072,7 +1073,7 @@ FUNCTION le_result_t SetMsdTimeStamp
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Resets the MSD timestamp to the system time according to the given eCall reference.
+ * Resets the MSD timestamp to the system time according to the specified eCall reference.
  *
  * @return
  *      - LE_BAD_PARAMETER -- Bad eCall reference.
@@ -1080,11 +1081,11 @@ FUNCTION le_result_t SetMsdTimeStamp
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *      - LE_BUSY -- An eCall session is in progress.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given. This API should be called
+ * @b NOTE: The process exits when an invalid eCall reference is specified. This API should be called
  *       before eCall session starts and the same timestamp should be consistently used within
- *       the given incident. The eCall service will automatically populate the MSD timestamp with
+ *       the specified incident. The eCall service will automatically populate the MSD timestamp with
  *       the current system time of eCall session starts during the initial message generation
- *       and in all subsequent MSD transmissions within the given incident.
+ *       and in all subsequent MSD transmissions within the specified incident.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t ResetMsdTimeStamp
@@ -1094,17 +1095,17 @@ FUNCTION le_result_t ResetMsdTimeStamp
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Sets the MSD control automatic activation and test call bits according to the given eCall
+ * Sets the MSD control automatic activation and test call bits according to the specified eCall
  * reference. These bits are used when the service generates or updates the structured MSD.
  *
  * Typical usage is for an application to explicitly restore the eCall activation context before
- * MSD generation/update after a NAD reboot or after an eCall service reboot.
+ * MSD generation/update after a NAD reboot or after an eCall service restart.
  *
  * @instaging
  *
- * @b NOTE: The following service-reboot scenarios are not supported by this API:
- *          - eCall service reboot while a call is in progress.
- *          - eCall service reboot during the redial procedure.
+ * @b NOTE: The following service-restart scenarios aren't supported by this API:
+ *          - eCall service restart while a call is in progress.
+ *          - eCall service restart during the redial procedure.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -1112,7 +1113,7 @@ FUNCTION le_result_t ResetMsdTimeStamp
  *                            automaticActivation and testCall to true is invalid.
  *      - LE_DUPLICATE -- The MSD has already been imported.
  *
- * @b NOTE: The process exits when an invalid eCall reference is given.
+ * @b NOTE: The process exits when an invalid eCall reference is specified.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetMsdControlBits
@@ -1123,7 +1124,7 @@ FUNCTION le_result_t SetMsdControlBits
 ) = 58;
 //-------------------------------------------------------------------------------------------------
 /**
- * Imports the PDU MSD according to the given eCall reference. The maximum MSD length
+ * Imports the PDU MSD according to the specified eCall reference. The maximum MSD length
  * is 255 bytes for private eCall and 140 bytes for other eCall.
  *
  * @return
@@ -1142,7 +1143,7 @@ FUNCTION le_result_t ImportMsd
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Exports the PDU MSD according to the given eCall reference.
+ * Exports the PDU MSD according to the specified eCall reference.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -1179,7 +1180,7 @@ FUNCTION le_result_t SendMsd
 //-------------------------------------------------------------------------------------------------
 /**
  * Starts an automatic emergency call with a standard PAN European/KSA/UAE PSAP number(112/911/999)
- * or a voice call with the long PSAP number by taf_ecall_SetPsapNumber() according to the given
+ * or a voice call with the long PSAP number by taf_ecall_SetPsapNumber() according to the specified
  * eCall reference.
  *
  * @return
@@ -1198,7 +1199,7 @@ FUNCTION le_result_t StartAutomatic
 //-------------------------------------------------------------------------------------------------
 /**
  * Starts a manual emergency call with a standard PAN European/KSA/UAE PSAP number(112/911/999) or
- * a voice call with the long PSAP number by taf_ecall_SetPsapNumber() according to the given
+ * a voice call with the long PSAP number by taf_ecall_SetPsapNumber() according to the specified
  * eCall reference.
  *
  * @return
@@ -1249,7 +1250,7 @@ FUNCTION le_result_t StartPrivate
     Call ecallRef IN,      ///< eCall reference.
     string psap[taf_sim.PHONE_NUM_MAX_LEN] IN,         ///< Public Safely Answering Point number.
     string contentType[CONTENT_TYPE_MAX_LENGTH] IN,    ///< Type of data being transmitted and
-                                                       ///< should be filled as per RFC 8147 i.e
+                                                       ///< should be filled according to RFC 8147, for example,
                                                        ///< MSD. The maximum length is 128 bytes.
     string acceptInfo[ACCEPT_INFO_MAX_LENGTH]   IN     ///< SIP Accept header. The maximum length
                                                        ///< is 128 bytes.
@@ -1257,7 +1258,7 @@ FUNCTION le_result_t StartPrivate
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Ends the ongoing eCall according to the given eCall reference for test purpose.
+ *  Ends the ongoing eCall according to the specified eCall reference for test purpose.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -1273,7 +1274,7 @@ FUNCTION le_result_t End
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Answers the incoming eCall according to the given eCall reference.
+ *  Answers the incoming eCall according to the specified eCall reference.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -1289,21 +1290,21 @@ FUNCTION le_result_t Answer
 
 //-------------------------------------------------------------------------------------------------
 /**
- *  Gets the currrent eCall state according to the given eCall reference.
+ *  Gets the currrent eCall state according to the specified eCall reference.
  *
  * @return
- *      - The current state of the given eCall.
+ *      - The current state of the specified eCall.
  *
  * @b NOTE: The process exits if an invalid eCall reference is passed.
  *
- * @b NOTE: This API only returns the current eCall state. It does not provides historical or
+ * @b NOTE: This API only returns the current eCall state. It doesn't provides historical or
  *       intermediate transient state.
  *
  * @b NOTE: When using polling to call this API, if the state changes more frequently than the
- *       polling interval, some transient states may not be detected and could be missed.
+ *       polling interval, some transient states may not be detected and can be missed.
  *
- * @b NOTE: For scenarios requiring a complete record of state transitions, please use the
- *       StateChangeHandler instead of relying solely on this API.
+ * @b NOTE: For scenarios requiring a complete record of state transitions, use the
+ *       StateChangeHandler instead of relying only on this API.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION State GetState
@@ -1313,10 +1314,10 @@ FUNCTION State GetState
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Gets the current eCall type according to the given eCall reference.
+ * Gets the current eCall type according to the specified eCall reference.
  *
  * @return
- *      - The current type of the given eCall.
+ *      - The current type of the specified eCall.
  *
  * @b NOTE: Passing a bad or null pointer to this function results in a fatal error and the function
  *       may not return.
@@ -1329,7 +1330,7 @@ FUNCTION  Type GetType
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Gets the platform-specific reason for a recently terminated call according to the given
+ * Gets the platform-specific reason for a recently terminated call according to the specified
  * eCall reference.
  *
  * @return
@@ -1362,7 +1363,7 @@ FUNCTION TerminationReason GetTerminationReason
 /**
  * Sets the public safely answering point (PSAP) phone number for eCall.
  *
- * @b NOTE: The PSAP number is applicable in manually or automatically dialed eCalls. It is also
+ * @b NOTE: The PSAP number is applicable in manually or automatically dialed eCalls. It's also
  *       applicable to test eCalls that are dialed intentionally for testing, validating,
  *       or certifying.
  *
@@ -1372,8 +1373,8 @@ FUNCTION TerminationReason GetTerminationReason
  *  - LE_OK -- Succeeded.
  *  - LE_FAULT -- Failed.
  *
- * @b NOTE: If the PSAP number is empty or too long (max TAF_SIM_PHONE_NUM_MAX_LEN digits), it is a
- *       fatal error and the function will not return.
+ * @b NOTE: If the PSAP number is empty or too long (max TAF_SIM_PHONE_NUM_MAX_LEN digits), it's a
+ *       fatal error and the function won't return.
  */
 //--------------------------------------------------------------------------------------------------
  FUNCTION le_result_t SetPsapNumber
@@ -1385,7 +1386,7 @@ FUNCTION TerminationReason GetTerminationReason
 /**
  * Gets the PSAP number set with taf_ecall_SetPsapNumber().
  *
- * @b NOTE: The PSAP number is applicable in manually or automatically dialed eCalls. It is also
+ * @b NOTE: The PSAP number is applicable in manually or automatically dialed eCalls. It's also
  *       applicable to test eCalls that are dialed intentionally for testing, validating,
  *       or certifying.
  *
@@ -1468,7 +1469,7 @@ FUNCTION le_result_t TerminateRegistration
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Sets the eCall clear down fallback time of the NAD. If the NAD does not receive a clear
+ * Sets the eCall clear down fallback time of the NAD. If the NAD doesn't receive a clear
  * down indication from network or a clear down message (AL-ACK) from the PSAP during
  * an ecall, then it will trigger an automatic call end when clear down fallback time out.
  *
@@ -1597,7 +1598,7 @@ FUNCTION le_result_t SetInitialDialIntervalBetweenDialAttempts
 //--------------------------------------------------------------------------------------------------
 /**
  * Retrieves the termination redial reason for an eCall after it has reached a terminal state. This
- * API provides the reason why the modem will attempt or will not attempt a redial after the call
+ * API provides the reason why the modem will attempt or won't attempt a redial after the call
  * termination.
  *
  * @return

@@ -50,7 +50,7 @@
  *
  * The functions of this API are provided by the @b tafLocationSvc application service.
  *
- * The following example illustrates how to bind to the positioning service.
+ * The following example shows how to bind to the positioning service.
  * @verbatim
    bindings:
    {
@@ -75,7 +75,7 @@
    }
    @endverbatim
  *
- * For example, the latitude and longitude are given in degrees with 6 decimal places like
+ * For example, the latitude and longitude are specified in degrees with 6 decimal places like
  * - Latitude +48858300 = 48.858300 degrees North
  * - Longitude +2294400 = 2.294400 degrees East
  *
@@ -83,7 +83,7 @@
  * altitude, and their associated accuracy values.
  *
  * - Altitude is in meters by default, above mean sea level, with 3 decimal places,
- *   i.e., 3047 = 3.047 meters.
+ *   for example, 3047 = 3.047 meters.
  * - Horizontal and vertical accuracies are in meters by default.
  *
  * @verbatim
@@ -118,7 +118,7 @@
  *
  * The @c taf_locPos_GetDate() function gets the date of last updated position.
  *
- * - Year A.D.; e.g. 2014.
+ * - Year A.D.; for example 2014.
  * - Month into the year; range is 1 to 12.
  * - Days into the month; range is 1 to 31.
  *
@@ -159,7 +159,7 @@
    @endverbatim
  *
  * The @c taf_locPos_GetFixState() function gets the position fix state. The fix state allows the user
- * to determine if it is a 2-dimensional or a 3-dimensional position fix.
+ * to determine if it's a 2-dimensional or a 3-dimensional position fix.
  *
  * @verbatim
    taf_locPos_FixState_t fixState;
@@ -297,14 +297,14 @@
  * @c taf_locPos_sample_Release() releases the object.
  *
  * You can remove the handler function by calling the taf_locPos_RemoveMovementHandler() API.
- * @b NOTE: The taf_locPos_RemoveMovementHandler() API does not delete the position object. The caller has
+ * @b NOTE: The taf_locPos_RemoveMovementHandler() API doesn't delete the position object. The caller has
  *          to delete it by calling the taf_locPos_sample_Release() function.
  *
  * @section taf_locPos_acquisitionRate Positioning acquisition rate
  *
  * The acquisition rate value can be set or with taf_locPos_SetAcquisitionRate() and retrieved with
  * taf_locPos_GetAcquisitionRate().
- * It is also set when calling taf_locPos_AddMovementHandler(). The acquisition rate is calculated
+ * It's also set when calling taf_locPos_AddMovementHandler(). The acquisition rate is calculated
  * from the horizontal and vertical magnitude parameters set in this function.
  * This calculated acquisition rate can be retrieved by calling taf_locPos_GetAcquisitionRate().
  * @verbatim
@@ -323,7 +323,7 @@
  * @b NOTE: The acquisition rate set will take effect once a request of activation of the positioning service
  *          by taf_locPosCtrl_Request() is done.
  *
- * @b NOTE: If the acquisition rate was not previously configured, it will be set to a default value
+ * @b NOTE: If the acquisition rate wasn't previously configured, it will be set to a default value
  *          of one second once taf_locPosCtrl_Request() is called.
  *
  * <HR>
@@ -408,7 +408,7 @@ FUNCTION le_result_t Get2DLocation
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetDate
 (
- uint16 year OUT,             ///< UTC Year A.D., e.g. 2014.
+ uint16 year OUT,             ///< UTC Year A.D., for example 2014.
  uint16 month OUT,            ///< UTC Month into the year; range is 1 to 12.
  uint16 day OUT               ///< UTC Days into the month; range is 1 to 31.
 ) = 3;
@@ -422,7 +422,7 @@ FUNCTION le_result_t GetDate
  * - LE_OK            Succeeded.
  *
  * @b NOTE: In case the function fails to get the position fix state, a fatal error occurs,
- *       the function will not return.
+ *       the function won't return.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetFixState
@@ -463,7 +463,7 @@ FUNCTION le_result_t GetMotion
  * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is invalid.
  * - LE_OK            Succeeded.
  *
- * @b NOTE: Direction is given in degrees.
+ * @b NOTE: Direction is specified in degrees.
  *       Direction ranges from 0 to 359 degrees, where 0 is true North degree.
  *
  * @b NOTE: directionPtr and directionAccuracyPtr can be set to NULL if not needed.
@@ -525,7 +525,7 @@ FUNCTION uint32 GetAcquisitionRate
  * Releases the position sample.
  *
  * @b NOTE: If the caller is passing an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  */
 //--------------------------------------------------------------------------------------------------
 
@@ -581,7 +581,7 @@ FUNCTION le_result_t Get3DLocation
  * - LE_OK            Suceeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: latitudePtr, longitudePtr, and horizontalAccuracyPtr can be set to NULL if not needed.
 */
@@ -604,7 +604,7 @@ FUNCTION le_result_t sample_Get2DLocation
  * - LE_OK            Suceeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: altitudePtr and altitudeAccuracyPtr can be set to NULL if not needed.
  */
@@ -645,7 +645,7 @@ FUNCTION le_result_t sample_GetTime
  * - LE_OK            Suceeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: hSpeedPtr and hSpeedAccuracyPtr can be set to NULL if not needed.
  */
@@ -666,11 +666,11 @@ FUNCTION le_result_t sample_GetHorizontalSpeed
  * - LE_OUT_OF_RANGE  One of the retrieved parameter is invalid.
  * - LE_OK            Suceeded.
  *
- * @b NOTE: Direction is given in degrees.
+ * @b NOTE: Direction is specified in degrees.
  *       Direction ranges from 0 to 359 degrees, where 0 is true North.
  *
  * @b NOTE: If the caller passed an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: directionPtr and directionAccuracyPtr can be set to NULL if not needed.
  */
@@ -692,7 +692,7 @@ FUNCTION le_result_t sample_GetDirection
  * - LE_OK            Suceeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: vSpeedPtr and vSpeedAccuracyPtr can be set to NULL if not needed.
  */
@@ -732,7 +732,7 @@ FUNCTION le_result_t SetDistanceResolution
  * - LE_OK            Suceeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t sample_GetFixState

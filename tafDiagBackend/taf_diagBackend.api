@@ -71,7 +71,7 @@ STRUCT AddrInfo
     uint16 sa;                                ///< Source address of message senders.
     uint16 ta;                                ///< Target address of message recipients.
     TaType taType;                            ///< Target address type of message recipients.
-    uint16 vlanId;                            ///< VLAN ID = 0, if it is not vlan interface.
+    uint16 vlanId;                            ///< VLAN ID = 0, if it's not vlan interface.
     string ifName[MAX_INTERFACE_NAME_LEN];    ///< Interface name.
 };
 

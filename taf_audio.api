@@ -47,7 +47,7 @@
  * @section taf_audio_binding IPC interfaces binding
  *
  *
- * The following example illustrates how to bind to the Audio service.
+ * The following example shows how to bind to the Audio service.
  * @verbatim
    bindings:
    {
@@ -577,7 +577,7 @@
  *
  * Plays the audio file in the local device selected. For PCM file if number of channels read from
  * the header is 2, channel type will be taken as both left and right. If number of channels read
- * from the header is 1, channel type will be taken as left. For, AMR by default it is taken as
+ * from the header is 1, channel type will be taken as left. For, AMR by default it's taken as
  * channel type left.
  *
  * @verbatim
@@ -1454,7 +1454,7 @@ FUNCTION le_result_t PlayFileList
  *
  * @return
  *     - LE_OK                 Success.
- *     - LE_UNSUPPORTED        Given stream is not supported. Applicable for remote player
+ *     - LE_UNSUPPORTED        Specified stream is not supported. Applicable for remote player
  *                             stream (with TX direction) and remote recorder
  *                             stream (with RX direction).
  *     - LE_BAD_PARAMETER      Invalid stream reference.
@@ -1471,7 +1471,7 @@ FUNCTION le_result_t SetMute
  *
  * @return
  *     - LE_OK                 Success.
- *     - LE_UNSUPPORTED        Given stream is not supported. Applicable for remote player
+ *     - LE_UNSUPPORTED        Specified stream is not supported. Applicable for remote player
  *                             stream (with TX direction) and remote recorder
  *                             stream (with RX direction).
  *     - LE_BAD_PARAMETER      Invalid stream reference.
@@ -1488,7 +1488,7 @@ FUNCTION le_result_t GetMute
  *
  * @return
  *     - LE_OK                 Success.
- *     - LE_UNSUPPORTED        Given stream is not supported. Applicable for remote player
+ *     - LE_UNSUPPORTED        Specified stream is not supported. Applicable for remote player
  *                             stream (with TX direction) and remote recorder
  *                             stream (with RX direction).
  *     - LE_BAD_PARAMETER      Invalid stream reference.
@@ -1505,7 +1505,7 @@ FUNCTION le_result_t SetVolume
  *
  * @return
  *     - LE_OK                 Success.
- *     - LE_UNSUPPORTED        Given stream is not supported. Applicable for remote player
+ *     - LE_UNSUPPORTED        Specified stream is not supported. Applicable for remote player
  *                             stream (with TX direction) and remote recorder
  *                             stream (with RX direction).
  *     - LE_BAD_PARAMETER      Invalid stream reference.

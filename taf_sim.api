@@ -51,7 +51,7 @@
  *
  * The functions of this service are provided by the @b tafSimCard service.
  *
- * The following example illustrates how to bind to the SIM card service.
+ * The following example shows how to bind to the SIM card service.
  * @verbatim
    bindings:
    {
@@ -69,7 +69,7 @@
  *
  * @b NOTE: The SIM selection is not power off persistent. This function needs to be called at each start-up.
  *
- * @b NOTE: It is highly recommended to wait for a TelAF SIM handler notification after selecting a new SIM
+ * @b NOTE: It's highly recommended to wait for a TelAF SIM handler notification after selecting a new SIM
  *          before calling TelAF SIM API functions.
  *
  * @section taf_sim_id SIM identification information
@@ -80,7 +80,7 @@
  * The ICCID is defined by the ITU-T standard E.118 as the primary account number.
  * According to section E.118, the ICCID is up to 19 digits. It includes a single
  * check digit computed by applying the Luhn algorithm. However, GSM Phase 1 (ETSI
- * Standard GSM 11.11) defined the ICCID length in 10 octets (i.e. 20 digits) with a
+ * Standard GSM 11.11) defined the ICCID length in 10 octets (for example, 20 digits) with a
  * network-specific structure.
  *
  * - @ref taf_sim_GetICCID() -- Reads the identification number (ICCID).
@@ -93,7 +93,7 @@
  *
  * \b IMSI:
  * The International Mobile Subscriber Identity (IMSI) is a unique identity associated with
- * the cellular networks. It is used in any mobile network that connects with other networks.
+ * the cellular networks. It's used in any mobile network that connects with other networks.
  * The IMSI is provisioned inside the SIM card in case of GSM, UMTS and LTE networks.
  *
  * The IMSI is generally a 15 digits long number, but it can be shorter also. The first 3 digits
@@ -121,7 +121,7 @@
  * <b>Phone Number</b>
  *
  * @ref taf_sim_GetSubscriberPhoneNumber() -- Reads the phone number of the SIM.
- * If the phone number has not been assigned, it returns the empty string.
+ * If the phone number hasn't been assigned, it returns the empty string.
  *
  * Using this API gets the subscriber phone number of the SIM.
  *
@@ -161,10 +161,10 @@
  * - @ref taf_sim_GetState() -- Retrieves the following SIM states.
  *
  *     - @ref TAF_SIM_PRESENT       -- SIM card is present and locked. This is same as TAF_SIM_INSERTED.
- *     - @ref TAF_SIM_ABSENT        -- SIM card is not present, i.e., not inserted.
+ *     - @ref TAF_SIM_ABSENT        -- SIM card is not present, for example, not inserted.
  *     - @ref TAF_SIM_READY         -- SIM card is present and unlocked.
- *     - @ref TAF_SIM_BLOCKED       -- SIM card is blocked and cannot be used unless it is unlocked it. Not supported.
- *     - @ref TAF_SIM_BUSY          -- SIM card is busy, i.e., it is getting activated, getting unlocked, etc. Not supported.
+ *     - @ref TAF_SIM_BLOCKED       -- SIM card is blocked and can't be used unless it's unlocked it. Not supported.
+ *     - @ref TAF_SIM_BUSY          -- SIM card is busy, for example, it's getting activated, getting unlocked, etc. Not supported.
  *     - @ref TAF_SIM_POWER_DOWN    -- SIM card is powered OFF. Not supported.
  *     - @ref TAF_SIM_STATE_UNKNOWN -- Unknown SIM state; can occur when the state is not determined.
  *     - @ref TAF_SIM_RESTRICTED    -- SIM card is present but not usable due to carrier restrictions.
@@ -192,19 +192,19 @@
  *
  * - @ref taf_sim_Reset() -- Resets the specified SIM card.
  *
- * @b WARNING: The device may need a reboot to detect a SIM insertion or removal. So it is recommended to restart
+ * @b WARNING: The device may need a reboot to detect a SIM insertion or removal. So it's recommended to restart
  *             the device or NAD.
  *
  * Use @ref taf_sim_GetAppTypes() to retrieve application types in the SIM card.
  *
  * @subsection taf_sim_OpenLogicalChannel Logical channels
  *
- * Logical channel is specified by standard ETSI TS 102 221 in the section 8.7. If they are
+ * Logical channel is specified by standard ETSI TS 102 221 in the section 8.7. If they're
  * supported by the SIM card, the logical channels allow sending autonomous APDUs on the different
  * channels. In this case the major points are:
  * - The basic channel 0 is available and opened all the time.
  * - The card assigns a number to open a new channel. This channel remains open until
- *   it is closed by the application or until the SIM is deactivated.
+ *   it's closed by the application or until the SIM is deactivated.
  *
  * Use @ref taf_sim_OpenLogicalChannel() or @ref taf_sim_OpenLogicalChannelByAid() to open a logical
  * channel in the SIM card. APDUs then can be sent to SIM card with @ref taf_sim_SendApduOnChannel().
@@ -228,7 +228,7 @@
    @endverbatim
  *
  * Applications must use taf_sim_RemoveNewStateHandler() to release @ref taf_sim_NewStateHandlerRef_t
- * message handler reference object when it is no longer used.
+ * message handler reference object when it's no longer used.
  *
  * @section taf_sim_refresh SIM refresh
  *
@@ -248,7 +248,7 @@
  * @section taf_sim_profile_switch SIM profile switch
  *
  * If there are several subscriptions/profiles in the eUICC (multi-profile), and one of
- * them is dedicated to emergency calls (e.g., eCall, ERA-Glonass), local swap is needed to swap as
+ * them is dedicated to emergency calls (for example eCall, ERA-Glonass), local swap is needed to swap as
  * quickly as possible to the emergency profile.
  *
  * "Local swap" means that the user's application must be able to directly request the eUICC to
@@ -259,11 +259,11 @@
  * subscription being controlled by the user's application.
  *
  * The taf_sim_LocalSwapToEmergencyCallSubscription() function requests the multi-profile eUICC to
- * swap to ECS. The user's application must wait for eUICC reboot to finish and a network connection
+ * swap to ECS. The user's application must wait for eUICC restart to finish and a network connection
  * to be available.
  *
  * The taf_sim_LocalSwapToCommercialSubscription() function requests the multi-profile eUICC to swap
- * back to a commercial subscription. The user's application must wait for eUICC reboot to finish 
+ * back to a commercial subscription. The user's application must wait for eUICC restart to finish 
  * and a network connection to be available.
  *
  * Unsupported APIs:
@@ -296,12 +296,12 @@ DEFINE MCC_LEN = 3;
 DEFINE MNC_LEN = 3;
 
 /**
- * Legacy state support.
+ * Previous state support.
  */
 DEFINE INSERTED = 0;
 
 /**
- * Legacy slot ID support.
+ * Previous slot ID support.
  */
 DEFINE EXTERNAL_SLOT_1 = 1;
 DEFINE EXTERNAL_SLOT_2 = 2;
@@ -366,8 +366,8 @@ ENUM States
     PRESENT,                   ///< SIM card is present and locked. This is same as TAF_SIM_INSERTED.
     ABSENT,                    ///< SIM card is absent.
     READY,                     ///< SIM card is present and ready to use.
-    BLOCKED,                   ///< SIM card is blocked and cannot be used unless it is unlocked. Not supported.
-    BUSY,                      ///< SIM card is busy, i.e., it is getting activated, getting unlocked, etc. Not supported.
+    BLOCKED,                   ///< SIM card is blocked and can't be used unless it's unlocked. Not supported.
+    BUSY,                      ///< SIM card is busy, for example, it's getting activated, getting unlocked, etc. Not supported.
     POWER_DOWN,                ///< SIM card is powered OFF. Currently this is not supported.
     STATE_UNKNOWN,             ///< SIM card state is unknown.
     RESTRICTED,                ///< SIM card is present but not usable due to carrier restrictions.
@@ -438,7 +438,7 @@ ENUM Manufacturer
 
 //--------------------------------------------------------------------------------------------------
 /**
- * SIM commands. Refer to TS 11.11 9.1.
+ * SIM commands. See TS 11.11 9.1.
  */
 //--------------------------------------------------------------------------------------------------
 ENUM Command
@@ -659,7 +659,7 @@ FUNCTION bool IsPresent
 
 //-------------------------------------------------------------------------------------------------
 /**
- * Gets the state of the SIM card for the given slotId.
+ * Gets the state of the SIM card for the specified slotId.
  *
  * @return Current of SIM card state.
  */
@@ -674,8 +674,8 @@ FUNCTION States GetState
  * Checks whether the SIM card is ready or not
  *
  * @return
- * - True -- SIM card is present and ready to use, i.e., unlocked.
- * - False -- SIM card is absent or restricted to use, i.e., locked.
+ * - True -- SIM card is present and ready to use, for example, unlocked.
+ * - False -- SIM card is absent or restricted to use, for example, locked.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION bool IsReady
@@ -1114,8 +1114,8 @@ FUNCTION le_result_t SendCommand
 ) = 36;
 
 /**
- * Switches the given SIM to the emergency call subscription.
- * The eUICC reboots after switching the profile and the client app must wait for it.
+ * Switches the specified SIM to the emergency call subscription.
+ * The eUICC restarts after switching the profile and the client app must wait for it.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -1138,8 +1138,8 @@ FUNCTION le_result_t LocalSwapToEmergencyCallSubscription
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Switches the given SIM to the commercial subscription.
- * The eUICC reboots after switching the profile and the client app must wait for it.
+ * Switches the specified SIM to the commercial subscription.
+ * The eUICC restarts after switching the profile and the client app must wait for it.
  *
  * @return
  *      - LE_OK -- Succeeded.
@@ -1259,7 +1259,7 @@ FUNCTION FPLMNList CreateFPLMNList
  * @return
  *      - LE_FAULT         Failed.
  *      - LE_OK            Succeeded.
- *      - LE_OVERFLOW      The FPLMN operator cannot be inserted into the FPLMN list.
+ *      - LE_OVERFLOW      The FPLMN operator can't be inserted into the FPLMN list.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t AddFPLMNOperator
@@ -1278,7 +1278,7 @@ FUNCTION le_result_t AddFPLMNOperator
  *      - LE_FAULT         Failed.
  *      - LE_OK            Succeeded.
  *      - LE_OVERFLOW      Mobile country code(MCC)/Mobile network code(MNC) string size is greater than the string length parameter that has
- *                         been given to this function.
+ *                         been specified to this function.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetFirstFPLMNOperator
@@ -1296,7 +1296,7 @@ FUNCTION le_result_t GetFirstFPLMNOperator
  *      - LE_FAULT         Failed.
  *      - LE_OK            Succeeded.
  *      - LE_OVERFLOW      Mobile country code(MCC)/Mobile network code(MNC) string size is greater than string length parameter that has
- *                         been given to this function.
+ *                         been specified to this function.
  */
 //-------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNextFPLMNOperator
@@ -1325,7 +1325,7 @@ FUNCTION FPLMNList ReadFPLMNList
  * Deletes the FPLMN list created by taf_sim_ReadFPLMNList() or taf_sim_CreateFPLMNList().
  *
  * @b NOTE:
- *      On failure, the process exits so that users do not have to worry about checking the returned
+ *      On failure, the process exits so that users don't have to worry about checking the returned
  *      reference for validity.
  */
 //-------------------------------------------------------------------------------------------------
@@ -1368,7 +1368,7 @@ FUNCTION le_result_t GetSlotCount
  * Deletes a refresh session previously created by taf_sim_CreateSession().
  *
  * Releases all resources associated with the session. If a refresh change handler is still
- * registered on this session, it is removed as part of the deletion.
+ * registered on this session, it's removed as part of the deletion.
  *
  * @return
  * - LE_FAULT            Failed.

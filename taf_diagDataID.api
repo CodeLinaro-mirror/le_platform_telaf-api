@@ -51,7 +51,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag DataID service.
+ * The following example shows how to bind to the diag DataID service.
  *
  * @verbatim
    bindings:
@@ -65,7 +65,7 @@
  * A diag DataID service reference should be got using taf_diagDataID_GetService(). Use the
  * returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag DataID server-service-instance.
+ * The following example shows how to set up a diag DataID server-service-instance.
  *
  * @code
    taf_diagDataID_ServiceRef_t svcRef;    // Service reference
@@ -114,7 +114,7 @@
           (taf_diagDataID_RxReadDIDMsgHandlerFunc_t)RxReadDIDHandler, NULL);
    LE_ASSERT(RxReadDIDMsgHandlerRef != NULL);
 
-   // To remove the handler function, when it is not needed.
+   // To remove the handler function, when it's not needed.
    taf_diagDataID_RemoveRxReadDIDMsgHandler(RxReadDIDMsgHandlerRef);
 
    // To send ReadDataByIdentifier response.
@@ -156,7 +156,7 @@
            (taf_diagDataID_RxWriteDIDMsgHandlerFunc_t)RxWriteDIDHandler, NULL);
    LE_ASSERT(RxWriteDIDMsgHandlerRef != NULL);
 
-   // To remove the handler function, when it is not needed.
+   // To remove the handler function, when it's not needed.
    taf_diagDataID_RemoveRxWriteDIDMsgHandler(RxWriteDIDMsgHandlerRef);
 
    // To get the WriteDataByIdentifier data record.
@@ -283,7 +283,7 @@ FUNCTION Service GetService
 //--------------------------------------------------------------------------------------------------
 /**
  * Sets VLAN ID to the service to filter ReadDID and WriteDID requests.
- * If the VLAN ID is not found or does not existed, it will return an error.
+ * If the VLAN ID is not found or doesn't existed, it will return an error.
  * This function shall be called before registering RxReadDIDMsgHandler and RxWriteDIDMsgHandler.
  *
  * @return

@@ -44,7 +44,7 @@
  *
  * @section taf_audioVendor_binding IPC interfaces binding
  *
- * The following example illustrates how to bind to the Audio vendor service.
+ * The following example shows how to bind to the Audio vendor service.
  * @verbatim
    bindings:
    {
