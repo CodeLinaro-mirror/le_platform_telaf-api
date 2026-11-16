@@ -213,6 +213,9 @@
  * Use @ref taf_sim_IsEmergencyCallSubscriptionSelected() to know if the EMERGENCY profile is activated for
  * the specified sim slot.
  *
+ * Use @ref taf_sim_IsNtnProfileActive() to know if the NTN profile is activated for the specified
+ * SIM slot.
+ *
  * @b WARNING: If no emergency profile is found, it returns LE_FAULT.
  *
  * Before the SIM sends a message, an application registers a callback handler using taf_sim_AddNewStateHandler().
@@ -1469,3 +1472,26 @@ FUNCTION le_result_t DeleteSession
 (
     Refresh refreshSessionRef IN   ///< Refresh session reference.
 ) = 56;
+
+//-------------------------------------------------------------------------------------------------
+/**
+ * Checks whether the NTN profile is activated for the SIM slot.
+ *
+ * @instaging
+ *
+ * @return
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid SIM identifier or null active pointer.
+ * - LE_NOT_FOUND -- Wrong SIM card to operate on.
+ * - LE_FAULT -- Unexpected error.
+ * - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ * - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t IsNtnProfileActive
+(
+    Id    simId IN,   ///< The SIM identifier.
+    bool  active OUT  ///< - True -- NTN profile is activated.
+                      ///< - False -- NTN profile isn't activated.
+) = 57;

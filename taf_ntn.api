@@ -1,0 +1,1151 @@
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * @page c_tafNtn NTN Service
+ *
+ * @rst :ref:`API reference <File taf_ntn_interface.h>` @endrst
+ *
+ * <HR>
+ *
+ * The NTN Service APIs provide Non-Terrestrial Network control, configuration and data functions.
+ * The first implementation target is NB-IoT(NB1) NTN. The interface is intentionally designed with
+ * session and reference abstractions so future NR-NTN can be added with minimal API changes.
+ *
+ * @section taf_ntn_binding IPC interfaces binding
+ *
+ * The functions of this API are provided by the @b tafNtnSvc service.
+ *
+ * The following example shows how to bind to the NTN service.
+ * @verbatim
+ * bindings:
+ * {
+ *     clientExe.clientComponent.taf_ntn -> tafNtnSvc.taf_ntn
+ * }
+ * @endverbatim
+ *
+ * @section taf_ntn_overview Overview
+ *
+ * The NTN service maps to the TelSDK satcom NTN manager. It supports:
+ *  - Creating NTN session references for NTN operation context.
+ *  - Querying NTN service and platform support.
+ *  - Enabling or disabling NTN mode.
+ *  - Sending and receiving non-IP data over NTN.
+ *  - Writing NTN system selection specifiers. A specifier may contain one PLMN, zero or more
+ *    NTN bands and zero or more EARFCNs depending on modem/network requirements.
+ *  - Providing location fix information to assist NTN acquisition.
+ *  - Receiving NTN state, capability, data, cellular coverage, location and band events.
+ *
+ * @b NOTE: NB-IoT(NB1) NTN radio/cell metrics that fit the cellular radio model should be exposed
+ *       in taf_radio.api. This API exposes NTN manager control/data functions.
+ */
+//--------------------------------------------------------------------------------------------------
+
+API_VERSION = 1;
+
+SERVING_VERSION = 1;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * ICCID maximum length without null character.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE ICCID_MAX_LEN = 20;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * ICCID maximum length with null character.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE ICCID_BYTES = (ICCID_MAX_LEN + 1);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Mobile Country Code (MCC) length without null character.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE MCC_MAX_LEN = 3;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Mobile Network Code (MNC) maximum length without null character.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE MNC_MAX_LEN = 3;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * MCC length with null character.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE MCC_BYTES = (MCC_MAX_LEN + 1);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * MNC maximum length with null character.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE MNC_BYTES = (MNC_MAX_LEN + 1);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Maximum data bytes transferred through this IPC API.
+ *
+ * @b NOTE: The actual maximum data size allowed by the NTN network shall be queried by
+ *       taf_ntn_GetCapabilityMaxDataSize().
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE MAX_DATA_BYTES = 1500;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Number of uint64 words in an NTN band bitmask. Bit (N-1) of word floor((N-1)/64) represents
+ * NTN band N, covering band numbers 1 to 256.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE NTN_BAND_GROUP_NUM = 4;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Maximum number of EARFCNs in one system selection specifier.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE MAX_SYSTEM_SELECTION_EARFCNS = 20;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NTN session reference.
+ *
+ * A session represents an NTN operation context. The current implementation may support only one
+ * active/default context. Future implementations can bind a session to a phone ID, subscription,
+ * ICCID and/or NTN access technology without changing session-based APIs.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+REFERENCE Session;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * System selection specifier list reference.
+ *
+ * @b NOTE: SystemSelectionList references are associated with the Session reference used when they're
+ *       created.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+REFERENCE SystemSelectionList;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * System selection specifier reference.
+ *
+ * @b NOTE: SystemSelectionSpecifier references are owned by the SystemSelectionList reference and are
+ *       valid until taf_ntn_DeleteSystemSelectionList() is called.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+REFERENCE SystemSelectionSpecifier;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Incoming NTN data packet reference.
+ *
+ * DataPacket references are created by the NTN service when incoming data is received and are
+ * delivered to the client through IncomingDataHandler. The client owns the reference after it's
+ * delivered and shall release it by calling taf_ntn_DeleteDataPacket().
+ *
+ * @b NOTE: A DataPacket reference is associated with the Session reference reported in the same
+ *       IncomingDataHandler callback.
+ * @b NOTE: After taf_ntn_DeleteDataPacket() succeeds, the DataPacket reference is no longer valid.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+REFERENCE DataPacket;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Location fix reference.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+REFERENCE LocationFix;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NTN state.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM State
+{
+    STATE_DISABLED,       ///< NTN mode is disabled.
+    STATE_OUT_OF_SERVICE, ///< NTN is enabled but UE isn't registered with NTN service.
+    STATE_IN_SERVICE      ///< UE is registered and online over NTN.
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Location fix request reason from modem.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM LocationFixRequestReason
+{
+    LOCATION_FIX_REQUEST_REASON_UNKNOWN = 0,           ///< Unknown reason.
+    LOCATION_FIX_REQUEST_REASON_NORMAL,                ///< Routine location fix request.
+    LOCATION_FIX_REQUEST_REASON_VALIDITY_TIMER_EXPIRED ///< Cached location fix expired.
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Location fix request response status.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM LocationStatus
+{
+    LOCATION_STATUS_INVALID = -1,  ///< Invalid status.
+    LOCATION_STATUS_SUCCESS = 0,   ///< Location fix succeeded.
+    LOCATION_STATUS_INVALID_ARG,   ///< Invalid location request.
+    LOCATION_STATUS_INTERNAL_ERR,  ///< Internal error.
+    LOCATION_STATUS_NOT_SUPPORTED, ///< Location fix isn't supported.
+    LOCATION_STATUS_RETRY,         ///< Modem should retry after wait time.
+    LOCATION_STATUS_FAILED         ///< Location fix failed.
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NTN data acknowledgement result.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM DataAckResult
+{
+    DATA_ACK_RESULT_SUCCESS, ///< Lower layer acknowledgement was received.
+    DATA_ACK_RESULT_TIMEOUT, ///< Acknowledgement timed out.
+    DATA_ACK_RESULT_ABORTED, ///< Data packet was aborted.
+    DATA_ACK_RESULT_FAILED   ///< Data delivery failed.
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Handler for NTN state change.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+HANDLER StateChangeHandler
+(
+    Session sessionRef IN, ///< NTN session reference.
+    State state IN         ///< NTN state.
+);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Handler for NTN capability change.
+ *
+ * @b NOTE: The handler only signals that NTN capability has changed. The client shall call the
+ *       relevant taf_ntn_GetCapabilityXxx() getter to get the updated capability value.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+HANDLER CapabilitiesChangeHandler
+(
+    Session sessionRef IN ///< NTN session reference.
+);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Handler for NTN data acknowledgement.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+HANDLER DataAckHandler
+(
+    Session sessionRef IN,   ///< NTN session reference.
+    DataAckResult result IN, ///< Data acknowledgement result.
+    uint64 transactionId IN  ///< Transaction ID returned by taf_ntn_SendData().
+);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Handler for incoming NTN data.
+ *
+ * The NTN service creates a DataPacket reference for each received packet and passes it to the
+ * client through this handler.
+ *
+ * @b NOTE: The client should read packet content with taf_ntn_ReadDataPacket() and release the packet
+ *       with taf_ntn_DeleteDataPacket().
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+HANDLER IncomingDataHandler
+(
+    Session sessionRef IN,  ///< NTN session reference.
+    DataPacket packetRef IN ///< Incoming data packet reference.
+);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Handler for terrestrial cellular coverage scan result during NTN mode.
+ *
+ * @b NOTE: This handler only indicates whether any terrestrial cellular coverage is available. It
+ *       doesn't specify whether the cell would provide full service or limited service only.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+HANDLER CellularCoverageHandler
+(
+    Session sessionRef IN, ///< NTN session reference.
+    bool available IN      ///< True if any terrestrial cellular coverage is available. Doesn't
+                            ///< indicate full vs limited service.
+);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Handler for location fix request from modem.
+ *
+ * The modem might periodically make this request beacuse each location fix provided by the client
+ * expires after a certain validity period.
+ *
+ * @b NOTE: When this handler is invoked, the client shall ensure that the external GNSS receiver is
+ *       turned on and location information is fetched. Once the location information has been
+ *       completely fetched, the client shall call taf_ntn_CreateLocationFix() and the relevant
+ *       taf_ntn_SetLocation*() APIs to build the location fix, then call
+ *       taf_ntn_UpdateLocationFix() to update the modem. The client shall also call
+ *       taf_ntn_SendLocationFixResponse() to respond to this request.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+HANDLER LocationFixRequestHandler
+(
+    Session sessionRef IN,             ///< NTN session reference.
+    LocationFixRequestReason reason IN ///< Location fix request reason.
+);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Handler for NTN band update.
+ *
+ * @b NOTE: The client can use this band information to switch the external GNSS receiver on/off
+ *       during NTN operation, if there is interference when the GNSS and NTN bands coexist.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+HANDLER BandUpdateHandler
+(
+    Session sessionRef IN, ///< NTN session reference.
+    uint64 band IN         ///< NTN operating band.
+);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NTN state change event.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+EVENT StateChange
+(
+    StateChangeHandler handler ///< Handler for NTN state change.
+) = (0,1);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NTN capability change event.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+EVENT CapabilitiesChange
+(
+    CapabilitiesChangeHandler handler ///< Handler for NTN capability change.
+) = (2,3);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NTN data acknowledgement event.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+EVENT DataAck
+(
+    DataAckHandler handler ///< Handler for NTN data acknowledgement.
+) = (4,5);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Incoming NTN data event.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+EVENT IncomingData
+(
+    IncomingDataHandler handler ///< Handler for incoming NTN data.
+) = (6,7);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Terrestrial cellular coverage scan result event.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+EVENT CellularCoverage
+(
+    CellularCoverageHandler handler ///< Handler for terrestrial cellular coverage.
+) = (8,9);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Location fix request event.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+EVENT LocationFixRequest
+(
+    LocationFixRequestHandler handler ///< Handler for location fix request.
+) = (10,11);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NTN band update event.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+EVENT BandUpdate
+(
+    BandUpdateHandler handler ///< Handler for NTN band update.
+) = (12,13);
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Checks whether NTN is supported on this device.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t IsSupported
+(
+    bool supported OUT ///< True if NTN is supported.
+) = 14;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Creates an NTN session.
+ *
+ * A session represents the NTN operation context used by session-based APIs. The phone ID
+ * identifies the modem/subscription to be used for NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t CreateSession
+(
+    uint8 phoneId IN,          ///< Phone ID.
+    Session sessionRef OUT     ///< NTN session reference.
+) = 15;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Deletes an NTN session.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Session reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t DeleteSession
+(
+    Session sessionRef IN ///< NTN session reference.
+) = 16;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets NTN mode enablement.
+ *
+ * Enabling NTN will result in the modem disabling the terrestrial network (TN). Disabling NTN
+ * will result in the modem enabling the TN.
+ *
+ * @b NOTE: If isEmergency is set to true, the NTN network can be used for both emergency and
+ *       non-emergency purposes. If isEmergency is set to false, the NTN can only be used for
+ *       non-emergency purposes. Whether a data packet being sent is emergency or non-emergency
+ *       is specified by the isEmergency parameter of taf_ntn_SendData().
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_PERMITTED -- Permission denied.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_TIMEOUT -- Timeout.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetNtnMode
+(
+    Session sessionRef IN, ///< NTN session reference.
+    bool enable IN,        ///< True to enable NTN mode, false to disable.
+    bool isEmergency IN    ///< True if NTN may be used for emergency purpose.
+) = 17;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets current NTN state.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetState
+(
+    Session sessionRef IN, ///< NTN session reference.
+    State state OUT        ///< Current NTN state.
+) = 18;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the maximum data size allowed by the NTN network for the given session.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Session reference not found.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetCapabilityMaxDataSize
+(
+    Session sessionRef IN,  ///< NTN session reference.
+    uint64 maxDataSize OUT ///< Maximum data size in bytes.
+) = 19;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sends non-IP data over NTN.
+ *
+ * @b NOTE: This API should be called only when NTN state is STATE_IN_SERVICE.
+ * @b NOTE: The data size shall not exceed maxDataSize returned by
+ *       taf_ntn_GetCapabilityMaxDataSize().
+ * @b NOTE: isEmergency shall be set to true only if the session was enabled with isEmergency set to
+ *       true via taf_ntn_SetNtnMode().
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Data accepted by modem.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_OUT_OF_RANGE -- Data size exceeds supported size.
+ *  - LE_NOT_PERMITTED -- Permission denied.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable or NTN isn't in service.
+ *  - LE_FAULT -- Failed.
+ *  - LE_TIMEOUT -- Timeout.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SendData
+(
+    Session sessionRef IN,         ///< NTN session reference.
+    uint8 data[MAX_DATA_BYTES] IN, ///< Data to be sent.
+    bool isEmergency IN,           ///< True if this is emergency data.
+    uint64 transactionId OUT       ///< Transaction ID for acknowledgement correlation.
+) = 20;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Aborts all queued NTN data packets waiting for transmission.
+ *
+ * @b NOTE: This API has no effect on already transmitted packets. All aborted packets will still
+ *       have a corresponding DataAck event delivered with DATA_ACK_RESULT_ABORTED.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_NOT_PERMITTED -- Permission denied.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t AbortData
+(
+    Session sessionRef IN ///< NTN session reference.
+) = 21;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Reads incoming NTN data packet.
+ *
+ * This API copies the packet content associated with packetRef into the output buffer and returns
+ * the actual number of bytes copied in dataSize. The DataPacket reference remains valid after this
+ * call and shall still be released with taf_ntn_DeleteDataPacket().
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Packet reference not found.
+ *  - LE_OVERFLOW -- Output buffer is too small.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t ReadDataPacket
+(
+    DataPacket packetRef IN,        ///< Data packet reference.
+    uint8 data[MAX_DATA_BYTES] OUT  ///< Output data buffer.
+) = 22;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Deletes incoming NTN data packet reference.
+ *
+ * The client shall call this API after it finishes processing the packet. After this API succeeds,
+ * packetRef becomes invalid and shall not be used again.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Packet reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t DeleteDataPacket
+(
+    DataPacket packetRef IN ///< Data packet reference.
+) = 23;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets terrestrial cellular scan enablement while NTN mode is active.
+ *
+ * If enabled, the modem will periodically scan for terrestrial cellular coverage while in NTN
+ * mode and report the result through the CellularCoverage event.
+ *
+ * @b NOTE: The modem won't perform the NTN to TN switch on its own. It's up to the client to
+ *       decide whether to switch to TN mode based on the CellularCoverage event.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_NOT_PERMITTED -- Permission denied.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetCellularScan
+(
+    Session sessionRef IN, ///< NTN session reference.
+    bool enable IN         ///< True to enable terrestrial cellular scan.
+) = 24;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Creates an empty system selection specifier list.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_FAULT -- Failed.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t CreateSystemSelectionList
+(
+    Session sessionRef IN,          ///< NTN session reference.
+    SystemSelectionList listRef OUT ///< System selection list reference.
+) = 25;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Deletes the system selection specifier list created by taf_ntn_CreateSystemSelectionList().
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- List reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t DeleteSystemSelectionList
+(
+    SystemSelectionList listRef IN ///< System selection list reference.
+) = 26;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Adds an empty system selection specifier into the newly created system selection list.
+ *
+ * A system selection specifier contains one optional PLMN, an NTN band bitmask, and zero or
+ * more EARFCNs. This maps to the modem system selection structure that contains mcc/mnc,
+ * bandMask and ntnEarfcns[].
+ *
+ * @b NOTE: The returned specifier reference is owned by listRef and is valid until
+ *       taf_ntn_DeleteSystemSelectionList() is called.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- List reference not found.
+ *  - LE_FAULT -- Failed.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t AddSystemSelectionSpecifier
+(
+    SystemSelectionList listRef IN,      ///< System selection list reference.
+    SystemSelectionSpecifier specRef OUT ///< Created system selection specifier reference.
+) = 27;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Adds PLMN information to a system selection specifier.
+ *
+ * A system selection specifier supports at most one PLMN. This API uses the Add prefix for
+ * consistency with other system selection builder APIs, but it shall be called at most once for
+ * each specifier. If PLMN information isn't required, don't call this API.
+ *
+ * @b NOTE: If PLMN is provided, both mcc and mnc shall be valid.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Specifier reference not found.
+ *  - LE_DUPLICATE -- PLMN information has already been added to this specifier.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t AddSystemSelectionPlmn
+(
+    SystemSelectionSpecifier specRef IN, ///< System selection specifier reference.
+    string mcc[MCC_MAX_LEN] IN,          ///< Mobile Country Code.
+    string mnc[MNC_MAX_LEN] IN           ///< Mobile Network Code.
+) = 28;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Adds NTN bands to a system selection specifier.
+ *
+ * @b NOTE: Band information is optional. An all-zero bandMask means no band information is added.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Specifier reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t AddSystemSelectionBands
+(
+    SystemSelectionSpecifier specRef IN,       ///< System selection specifier reference.
+    uint64 bandMask[NTN_BAND_GROUP_NUM] IN     ///< NTN band bitmask. Bit (N-1) of word
+                                                ///< floor((N-1)/64) set means band N is included.
+) = 29;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Adds EARFCNs to a system selection specifier.
+ *
+ * @b NOTE: EARFCN information is optional. A specifier may contain zero or more EARFCNs, up to
+ *       MAX_SYSTEM_SELECTION_EARFCNS.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Specifier reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t AddSystemSelectionEarfcns
+(
+    SystemSelectionSpecifier specRef IN,             ///< System selection specifier reference.
+    uint64 earfcns[MAX_SYSTEM_SELECTION_EARFCNS] IN  ///< E-UTRA absolute radio frequency channel
+                                                      ///< numbers.
+) = 30;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the first system selection specifier from the system selection list.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- List reference not found or no specifier exists.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetFirstSystemSelectionSpecifier
+(
+    SystemSelectionList listRef IN,      ///< System selection list reference.
+    SystemSelectionSpecifier specRef OUT ///< First system selection specifier reference.
+) = 31;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the next system selection specifier from the system selection list.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- List reference not found or no more specifier exists.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetNextSystemSelectionSpecifier
+(
+    SystemSelectionList listRef IN,      ///< System selection list reference.
+    SystemSelectionSpecifier specRef OUT ///< Next system selection specifier reference.
+) = 32;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets PLMN information from a system selection specifier.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Specifier reference not found or PLMN information was not added.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSystemSelectionPlmn
+(
+    SystemSelectionSpecifier specRef IN, ///< System selection specifier reference.
+    string mcc[MCC_MAX_LEN] OUT,         ///< Mobile Country Code.
+    string mnc[MNC_MAX_LEN] OUT          ///< Mobile Network Code.
+) = 33;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the NTN bands from a system selection specifier.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Specifier reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSystemSelectionBands
+(
+    SystemSelectionSpecifier specRef IN,       ///< System selection specifier reference.
+    uint64 bandMask[NTN_BAND_GROUP_NUM] OUT    ///< NTN band bitmask. Bit (N-1) of word
+                                                ///< floor((N-1)/64) set means band N is included.
+) = 34;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the EARFCNs from a system selection specifier.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Specifier reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSystemSelectionEarfcns
+(
+    SystemSelectionSpecifier specRef IN,             ///< System selection specifier reference.
+    uint64 earfcns[MAX_SYSTEM_SELECTION_EARFCNS] OUT ///< E-UTRA absolute radio frequency channel
+                                                      ///< numbers.
+) = 35;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Writes the system selection specifier list to the modem for NTN service acquisition.
+ *
+ * Modem will prioritize the specifier list provided by this API to expedite acquisition of
+ * service. If the modem fails to acquire service using the specifier list, modem will perform
+ * band scan.
+ *
+ * @b NOTE: This API shall be called only before taf_ntn_SetNtnMode(). Calling it after NTN is
+ *       enabled won't have any effect.
+ * @b NOTE: Each specifier should contain at least one of PLMN, band or EARFCN information.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_PERMITTED -- Permission denied.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_TIMEOUT -- Timeout.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t WriteSystemSelectionList
+(
+    SystemSelectionList listRef IN ///< System selection list reference created by
+                                    ///< taf_ntn_CreateSystemSelectionList().
+) = 36;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Creates a location fix object.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_FAULT -- Failed.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t CreateLocationFix
+(
+    Session sessionRef IN,      ///< NTN session reference.
+    LocationFix locationRef OUT ///< Location fix reference.
+) = 37;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Deletes a location fix object.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t DeleteLocationFix
+(
+    LocationFix locationRef IN ///< Location fix reference.
+) = 38;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets location coordinates.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Reference not found.
+ *  - LE_OUT_OF_RANGE -- Coordinate is out of range.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetLocationCoordinates
+(
+    LocationFix locationRef IN,       ///< Location fix reference.
+    double latitude IN,              ///< Latitude in degrees.
+    double longitude IN,             ///< Longitude in degrees.
+    double altitude IN,              ///< Altitude above sea level.
+    uint32 horizontalUncertainty IN  ///< Horizontal uncertainty in meters.
+) = 39;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets ENU velocity information.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetLocationVelocityEnu
+(
+    LocationFix locationRef IN,     ///< Location fix reference.
+    bool velocityValid IN,          ///< True if ENU velocity is valid.
+    double eastVelocity IN,         ///< East velocity in meters per second.
+    double northVelocity IN,        ///< North velocity in meters per second.
+    double upVelocity IN,           ///< Up velocity in meters per second.
+    bool uncertaintyValid IN,       ///< True if ENU velocity uncertainty is valid.
+    double eastUncertainty IN,      ///< East velocity uncertainty in meters per second.
+    double northUncertainty IN,     ///< North velocity uncertainty in meters per second.
+    double upUncertainty IN         ///< Up velocity uncertainty in meters per second.
+) = 40;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets heading information.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Reference not found.
+ *  - LE_OUT_OF_RANGE -- Heading is out of range.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetLocationHeading
+(
+    LocationFix locationRef IN,     ///< Location fix reference.
+    bool headingValid IN,           ///< True if heading is valid.
+    uint32 headingDeg IN,           ///< Heading in degrees.
+    bool uncertaintyValid IN,       ///< True if heading uncertainty is valid.
+    uint32 headingUncertaintyDeg IN ///< Heading uncertainty in degrees.
+) = 41;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets horizontal confidence information.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_FOUND -- Reference not found.
+ *  - LE_OUT_OF_RANGE -- Confidence is out of range.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetLocationConfidence
+(
+    LocationFix locationRef IN, ///< Location fix reference.
+    bool confidenceValid IN,    ///< True if confidence is valid.
+    uint32 confidence IN        ///< Horizontal uncertainty confidence percentage.
+) = 42;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Updates modem with location fix information.
+ *
+ * @b NOTE: If interference is expected between the GNSS and NTN bands, ensure that the external
+ *       GNSS receiver is turned off after calling this API and before enabling NTN to have
+ *       reliable GNSS and NTN operations.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_PERMITTED -- Permission denied.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_TIMEOUT -- Timeout.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t UpdateLocationFix
+(
+    LocationFix locationRef IN ///< Location fix reference.
+) = 43;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Provides response to modem location fix request.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameter.
+ *  - LE_NOT_PERMITTED -- Permission denied.
+ *  - LE_UNAVAILABLE -- NTN service is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_TIMEOUT -- Timeout.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SendLocationFixResponse
+(
+    Session sessionRef IN,    ///< NTN session reference.
+    LocationStatus status IN, ///< Location fix request response status.
+    uint64 waitTimeMs IN      ///< Retry wait time in milliseconds, valid for LOCATION_STATUS_RETRY.
+) = 44;
+

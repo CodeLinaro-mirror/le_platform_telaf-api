@@ -4181,8 +4181,8 @@ FUNCTION le_result_t SetDRConfigValidity
  * Gets Gptp time and its uncertainty per client session.
  *
  * @return
- * - LE_OK -- Succeeded.
- * - LE_FAULT -- Failed.
+ *  - LE_OK -- If gPTP time is valid. gPtpTimeUnc is set to UINT64_MAX if the uncertainty is not available.
+ *  - LE_FAULT -- Invalid sample reference or gPTP time is not valid.
  *
  * @b NOTE: If the caller passes a null pointer to this function, it's a fatal error
  * and the client will be killed.
