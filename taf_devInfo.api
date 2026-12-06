@@ -18,7 +18,7 @@
  *
  * The functions of this API are provided by the @b tafDevInfoSvc application service.
  *
- * The following example illustrates how to bind to TelAF device information service.
+ * The following example shows how to bind to TelAF device information service.
  *
  * @verbatim
    bindings:
@@ -31,7 +31,7 @@
  *
  * TelAF Device Information Service provides API to get the International Mobile Equipment
  * Identity (IMEI) of the device.
- * The following example illustrates how to get the IMEI of the device
+ * The following example shows how to get the IMEI of the device
  *
  * @code
         char imei[TAF_DEVINFO_IMEI_MAX_BYTES];
@@ -49,9 +49,9 @@
  *
  * @section taf_devInfo_GetModel Get device model
  *
- * - taf_devInfo_GetModel() -- Gets the model of the device to see whether it is SA525M or SA515M.
+ * - taf_devInfo_GetModel() -- Gets the model of the device to see whether it's SA525M or SA515M.
  *
- * The following example illustrates how to get the model of the device
+ * The following example shows how to get the model of the device
  *
  * @code
         char model[TAF_DEVINFO_MODEL_MAX_BYTES];

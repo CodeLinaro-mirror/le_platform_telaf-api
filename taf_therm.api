@@ -18,7 +18,7 @@
  *
  * The functions of this API are provided by the @b tafThermSvc application service.
  *
- * The following example illustrates how to bind to Therm services.
+ * The following example shows how to bind to Therm services.
  *
  * @verbatim
    bindings:
@@ -463,26 +463,26 @@ REFERENCE TripEventInfo;
 {
    NONE,              ///< Trip event is none.
    CROSSED_UNDER,     ///< This event will be triggered when the temperature decreases and crosses
-                      ///< below the configured trip minus hysteresis temp. This event will not be
+                      ///< below the configured trip minus hysteresis temp. This event won't be
                       ///< triggered again, if the temperature remains below the trip temperature.
                       ///< For Example: Below scenario considered as CROSSED_UNDER.
                       ///< Prev temp: 27000 milli degree Celsius,
                       ///< Trip temp: 25000 milli degree Celsius,Hyst: 5000 milli degree Celsius,
                       ///< Curr Temp: 19000 milli degree Celsius,
-                      ///< Below scenario will not generate CROSSED_UNDER event again.
+                      ///< Below scenario won't generate CROSSED_UNDER event again.
                       ///< Prev temp: 19000 milli degree Celsius,
                       ///< Trip temp: 25000 milli degree Celsius, Hyst: 5000 milli degree Celsius,
                       ///< Curr Temp: 18000 milli degree Celsius / 22000 milli degree Celsius
                       ///< This type is added to support legacy targets
 
    CROSSED_OVER       ///< This event will be triggered when the temperature increases and crosses
-                      ///< over the configured trip temperature. This event will not be triggered
+                      ///< over the configured trip temperature. This event won't be triggered
                       ///< again, if the temperature remains over the trip temperature.
                       ///< For Example: Below scenario considered as CROSSED_OVER.
                       ///< Prev temp: 24000 milli degree Celsius,
                       ///< Trip temp: 25000 milli degree Celsius, Curr Temp: 26000 milli degree
                       ///< Celsius,
-                      ///< Below scenario will not generate CROSSED_OVER event again.
+                      ///< Below scenario won't generate CROSSED_OVER event again.
                       ///< Prev temp: 26000 milli degree Celsius, Trip temp: 25000 milli degree
                       ///< Celsius,
                       ///< Curr Temp: 27000 milli degree Celsius
@@ -659,7 +659,7 @@ FUNCTION BoundCoolingDevice GetNextBoundCDev
 
 //------------------------------------------------------------------------------------------------
 /**
-* Retrieves a reference of the first trip point for the given bound cooling device.
+* Retrieves a reference of the first trip point for the specified bound cooling device.
 *
 * @return
 *  - NULL                          No bound trip point information found.
@@ -674,7 +674,7 @@ FUNCTION TripPoint GetFirstBoundTripPoint
 
 //------------------------------------------------------------------------------------------------
 /**
-* Retrieves a reference of the next trip point for the given bound cooling device.
+* Retrieves a reference of the next trip point for the specified bound cooling device.
 *
 * @return
 *  - NULL                             No bound trip point information found.
@@ -689,7 +689,7 @@ FUNCTION TripPoint GetNextBoundTripPoint
 
 //------------------------------------------------------------------------------------------------
 /**
-* Retrieves the thermal zone ID for the given zone reference.
+* Retrieves the thermal zone ID for the specified zone reference.
 *
 * @return
 * - LE_FAULT           Failed.
@@ -862,7 +862,7 @@ FUNCTION le_result_t GetTripPointTripID
 
 //------------------------------------------------------------------------------------------------
 /**
-* Retrieves the thermal zone ID associated with the given trip point.
+* Retrieves the thermal zone ID associated with the specified trip point.
 *
 * @return
 * - LE_FAULT           Failed.
@@ -1169,7 +1169,7 @@ FUNCTION le_result_t DeleteCoolingDeviceList
 
 //------------------------------------------------------------------------------------------------
 /**
-* Retrieves the thermal zone information of the given name.
+* Retrieves the thermal zone information of the specified name.
 *
 * @return
 *  - NULL                           No thermal zone information found.
@@ -1183,7 +1183,7 @@ FUNCTION ThermalZone GetThermalZoneByName
 
 //------------------------------------------------------------------------------------------------
 /**
-* Retrieves the information of the specific cooling device with the given name.
+* Retrieves the information of the specific cooling device with the specified name.
 *
 * @return
 *  - NULL                             No cooling device information found.

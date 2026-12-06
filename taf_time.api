@@ -50,7 +50,7 @@
  *
  * The functions of this API are provided by the @b tafTimeSvc service.
  *
- * The following example illustrates how to bind to the Time service.
+ * The following example shows how to bind to the Time service.
  *
  * @verbatim
  *
@@ -62,14 +62,14 @@
 
  * @section c_taf_time_Get Get the time
  *
- * When trying to get the time information of a given time source, the application shall first
+ * When trying to get the time information of a specified time source, the application shall first
  * get the time reference by calling taf_time_GetTimeRef(), then call taf_time_GetTime()
  * to fetch the related time information. With the reference object, taf_time_GetRefSystemTime()
  * and taf_time_GetRefGptpTime() are two APIs to get the system time and GPTP time fetched
  * from taf_time_GetTime(). When the reference is not needed, call taf_time_ReleaseTimeRef()
  * to release the time reference.
  *
- * The following example illustrates how to get the time information.
+ * The following example shows how to get the time information.
  *
  * @code
  *
@@ -118,7 +118,7 @@
  * @section c_taf_time_Set Set the system time
  *
  * - taf_time_SetTrustTime() -- Sets system time in the format of seconds and nanosconds.
- *   This parameter 'validity' is used to indicate it is a trust time or not.
+ *   This parameter 'validity' is used to indicate it's a trust time or not.
  *
  * @code
  *
@@ -143,11 +143,11 @@
  *
  * @section taf_time_GetRtcTimeReqAsync Get the RTC time asynchronously
  *
- * With the callback function given in taf_time_GetRtcTimeReqAsync(), the application gets
+ * With the callback function specified in taf_time_GetRtcTimeReqAsync(), the application gets
  * the RTC time asynchronously. When the RTC time is available, the time service will notify
  * the client through the registered callback function.
  *.
- * The following example illustrates how to register a callback function and get the
+ * The following example shows how to register a callback function and get the
  * time from RTC device asynchronously.
  *
  * @code
@@ -183,7 +183,7 @@
  * When trying to get the reference for a source, the application shall call
  * taf_time_GetSourceRef().
  *
- * The following example illustrates how to get the source reference.
+ * The following example shows how to get the source reference.
  *
  * @code
  *
@@ -198,12 +198,12 @@
  *
 * @section taf_time_GetTimeZone Get the offset from Universal Time
  *
- * When trying to get the time zone information of a given time source, the application shall
+ * When trying to get the time zone information of a specified time source, the application shall
  * first get the source reference by calling taf_time_GetSourceRef(), then call
- * taf_time_GetTimeZone() to fetch the Offset from Universal time i.e. the difference between
+ * taf_time_GetTimeZone() to fetch the Offset from Universal time; for example, the difference between
  * local time and Universal time, in increments of 15 minutes (signed value).
  *
- * The following example illustrates how to get the source information.
+ * The following example shows how to get the source information.
  *
  * @code
  *
@@ -222,11 +222,11 @@
  *
  * @section taf_time_GetTimeDayAdj Get the daylight saving adjustment
  *
- * When trying to get the daylight saving adjustment for a given time source, the application
+ * When trying to get the daylight saving adjustment for a specified time source, the application
  * shall first get the source reference by calling taf_time_GetSourceRef(), then call
  * taf_time_GetTimeDayAdj() to fetch the daylight saving adjustment in hours.
  *
- * The following example illustrates how to get the source information.
+ * The following example shows how to get the source information.
  *
  * @code
  *
@@ -249,7 +249,7 @@
  * the application shall first get the source reference by calling taf_time_GetSourceRef(),
  * then call taf_time_GetFailedLoops() to fetch the details.
  *
- * The following example illustrates how to get the source information.
+ * The following example shows how to get the source information.
  *
  * @code
  *
@@ -273,7 +273,7 @@
  * the source reference by calling taf_time_GetSourceRef(), then call taf_time_IsAvailable()
  * to fetch the availability.
  *
- * The following example illustrates how to get the source information.
+ * The following example shows how to get the source information.
  *
  * @code
  *
@@ -300,7 +300,7 @@
  * When trying to get the latest time source to which system is synced, call
  * taf_time_GetSystemTimeSourceID() to fetch the source ID.
  *
- * The following example illustrates how to get the source information.
+ * The following example shows how to get the source information.
  *
  * @code
  *
@@ -317,7 +317,7 @@
  * the source reference by calling taf_time_GetSourceRef(), then call taf_time_IsSourceValid()
  * to fetch the validity.
  *
- * The following example illustrates how to get the source information.
+ * The following example shows how to get the source information.
  *
  * @code
  *
@@ -344,13 +344,13 @@
  * register an event handler for the time source. When the time source gets changed, the time
  * service will notify the client through that registered event handler.
  *
- * @b NOTE: This functionality does not support RTC and external time sources.
+ * @b NOTE: This functionality doesn't support RTC and external time sources.
  *
  *
  * When the notification is not needed, taf_time_RemoveTimeValueChangeHandler() is to de-register
  * the event handler to release.
  *
- * The following example illustrates how to register and get the time information,
+ * The following example shows how to register and get the time information,
  *
  * @code
    // Event handler for receiving notification from time service
@@ -459,7 +459,7 @@
  * When the notification is not needed, taf_time_RemoveTimeSourceStatusHandler() is to de-register
  * the event handler to remove it.
  *
- * The following example illustrates how to register and get the time status information,
+ * The following example shows how to register and get the time status information,
  *
  * @code
    // Source status change handler function
@@ -804,7 +804,7 @@ FUNCTION le_result_t GetSystemTimeSourceID
  *
  * @param[in] sourceRef  Source reference.
  * @param[in] eventType  Status event type.
- * @param[in] status     Status of source as per event type.
+ * @param[in] status     Status of source according to event type.
  * @param[in] contextPtr Context pointer.
  */
 //--------------------------------------------------------------------------------------------------
@@ -812,7 +812,7 @@ HANDLER TimeSourceStatusHandler
 (
     Source sourceRef            IN,  ///< Source reference.
     StatusEventType eventType   IN,  ///< Status event type.
-    bool status                 IN   ///< Status of source as per event type.
+    bool status                 IN   ///< Status of source according to event type.
 );
 
 //--------------------------------------------------------------------------------------------------
@@ -831,7 +831,7 @@ EVENT TimeSourceStatus
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the Offset from Universal time i.e. the difference between local time and Universal time,
+ * Gets the Offset from Universal time; for example, the difference between local time and Universal time,
  * in increments of 15 minutes (signed value). The time zone offset range is [-48, 48], so the
  * range of minutes is [-720, 720].
  *

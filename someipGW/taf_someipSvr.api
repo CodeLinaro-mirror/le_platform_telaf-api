@@ -20,7 +20,7 @@
  *
  * The functions of this API are provided by the @b tafSomeipGWSvc application service.
  *
- * The following example illustrates how to bind to the SOME/IP Gateway Server Service.
+ * The following example shows how to bind to the SOME/IP Gateway Server Service.
  * @verbatim
    bindings:
    {
@@ -76,7 +76,7 @@
  *
  * Mandatorily, the @b unicast and @b device must be set with the correct IP address and
  * network interface in the system for SOME/IP communications. The @b id in applications section
- * shall be set with a unique client ID within the given network. Optionally, the SOME/IP-SD
+ * shall be set with a unique client ID within the specified network. Optionally, the SOME/IP-SD
  * parameters (like @b multicast) in service-discovery section can be changed if needed.
  *
  * Restart the tafSomeipGWSvc service or reboot the device to make the new configuration take effect
@@ -137,7 +137,7 @@
  * @section c_taf_someipSvr_commonapi_service CommonAPI server configuration
  *
  * The TelAF SOME/IP GW service can be used as the consolidated vsomeip routing manager for both
- * TelAF applications and commonAPI applications if they are in the same network/VLAN. Here is an
+ * TelAF applications and commonAPI applications if they're in the same network/VLAN. Here is an
  * example to declare a commonAPI server application and add its services in someipGWSvc_1.json:
  * @verbatim
    {
@@ -199,7 +199,7 @@
  * unicast address 192.168.226.1.
  *
  * @b NOTE: Once a commonAPI server service is declared in the JSON file, it means that service is
- *          offered by the commonAPI application. Do not call any taf_someipSvr() APIs to offer that service
+ *          offered by the commonAPI application. Don't call any taf_someipSvr() APIs to offer that service
  *          again in a TelAF application, otherwise it will cause unexpected result.
  *
  * @section c_taf_someipSvr_reserved_ids Reserved service IDs and application IDs
@@ -236,7 +236,7 @@
  *
  * @b NOTE: In additional JSON files for multiple networks/VLANs, the application name must be
  *       tafSomeipGWSvc_1 to tafSomeipGWSvc_7, and the values of "name", "routing", and "network"
- *       must match the file name.
+ *       must match the filename.
  *
  * @section c_taf_someipSvr_server_API Server-service APIs
  *
@@ -246,7 +246,7 @@
  *
  * @b NOTE: One SOME/IP server-service-instance can be only represented by one application.
  *
- * The following example illustrates how to set up a SOME/IP server-service-instance and offer the
+ * The following example shows how to set up a SOME/IP server-service-instance and offer the
  * service on default network interface.
  *
  * @code
@@ -284,7 +284,7 @@
  * header and payload, and then call taf_someipSvr_SendResponse() with the reference to send back a
  * response. Finally call taf_someipSvr_ReleaseRxMsg() to release the message.
  *
- * The following example illustrates how to register a message handler, get the message data and
+ * The following example shows how to register a message handler, get the message data and
  * send back a response in a handler.
  *
  * @code
@@ -353,9 +353,9 @@
  *
  * After a service is offered, application can call taf_someipSvr_EnableEvent() to set up an event
  * for the service and then call taf_someipSvr_OfferEvent() to offer the event within the vehicle
- * network, later call taf_someipSvr_Notify() to publish the event with given payload data.
+ * network, later call taf_someipSvr_Notify() to publish the event with specified payload data.
  *
- * The following example illustrates how to set up an event and publish the event.
+ * The following example shows how to set up an event and publish the event.
  *
  * @code
    const uint16_t eventId = 0x8001;      // Event ID, valid range: 0x8001 to 0xFFFE
@@ -367,7 +367,7 @@
    // Offer the event within the vehicle network.
    LE_ASSERT(LE_OK == taf_someipSvr_OfferEvent(serviceRef, eventId));
 
-   // Publish the event with given payload.
+   // Publish the event with specified payload.
    uint8_t payloadData[5] = { 0x1, 0x2, 0x3, 0x4, 0x5 };
    LE_ASSERT(LE_OK == taf_someipSvr_Notify(serviceRef, eventId, payloadData, sizeof(payloadData)));
    @endcode
@@ -453,7 +453,7 @@ FUNCTION le_result_t SetServiceVersion
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Sets up an UDP server and/or a TCP server with given port(s) for the server-service-instance.
+ * Sets up an UDP server and/or a TCP server with specified port(s) for the server-service-instance.
  *
  * NOTE: This API must be called before OfferService() if needed.
  *
@@ -466,9 +466,9 @@ FUNCTION le_result_t SetServiceVersion
 FUNCTION le_result_t SetServicePort
 (
    Service serviceRef                IN, ///< Service Reference.
-   uint16  udpPort                   IN, ///< Set up an UDP server with the given UDP port for the
+   uint16  udpPort                   IN, ///< Set up an UDP server with the specified UDP port for the
                                          ///< service. 0 means no UDP server is set up.
-   uint16  tcpPort                   IN, ///< Set up an TCP server with the given TCP port for the
+   uint16  tcpPort                   IN, ///< Set up an TCP server with the specified TCP port for the
                                          ///< service. 0 means no TCP server is set up.
    bool enableMagicCookies           IN  ///< If TCP magic cookie is enabled when TCP server is set
                                          ///< up.

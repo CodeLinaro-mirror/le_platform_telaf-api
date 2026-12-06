@@ -26,7 +26,7 @@
  *
  * The functions of this service are provided by the @b tafWlanSvc application service.
  *
- * The following example illustrates how to bind to the WLAN Station service.
+ * The following example shows how to bind to the WLAN Station service.
  * @verbatim
    bindings:
    {
@@ -893,7 +893,7 @@ HANDLER ConnectedApSignalStrengthHandler
  * event to receive the signal strength of the connected AP.
  *
  * The handler will be called when the signal strength of the connected AP drops below the
- * configured threshold at the configured frequency. The service will not trigger the event after
+ * configured threshold at the configured frequency. The service won't trigger the event after
  * the signal strength goes above the threshold.
  *
  * If bAverage is true, the average of signal strength over the frequency is reported. The service
@@ -1029,7 +1029,7 @@ FUNCTION le_result_t SetMode
 FUNCTION le_result_t GetMode
 (
     WlanSTA wlanSTARef   IN,     ///< The WLAN STA reference.
-    Mode    StaMode      OUT     ///< The WLAN STA mode that is set.
+    Mode    StaMode      OUT     ///< The WLAN STA mode that's set.
 ) = 9;
 
 //--------------------------------------------------------------------------------------------------
@@ -1212,7 +1212,7 @@ FUNCTION le_result_t GetConnectedApSignalStrength
  *
  * @return
  * - LE_OK           -- Succeeded.
- * - LE_NOT_FOUND    -- The specified AP was not found in scan results.
+ * - LE_NOT_FOUND    -- The specified AP wasn't found in scan results.
  * - LE_UNAVAILABLE  -- Throughput information is not available for the AP.
  * - Others          -- Failed.
  */
@@ -1231,7 +1231,7 @@ FUNCTION le_result_t GetAPEstimatedThroughput
  * Removes a network configuration from the station. If the station is currently connected
  * to this network, it will be disconnected first before removing the network configuration.
  *
- * @b NOTE: This does not save the configuration persistently. Use SaveNetworkConfig() to save.
+ * @b NOTE: This doesn't save the configuration persistently. Use SaveNetworkConfig() to save.
  *
  * @instaging
  *

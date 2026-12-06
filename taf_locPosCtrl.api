@@ -47,7 +47,7 @@
  *
  * The functions of this API are provided by the @b tafLocationSvc application service.
  *
- * The following example illustrates how to bind to the Positioning Control service.
+ * The following example shows how to bind to the Positioning Control service.
  * @verbatim
    bindings:
    {
@@ -89,7 +89,7 @@ REFERENCE Activation;
  *
  * @return
  * - Reference to the service activation request; used later to release the request.
- * - NULL if the service request could not be processed.
+ * - NULL if the service request couldn't be processed.
  *
  */
 //--------------------------------------------------------------------------------------------------

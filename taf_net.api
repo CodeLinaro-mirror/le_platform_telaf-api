@@ -32,7 +32,7 @@
  *
  * @section c_taf_net_route_management Route management
  *
- * Routes can be changed using taf_net_ChangeRoute with the interface name, destination address,
+ * Routes can be changed using taf_net_ChangeRoute() with the interface name, destination address,
  * prefix length, metric, and isAdd passed as parameters.
  *
  * The following example shows how to change a route. This example adds a route with interface
@@ -56,7 +56,8 @@
  * Gateway management provides APIs to set, backup, restore system default gateway, and query
  * interface gateway, including IPv4 and IPv6 addresses.
  *
- * The default gateway can be set using taf_net_SetDefaultGW with the interface name passed as a parameter.
+ * The default gateway can be set using taf_net_SetDefaultGW() with the interface name passed as a
+ * parameter.
  * The gateway addresses of the interface will be retrieved and set into the system.
  *
  * The following example shows how to set the default gateway. This example sets the system default gateways
@@ -86,7 +87,7 @@
  *
  * @section c_taf_net_DNS_management DNS management
  *
- * DNS can be set using taf_net_SetDNS with the interface name passed as the parameter.
+ * DNS can be set using taf_net_SetDNS() with the interface name passed as the parameter.
  * The DNS addresses of the interface will be retrieved and set into the system including
  * the primary IPv4 and IPv6 addresses and secondary IPv4 and IPv6 addresses.
  *
@@ -113,7 +114,7 @@
  *
  * Static destination NAT can be added, removed, and retrieved for the default PDN and on-demand PDN.
  *
- * Static destination NAT can be added using taf_net_AddDestNatEntryOnDefaultPdn with the
+ * Static destination NAT can be added using taf_net_AddDestNatEntryOnDefaultPdn() with the
  * private IP address, private port, global port, and IP protocol type passed as parameters.
  * The destination NAT will be added into iptables if the default PDN is brought up.
  *
@@ -149,12 +150,13 @@
  *
  * VLAN management provides APIs for VLAN creation, VLAN binding, and VLAN information querying.
  *
- * VLAN can be created using taf_net_CreateVlan with VLAN ID and isAccelerated passed as parameters.
- * After VLAN is created, the application can use taf_net_AddVlanInterface to add VLAN
- * interface and then use taf_net_BindVlanWithProfile to bind VLAN with profile.
+ * VLAN can be created using taf_net_CreateVlan() with VLAN ID and isAccelerated passed as
+ * parameters.
+ * After VLAN is created, the application can use taf_net_AddVlanInterface() to add VLAN
+ * interface and then use taf_net_BindVlanWithProfile() to bind VLAN with profile.
  *
  * The following example shows how to create a VLAN. This example creates a VLAN with VLAN ID 5,
- * and the VLAN will not be accelerated. The return value is the VLAN reference.
+ * and the VLAN won't be accelerated. The return value is the VLAN reference.
  * @verbatim
    vlanReference = taf_net_CreateVlan(5, false);
    if (!vlanReference)
@@ -170,7 +172,7 @@
  * - taf_net_RemoveVlan()       -- Removes a VLAN.
  * - taf_net_GetVlanById()      -- Gets a VLAN reference.
 
- * A VLAN interface can be added using taf_net_AddVlanInterface with VLAN reference and interface
+ * A VLAN interface can be added using taf_net_AddVlanInterface() with VLAN reference and interface
  * type passed as parameters.
  *
  * The following example shows how to add a VLAN interface. This example adds a VLAN interface
@@ -204,7 +206,7 @@
  * - taf_net_IsVlanAccelerated()      -- Checks if the VLAN is accelerated.
  * - taf_net_GetVlanBoundProfileId()  -- Gets the profile ID bound with this VLAN.
  *
- * VLAN can be bound with a profile using taf_net_BindVlanWithProfile with the VLAN reference and
+ * VLAN can be bound with a profile using taf_net_BindVlanWithProfile() with the VLAN reference and
  * profile ID passed as parameters.
  *
  * The following example shows how to bind VLAN with a profile. This example binds VLAN with
@@ -213,7 +215,7 @@
    result = taf_net_BindVlanWithProfile(vlanReference, 5);
    @endverbatim
  *
- * The API taf_net_UnbindVlanFromProfile can be used to unbind VLAN from a profile.
+ * The API taf_net_UnbindVlanFromProfile() can be used to unbind VLAN from a profile.
  *
  * @b NOTE: If binding VLAN with the default profile ID, the system will automatically reboot
  * after 5 seconds.
@@ -227,9 +229,10 @@
  * adding and removing sessions, setting UDP ports, starting and stopping tunnels, and querying L2TP
  * information.
  *
- * Tunnels can be created using taf_net_CreateTunnel. After creating a tunnel, the application can
- * use taf_net_SetTunnelUdpPort to set the UDP port for UDP encapsulation protocol, taf_net_AddSession
- * to add a session to the tunnel, and then taf_net_StartTunnel to start the tunnel.
+ * Tunnels can be created using taf_net_CreateTunnel(). After creating a tunnel, the application can
+ * use taf_net_SetTunnelUdpPort() to set the UDP port for UDP encapsulation protocol,
+ * taf_net_AddSession() to add a session to the tunnel, and then taf_net_StartTunnel() to start the
+ * tunnel.
  *
  * The following example shows how to create a tunnel. This example creates a tunnel with IP
  * encapsulation protocol, local tunnel ID 1, peer tunnel ID 1, peer IP address fd53:7cb8:383:5::2,
@@ -243,7 +246,7 @@
    }
    @endverbatim
  *
- * An application can synchrounously start a tunnel using taf_net_StartTunnel with the tunnel
+ * An application can synchrounously start a tunnel using taf_net_StartTunnel() with the tunnel
  * reference passed as a parameter.
  *
  * @verbatim
@@ -255,8 +258,8 @@
    }
    @endverbatim
  *
- * An application can asynchrounously start a tunnel using taf_net_StartTunnelAsync with the tunnel
- * reference and handler function passed as parameters.
+ * An application can asynchrounously start a tunnel using taf_net_StartTunnelAsync() with the
+ * tunnel reference and handler function passed as parameters.
  *
  * @verbatim
    taf_net_StartTunnelAsync(tunnelRef,StartTunnelAsyncHandlerFunc,NULL);
@@ -312,7 +315,7 @@
  * authentication method type, setting and getting LAN interface, and adding and removing SOCKS
  * associations between usernames and profile IDs.
  *
- * SOCKS can be enabled using taf_net_EnableSocks. After setting the authentication method type
+ * SOCKS can be enabled using taf_net_EnableSocks(). After setting the authentication method type
  * and LAN interface, and adding the association the application can enable SOCKS.
  *
  * The following example shows how to enable SOCKS. This example starts a SOCKS application which
@@ -327,7 +330,7 @@
    }
    @endverbatim
  *
- * An application can asynchrounously enable SOCKS using taf_net_EnableSocksAsync with a handler
+ * An application can asynchrounously enable SOCKS using taf_net_EnableSocksAsync() with a handler
  * function passed as a parameter.
  *
  * @verbatim
@@ -371,7 +374,7 @@
  * removing GSB, and querying GSB information. GSB enables hardware IP acceleration (IPA) for
  * traffic on physical interfaces corresponding to the NON-QTI WLAN and ethernet chips.
  *
- * @b NOTE: GSB APIs are not supported on SA515M.
+ * @b NOTE: GSB APIs aren't supported on SA515M.
  *          The following example shows how to add GSB. This example adds an interface named "wlan0",
  *          of TAF_NET_GSB_WLAN_AP type, and with 800 Mbps bandwidth.
  *
@@ -384,7 +387,7 @@
    }
    @endverbatim
  *
- * An application can enable GSB using taf_net_EnableGsb after adding GSB. The following example
+ * An application can enable GSB using taf_net_EnableGsb() after adding GSB. The following example
  * shows how to enable GSB.
  *
  * @verbatim
@@ -1160,7 +1163,7 @@ HANDLER AsyncSocksHandler
 /**
  * Handler for VLAN hardware accelaration state.
  *
- * @b NOTE: The input vlanRef is not considered in this API call. It is added for future extensions.
+ * @b NOTE: The input vlanRef is not considered in this API call. It's added for future extensions.
  *
  * @instaging
  *
@@ -1179,7 +1182,7 @@ HANDLER VlanHwAccelerationStateHandler
 /**
  * Event to report when a change occurs in the VLAN hardware acceleration service.
  *
- * @b NOTE: The input vlanRef is not considered in this API call. It is added for future extensions.
+ * @b NOTE: The input vlanRef is not considered in this API call. It's added for future extensions.
  *
  * If reported state is TAF_NET_VLAN_HW_ACC_STATE_INACTIVE, all existing data calls will take
  * software acceleration path.
@@ -1187,7 +1190,7 @@ HANDLER VlanHwAccelerationStateHandler
  * the TAF_NET_VLAN_HW_ACC_STATE_ACTIVE event will be hardware accelerated.
  * Data calls that existed before TAF_NET_VLAN_HW_ACC_STATE_ACTIVE event will continue without
  * hardware acceleration.
- * Clients could stop and re-start pre-existing data calls in order to use hardware acceleration.
+ * Clients can stop and restart pre-existing data calls in order to use hardware acceleration.
  *
  * @instaging
  */
@@ -1216,6 +1219,7 @@ EVENT DestNatChange
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetInterfaceList
@@ -1280,6 +1284,7 @@ FUNCTION le_result_t RestoreDefaultGW
  *   - LE_NOT_FOUND -- No gateway address from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetDefaultGW
@@ -1296,6 +1301,7 @@ FUNCTION le_result_t SetDefaultGW
  *   - LE_NOT_FOUND -- No gateway address from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetInterfaceGW
@@ -1313,7 +1319,9 @@ FUNCTION le_result_t GetInterfaceGW
  *   - LE_OK -- Succeeded.
  *   - LE_NOT_FOUND -- No DNS addresses from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
+ *   - LE_DUPLICATE -- DNS addresses are already configured.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetDNS
@@ -1330,6 +1338,7 @@ FUNCTION le_result_t SetDNS
  *   - LE_NOT_FOUND -- Not found DNS addresses from the interface.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetInterfaceDNS
@@ -1346,6 +1355,7 @@ FUNCTION le_result_t GetInterfaceDNS
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -1366,6 +1376,7 @@ FUNCTION le_result_t AddDestNatEntryOnDefaultPdn
  *   - LE_OK -- Success
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failure.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -1386,6 +1397,7 @@ FUNCTION le_result_t RemoveDestNatEntryOnDefaultPdn
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -1407,6 +1419,7 @@ FUNCTION le_result_t AddDestNatEntryOnDemandPdn
  *   - LE_OK -- Succeeded.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
+ *   - LE_UNAVAILABLE -- Unavailable.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
@@ -1524,7 +1537,7 @@ FUNCTION le_result_t DeleteDestNatEntryList
 //--------------------------------------------------------------------------------------------------
 FUNCTION Vlan CreateVlan
 (
-    uint16 vlanId                             IN, ///< VLAN identifier, i.e., 1-4094.
+    uint16 vlanId                             IN, ///< VLAN identifier, for example, 1-4094.
     bool isAccelerated                        IN  ///< Is acceleration allowed.
 ) = 26;
 
@@ -1534,7 +1547,7 @@ FUNCTION Vlan CreateVlan
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_OUT_OF_RANGE -- Priority out of range.
  */
@@ -1553,7 +1566,7 @@ FUNCTION le_result_t SetVlanPriority
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  */
@@ -1586,7 +1599,7 @@ FUNCTION Vlan GetVlanById
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_DUPLICATE -- ifType already added into the VLAN.
  *   - LE_TIMEOUT -- Timeout.
@@ -1610,7 +1623,7 @@ FUNCTION le_result_t AddVlanInterface
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_TIMEOUT -- Timeout.
  *   - LE_FAULT -- Failed.
@@ -1629,7 +1642,7 @@ FUNCTION le_result_t RemoveVlanInterface
  * Gets the VLAN interface list.
  *
  * @return
- *   - NULL -- If the VLAN was not found or the VLAN interface list is empty.
+ *   - NULL -- If the VLAN wasn't found or the VLAN interface list is empty.
  *   - Others -- The VLAN interface list reference.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1672,7 +1685,7 @@ FUNCTION VlanIf GetNextVlanInterface
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN interface list was not found.
+ *   - LE_NOT_FOUND -- VLAN interface list wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1687,7 +1700,7 @@ FUNCTION le_result_t DeleteVlanInterfaceList
  *
  * @return
  *   - taf_net_VlanIfType_t -- VLAN interface type.
- *   - TAF_NET_IFACE_UNKNOWN -- VLAN interface was not found.
+ *   - TAF_NET_IFACE_UNKNOWN -- VLAN interface wasn't found.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION VlanIfType GetVlanInterfaceType
@@ -1701,7 +1714,7 @@ FUNCTION VlanIfType GetVlanInterfaceType
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1788,7 +1801,7 @@ FUNCTION int16 GetVlanId
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -1818,7 +1831,7 @@ FUNCTION int32 GetVlanBoundProfileId
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed to get the phone ID.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
@@ -2646,7 +2659,7 @@ FUNCTION le_result_t DeleteGsbList
  * Gets the interface name of a GSB.
  *
  * @return
- *   LE_UNSUPPORTED -- Not supported.
+ *   - LE_UNSUPPORTED -- Not supported.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetGsbInterfaceName
@@ -2686,8 +2699,8 @@ FUNCTION int32 GetGsbBandWidth
  * Gets the backhaul preference for a bridge. The priority of the output list is ranked
  * from highest to lowest.
  *
- * @b NOTE: Currently only the default bridge is supported, i.e. bridge0 hence vlanRef
- * is not considered in this API call. It is added for future extensions.
+ * @b NOTE: Currently only the default bridge is supported, for example, bridge0 hence vlanRef
+ * is not considered in this API call. It's added for future extensions.
  *
  * @instaging
  *
@@ -2710,8 +2723,8 @@ FUNCTION le_result_t GetBackhaulPreference
  * Sets the backhaul preference for a bridge. The priority of the input list is taken from
  * highest to lowest.
  *
- * @b NOTE: Currently only the default bridge is supported, i.e. bridge0 hence vlanRef
- * is not considered in this API call. It is added for future extensions.
+ * @b NOTE: Currently only the default bridge is supported, for example, bridge0 hence vlanRef
+ * is not considered in this API call. It's added for future extensions.
  *
  * @instaging
  *
@@ -2739,7 +2752,7 @@ FUNCTION le_result_t SetBackhaulPreference
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  */
@@ -2758,7 +2771,7 @@ FUNCTION le_result_t SetVlanNetworkType
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2776,7 +2789,7 @@ FUNCTION le_result_t GetVlanNetworkType
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  */
@@ -2802,7 +2815,7 @@ FUNCTION le_result_t SetVlanBackhaulType
 FUNCTION le_result_t SetVlanBackhaulVlanId
 (
     Vlan vlanRef                                IN, ///< VLAN reference.
-    uint16 vlanId                               IN  ///< VLAN identifier for backhaul, i.e., 1-4094.
+    uint16 vlanId                               IN  ///< VLAN identifier for backhaul, for example, 1-4094.
 ) = 107;
 
 //--------------------------------------------------------------------------------------------------
@@ -2918,7 +2931,7 @@ FUNCTION Interface GetInterface
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- Interface reference was not found.
+ *   - LE_NOT_FOUND -- Interface reference wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2935,7 +2948,7 @@ FUNCTION le_result_t RemoveInterface
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  */
@@ -2954,7 +2967,7 @@ FUNCTION le_result_t SetIPPTOperation
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  */
@@ -2989,7 +3002,7 @@ FUNCTION le_result_t SetIPPTDeviceMacAddress
 FUNCTION le_result_t SetIPPassThroughConfig
 (
     Interface interfaceRef                IN,///< Interface reference.
-    uint16 vlanId                         IN ///< VLAN identifier i.e., 1-4094.
+    uint16 vlanId                         IN ///< VLAN identifier, for example, 1-4094.
 ) = 116;
 
 //--------------------------------------------------------------------------------------------------
@@ -3005,7 +3018,7 @@ FUNCTION le_result_t SetIPPassThroughConfig
 //--------------------------------------------------------------------------------------------------
 FUNCTION Interface GetIPPassThroughConfig
 (
-    uint16 vlanId                          IN ///< VLAN identifier i.e., 1-4094.
+    uint16 vlanId                          IN ///< VLAN identifier, for example, 1-4094.
 ) = 117;
 
 //--------------------------------------------------------------------------------------------------
@@ -3016,7 +3029,7 @@ FUNCTION Interface GetIPPassThroughConfig
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3034,7 +3047,7 @@ FUNCTION le_result_t GetIPPTOperation
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3064,6 +3077,8 @@ FUNCTION le_result_t GetIPPTDeviceMacAddress
  *
  * @return
  *   - LE_OK -- Succeeded.
+ *   - LE_NOT_FOUND -- Interface wasn't found.
+ *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  *   - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *   - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
@@ -3074,7 +3089,7 @@ FUNCTION le_result_t SetIPConfig
     Interface  interfaceRef                   IN,///< interface reference.
     NetIpType  ipType                         IN,///< IP type.
     VlanIfType ifType                         IN,///< Interface type.
-    uint16 vlanId                             IN ///< VLAN identifier i.e., 1-4094.
+    uint16 vlanId                             IN ///< VLAN identifier, for example, 1-4094.
 ) = 120;
 
 //--------------------------------------------------------------------------------------------------
@@ -3104,7 +3119,7 @@ FUNCTION le_result_t SetIPConfigParams
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  *   - LE_FAULT -- Failed.
  */
@@ -3123,7 +3138,7 @@ FUNCTION le_result_t SetIPConfigAddressParams
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3142,7 +3157,7 @@ FUNCTION le_result_t GetIPConfigParams
  *
  * @return
  *   - LE_OK -- Succeeded.
- *   - LE_NOT_FOUND -- VLAN was not found.
+ *   - LE_NOT_FOUND -- VLAN wasn't found.
  *   - LE_BAD_PARAMETER -- Bad parameter.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3158,7 +3173,7 @@ FUNCTION le_result_t GetIPConfigAddressParams
  * Provides the ability to get the configuration for STATIC_IP or DYNAMIC_IP for a specific
  * InterfaceType and IpFamilyType.
  *
- * This API does not support IpFamilyType::IPV4V6. The client must invoke this
+ * This API doesn't support IpFamilyType::IPV4V6. The client must invoke this
  * API multiple times to get IP configuration for IpFamilyType::IPV4 and IpFamilyType::IPV6.
  *
  * @instaging
@@ -3172,14 +3187,14 @@ FUNCTION Interface GetIPConfig
 (
     NetIpType  ipType                 IN,///< IP type.
     VlanIfType ifType                 IN,///< Interface type.
-    uint16 vlanId                     IN ///< VLAN identifier i.e., 1-4094.
+    uint16 vlanId                     IN ///< VLAN identifier, for example, 1-4094.
 ) = 125;
 
 //--------------------------------------------------------------------------------------------------
 /**
  * Gets the IP Passthrough configuration for Network Address Translation (NAT).
  *
- * @b NOTE: The input vlanRef is not considered in this API call. It is added for future extensions.
+ * @b NOTE: The input vlanRef is not considered in this API call. It's added for future extensions.
  *
  * @instaging
  *
@@ -3203,7 +3218,7 @@ FUNCTION le_result_t GetIPPTNatConfig
  * Configuration changes will be persistent across reboots.
  * All active data calls must be disconnected before invoking this API.
  *
- * @b NOTE: The input vlanRef is not considered in this API call. It is added for future extensions.
+ * @b NOTE: The input vlanRef is not considered in this API call. It's added for future extensions.
  *
  * @instaging
  *

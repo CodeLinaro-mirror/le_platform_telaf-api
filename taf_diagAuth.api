@@ -20,7 +20,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag Authentication service.
+ * The following example shows how to bind to the diag Authentication service.
  *
  * @verbatim
    bindings:
@@ -34,7 +34,7 @@
  * Get a diag Authentication service reference using taf_diagAuth_GetService().
  * Use the returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag Authentication server-service-instance.
+ * The following example shows how to set up a diag Authentication server-service-instance.
  *
  * @code
    taf_diagAuth_ServiceRef_t svcRef;    // Service reference
@@ -220,7 +220,7 @@
       return result;
    }
 
-   // To remove the handler function, when it is not needed.
+   // To remove the handler function, when it's not needed.
    taf_diagAuth_RemoveRxMsgHandler(handlerRef);
    @endcode
  *
@@ -299,7 +299,7 @@ ENUM Type
 ENUM RetVal
 {
     REQUEST_ACCEPTED = 0x00,    ///< Request was successful.
-    GENERAL_REJECT,             ///< Request was not successful.
+    GENERAL_REJECT,             ///< Request wasn't successful.
     AUTH_CONFIG_APCE,           ///< Indicates the provided authentication configuration
                                 ///< as Authentication with PKI Certificate Exchange.
     AUTH_CONFIG_ACR_ASYM,       ///< Indicates the provided authentication configuration
@@ -309,11 +309,11 @@ ENUM RetVal
                                 ///< as Authentication with Challenge-Response (ACR)
                                 ///< and symmetric cryptography.
     DEAUTH_SUCCESS = 0x10,      ///< Deauthentication was successful, server is protected again.
-    VERIFICATION_STEP1,         ///< Certificate could be verified in first step,
+    VERIFICATION_STEP1,         ///< Certificate can be verified in first step,
                                 ///< second step is pending.
-    VERIFICATION_STEP2,         ///< Proof of Ownership could be verified,
+    VERIFICATION_STEP2,         ///< Proof of Ownership can be verified,
                                 ///< Authentication is complete.
-    CERT_VERIFIED               ///< Certificate could be verified.
+    CERT_VERIFIED               ///< Certificate can be verified.
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -384,7 +384,7 @@ FUNCTION Service GetService
 //--------------------------------------------------------------------------------------------------
 /**
  * Sets VLAN ID to the service to filter authentication requests.
- * If the VLAN ID is not found or does not exist, it will return an error.
+ * If the VLAN ID is not found or doesn't exist, it will return an error.
  * This function shall be called before registering RxMsgHandler and AuthStateExpHandler.
  *
  * @b NOTE: The process exits if an invalid reference is passed.

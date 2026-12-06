@@ -19,7 +19,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag Event Management service.
+ * The following example shows how to bind to the diag Event Management service.
  *
  * @verbatim
    bindings:
@@ -33,7 +33,7 @@
  * An operation cycle reference should be got using taf_diagEvent_GetOpCycle(). Use the returned
  * reference for subsequent operations.
  *
- * The following example illustrates how to set up an operation cycle service-instance.
+ * The following example shows how to set up an operation cycle service-instance.
  *
  * @code
    taf_diagEvent_OpCycleRef_t opCycleSvcRef;    // Operation cycle reference
@@ -80,7 +80,7 @@
  * A diag event service reference should be got using taf_diagEvent_GetService(). Use the
  * returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag event server-service-instance.
+ * The following example shows how to set up a diag event server-service-instance.
  *
  * @code
    taf_diagEvent_ServiceRef_t svcRef;    // Service reference
@@ -108,10 +108,10 @@
  *
  * The following APIs are supported for event management:
  *
- * - taf_diagEvent_GetId() -- Gets the event ID for the given service reference.
- * - taf_diagEvent_GetOperationCycleId() -- Gets the operation cycle ID for the given event reference.
- * - taf_diagEvent_GetDTCCode() -- Gets the DTC code for the given event reference.
- * - taf_diagEvent_GetEnableCondState() -- Gets the Enable Condition state for the given event reference.
+ * - taf_diagEvent_GetId() -- Gets the event ID for the specified service reference.
+ * - taf_diagEvent_GetOperationCycleId() -- Gets the operation cycle ID for the specified event reference.
+ * - taf_diagEvent_GetDTCCode() -- Gets the DTC code for the specified event reference.
+ * - taf_diagEvent_GetEnableCondState() -- Gets the Enable Condition state for the specified event reference.
  * - taf_diagEvent_SetStatus() -- Gets event status.
  * - taf_diagEvent_SetStatusWithSupplierFaultCode() -- Sets event status with supplier fault code.
  * - taf_diagEvent_GetUdsStatus() -- Gets event UDS status.
@@ -239,7 +239,7 @@ FUNCTION Service GetService
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the event ID for the given event reference.
+ * Gets the event ID for the specified event reference.
  *
  * @instaging
  * @return
@@ -314,7 +314,7 @@ FUNCTION le_result_t GetUdsStatus
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the operation cycle ID for the given event reference.
+ * Gets the operation cycle ID for the specified event reference.
  *
  * @instaging
  * @return
@@ -332,7 +332,7 @@ FUNCTION le_result_t GetOperationCycleId
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the DTC code for the given event reference.
+ * Gets the DTC code for the specified event reference.
  *
  * @instaging
  * @return
@@ -350,7 +350,7 @@ FUNCTION le_result_t GetDTCCode
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the Enable Condition state for the given event reference.
+ * Gets the Enable Condition state for the specified event reference.
  *
  * @instaging
  * @return
@@ -461,7 +461,7 @@ FUNCTION le_result_t RemoveSvc
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the operation cycle reference for the given operation cycle ID.
+ * Gets the operation cycle reference for the specified operation cycle ID.
  *
  * @instaging
  * @return
@@ -542,7 +542,7 @@ FUNCTION le_result_t GetOpCycleState
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Gets the operation cycle ID for the given operation cycle reference.
+ * Gets the operation cycle ID for the specified operation cycle reference.
  *
  * @instaging
  * @return
@@ -559,7 +559,7 @@ FUNCTION le_result_t GetOpCycleIdByRef
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Removes the operation cycle with the given reference. Once an operation cycle is deleted, the
+ * Removes the operation cycle with the specified reference. Once an operation cycle is deleted, the
  * operation cycle reference is no longer valid.
  *
  * @instaging

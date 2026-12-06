@@ -50,7 +50,7 @@
  *
  * The functions of this API are provided by the @b tafLocationSvc application service.
  *
- * The following example illustrates how to bind to the positioning service.
+ * The following example shows how to bind to the positioning service.
  * @verbatim
    bindings:
    {
@@ -75,7 +75,7 @@
    }
    @endverbatim
  *
- * For example, the latitude and longitude are given in degrees with 6 decimal places like
+ * For example, the latitude and longitude are specified in degrees with 6 decimal places like
  * - Latitude +48858300 = 48.858300 degrees North
  * - Longitude +2294400 = 2.294400 degrees East
  *
@@ -83,7 +83,7 @@
  * altitude, and their associated accuracy values.
  *
  * - Altitude is in meters by default, above mean sea level, with 3 decimal places,
- *   i.e., 3047 = 3.047 meters.
+ *   for example, 3047 = 3.047 meters.
  * - Horizontal and vertical accuracies are in meters by default.
  *
  * @verbatim
@@ -118,7 +118,7 @@
  *
  * The @c taf_locPos_GetDate() function gets the date of last updated position.
  *
- * - Year A.D.; e.g. 2014.
+ * - Year A.D.; for example 2014.
  * - Month into the year; range is 1 to 12.
  * - Days into the month; range is 1 to 31.
  *
@@ -159,7 +159,7 @@
    @endverbatim
  *
  * The @c taf_locPos_GetFixState() function gets the position fix state. The fix state allows the user
- * to determine if it is a 2-dimensional or a 3-dimensional position fix.
+ * to determine if it's a 2-dimensional or a 3-dimensional position fix.
  *
  * @verbatim
    taf_locPos_FixState_t fixState;
@@ -207,7 +207,7 @@
  * the object when done with it.
  *
  * The accessor functions are:
- * - taf_locPos_sample_Get2DLocation -- Triggered inside NavigationHandler() function to get
+ * - taf_locPos_sample_Get2DLocation() -- Triggered inside NavigationHandler() function to get
  *   positionSampleRef.
  *
  * @verbatim
@@ -297,14 +297,14 @@
  * @c taf_locPos_sample_Release() releases the object.
  *
  * You can remove the handler function by calling the taf_locPos_RemoveMovementHandler() API.
- * @b NOTE: The taf_locPos_RemoveMovementHandler() API does not delete the position object. The caller has
+ * @b NOTE: The taf_locPos_RemoveMovementHandler() API doesn't delete the position object. The caller has
  *          to delete it by calling the taf_locPos_sample_Release() function.
  *
  * @section taf_locPos_acquisitionRate Positioning acquisition rate
  *
  * The acquisition rate value can be set or with taf_locPos_SetAcquisitionRate() and retrieved with
  * taf_locPos_GetAcquisitionRate().
- * It is also set when calling taf_locPos_AddMovementHandler(). The acquisition rate is calculated
+ * It's also set when calling taf_locPos_AddMovementHandler(). The acquisition rate is calculated
  * from the horizontal and vertical magnitude parameters set in this function.
  * This calculated acquisition rate can be retrieved by calling taf_locPos_GetAcquisitionRate().
  * @verbatim
@@ -323,7 +323,7 @@
  * @b NOTE: The acquisition rate set will take effect once a request of activation of the positioning service
  *          by taf_locPosCtrl_Request() is done.
  *
- * @b NOTE: If the acquisition rate was not previously configured, it will be set to a default value
+ * @b NOTE: If the acquisition rate wasn't previously configured, it will be set to a default value
  *          of one second once taf_locPosCtrl_Request() is called.
  *
  * <HR>
@@ -379,9 +379,9 @@ EVENT Movement
  * Gets the 2D location data (latitude, longitude, horizontal accuracy).
  *
  * @return
- * - LE_FAULT         Failed to get the 2D location data.
- * - LE_OUT_OF_RANGE  One, or more, retrieved parameters is invalid.
- * - LE_OK            Succeeded.
+ * - LE_FAULT -- Failed to get the 2D location data.
+ * - LE_OUT_OF_RANGE -- One, or more, retrieved parameters is invalid.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: latitudePtr, longitudePtr, hAccuracyPtr can be set to NULL if not needed.
  */
@@ -398,9 +398,9 @@ FUNCTION le_result_t Get2DLocation
  * Gets the date of the last updated location.
  *
  * @return
- * - LE_FAULT         Failed to get the date.
- * - LE_OUT_OF_RANGE  The retrieved date is invalid.
- * - LE_OK            Succeeded.
+ * - LE_FAULT -- Failed to get the date.
+ * - LE_OUT_OF_RANGE -- The retrieved date is invalid.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: Currently the API implementation is in progress.
  *
@@ -408,7 +408,7 @@ FUNCTION le_result_t Get2DLocation
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetDate
 (
- uint16 year OUT,             ///< UTC Year A.D., e.g. 2014.
+ uint16 year OUT,             ///< UTC Year A.D., for example 2014.
  uint16 month OUT,            ///< UTC Month into the year; range is 1 to 12.
  uint16 day OUT               ///< UTC Days into the month; range is 1 to 31.
 ) = 3;
@@ -418,11 +418,12 @@ FUNCTION le_result_t GetDate
  * Gets the position fix state.
  *
  * @return
- * - LE_FAULT         Failed to get the position fix state.
- * - LE_OK            Succeeded.
+ * - LE_FAULT -- Invalid state pointer or no position sample available.
+ * - LE_OK -- Succeeded. If the fix state can't be retrieved, the state is set to
+ *   TAF_LOCGNSS_STATE_FIX_NO_POS.
  *
  * @b NOTE: In case the function fails to get the position fix state, a fatal error occurs,
- *       the function will not return.
+ *       the function won't return.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetFixState
@@ -436,10 +437,10 @@ FUNCTION le_result_t GetFixState
  * accuracy, vertical speed, and vertical speed accuracy).
  *
  * @return
- * - LE_FAULT         Failed to get the motion data.
- * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is invalid (set to INT32_MAX,
- *                    UINT32_MAX).
- * - LE_OK            Succeeded.
+ * - LE_FAULT -- Failed to get the motion data.
+ * - LE_OUT_OF_RANGE -- One, or more, of the retrieved parameters is invalid (set to INT32_MAX,
+ *   UINT32_MAX).
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: hSpeedPtr, hSpeedAccuracyPtr, vSpeedPtr, and vSpeedAccuracyPtr can be set to NULL if not
  *       needed.
@@ -459,11 +460,11 @@ FUNCTION le_result_t GetMotion
  * person is actually moving.
  *
  * @return
- * - LE_FAULT         Failed to get the direction indication.
- * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is invalid.
- * - LE_OK            Succeeded.
+ * - LE_FAULT -- Failed to get the direction indication.
+ * - LE_OUT_OF_RANGE -- One, or more, of the retrieved parameters is invalid.
+ * - LE_OK -- Succeeded.
  *
- * @b NOTE: Direction is given in degrees.
+ * @b NOTE: Direction is specified in degrees.
  *       Direction ranges from 0 to 359 degrees, where 0 is true North degree.
  *
  * @b NOTE: directionPtr and directionAccuracyPtr can be set to NULL if not needed.
@@ -480,9 +481,9 @@ FUNCTION le_result_t GetDirection
  * Gets the position sample's time.
  *
  * @return
- * - LE_FAULT         Failed to get the time.
- * - LE_OUT_OF_RANGE  The retrieved time is invalid.
- * - LE_OK            Succeeded.
+ * - LE_FAULT -- Failed to get the time.
+ * - LE_OUT_OF_RANGE -- The retrieved time is invalid.
+ * - LE_OK -- Succeeded.
  *
  */
 //--------------------------------------------------------------------------------------------------
@@ -499,8 +500,9 @@ FUNCTION le_result_t GetTime
  * Sets the acquisition rate.
  *
  * @return
- * - LE_OUT_OF_RANGE    Acquisition rate is invalid.
- * - LE_OK              Succeeded.
+ * - LE_OUT_OF_RANGE -- Acquisition rate is invalid.
+ * - LE_UNSUPPORTED -- Acquisition rate setting isn't enabled in this build.
+ * - LE_OK -- Succeeded.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t SetAcquisitionRate
@@ -525,7 +527,7 @@ FUNCTION uint32 GetAcquisitionRate
  * Releases the position sample.
  *
  * @b NOTE: If the caller is passing an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  */
 //--------------------------------------------------------------------------------------------------
 
@@ -553,9 +555,9 @@ ENUM Resolution
  * horizontal accuracy, vertical accuracy)
  *
  * @return
- * - LE_FAULT         Failed to get the 3D location data.
- * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is invalid.
- * - LE_OK            Succeeded.
+ * - LE_FAULT -- Failed to get the 3D location data.
+ * - LE_OUT_OF_RANGE -- One, or more, of the retrieved parameters is invalid.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: latitudePtr, longitudePtr,hAccuracyPtr, altitudePtr, and vAccuracyPtr can be set to NULL
  *       if not needed.
@@ -576,12 +578,13 @@ FUNCTION le_result_t Get3DLocation
  * horizontal accuracy)
  *
  * @return
- * - LE_FAULT         Failed to find the positionSample.
- * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is invalid.
- * - LE_OK            Suceeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OUT_OF_RANGE -- One, or more, of the retrieved parameters is invalid.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: latitudePtr, longitudePtr, and horizontalAccuracyPtr can be set to NULL if not needed.
 */
@@ -599,12 +602,13 @@ FUNCTION le_result_t sample_Get2DLocation
  * Gets the position sample's altitude.
  *
  * @return
- * - LE_FAULT         Failed to find the positionSample.
- * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is invalid.
- * - LE_OK            Suceeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OUT_OF_RANGE -- One, or more, of the retrieved parameters is invalid.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: altitudePtr and altitudeAccuracyPtr can be set to NULL if not needed.
  */
@@ -621,9 +625,10 @@ FUNCTION le_result_t sample_GetAltitude
  * Gets the position sample's time.
  *
  * @return
- * - LE_FAULT         Failed to get the time.
- * - LE_OUT_OF_RANGE  The retrieved time is invalid.
- * - LE_OK            Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OUT_OF_RANGE -- The retrieved time is invalid.
+ * - LE_OK -- Succeeded.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t sample_GetTime
@@ -640,12 +645,13 @@ FUNCTION le_result_t sample_GetTime
  * Gets the position sample's horizontal speed.
  *
  * @return
- * - LE_FAULT         Failed to find the positionSample.
- * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is invalid.
- * - LE_OK            Suceeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OUT_OF_RANGE -- One, or more, of the retrieved parameters is invalid.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: hSpeedPtr and hSpeedAccuracyPtr can be set to NULL if not needed.
  */
@@ -662,15 +668,16 @@ FUNCTION le_result_t sample_GetHorizontalSpeed
  * Get the position sample's direction
  *
  * @return
- * - LE_FAULT         Failed to find the positionSample.
- * - LE_OUT_OF_RANGE  One of the retrieved parameter is invalid.
- * - LE_OK            Suceeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OUT_OF_RANGE -- One of the retrieved parameter is invalid.
+ * - LE_OK -- Succeeded.
  *
- * @b NOTE: Direction is given in degrees.
+ * @b NOTE: Direction is specified in degrees.
  *       Direction ranges from 0 to 359 degrees, where 0 is true North.
  *
  * @b NOTE: If the caller passed an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: directionPtr and directionAccuracyPtr can be set to NULL if not needed.
  */
@@ -687,12 +694,13 @@ FUNCTION le_result_t sample_GetDirection
  * Gets the position sample's vertical speed.
  *
  * @return
- * - LE_FAULT         Failed to find the positionSample.
- * - LE_OUT_OF_RANGE  One, or more, of the retrieved parameters is not valid.
- * - LE_OK            Suceeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OUT_OF_RANGE -- One, or more, of the retrieved parameters is not valid.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  *
  * @b NOTE: vSpeedPtr and vSpeedAccuracyPtr can be set to NULL if not needed.
  */
@@ -709,8 +717,8 @@ FUNCTION le_result_t sample_GetVerticalSpeed
  * Sets the resolution for the positioning distance values.
  *
  * @return
- * - LE_OK               Suceeded.
- * - LE_BAD_PARAMETER    Invalid parameter provided.
+ * - LE_OK -- Succeeded.
+ * - LE_BAD_PARAMETER -- Invalid parameter provided.
  *
  * @b NOTE: The positioning distance values are: the altitude above sea level, the horizontal
  *       position accuracy and the vertical position accuracy. The API sets the same resolution to
@@ -728,11 +736,12 @@ FUNCTION le_result_t SetDistanceResolution
  * Gets the position sample's fix state.
  *
  * @return
- * - LE_FAULT         Failed to get the position sample's fix state.
- * - LE_OK            Suceeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference or state pointer.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OK -- Succeeded.
  *
  * @b NOTE: If the caller passes an invalid position reference to this function,
- *       it is a fatal error and the function will not return.
+ *       it's a fatal error and the function won't return.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t sample_GetFixState
@@ -746,9 +755,10 @@ FUNCTION le_result_t sample_GetFixState
  * Gets the position sample date.
  *
  * @return
- * - LE_FAULT         Failed to get the date.
- * - LE_OUT_OF_RANGE  The retrieved date is invalid.
- * - LE_OK            Suceeded.
+ * - LE_BAD_PARAMETER -- Invalid position sample reference.
+ * - LE_FAULT -- Invalid position sample data.
+ * - LE_OUT_OF_RANGE -- The retrieved date is invalid.
+ * - LE_OK -- Succeeded.
  *
  */
 //--------------------------------------------------------------------------------------------------

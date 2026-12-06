@@ -28,39 +28,9 @@
  */
 
 /*
- *  Changes from Qualcomm Technologies, Inc. are provided under the following license:
- *
- *  Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
- *
- *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted (subject to the limitations in the
- *  disclaimer below) provided that the following conditions are met:
- *
- *      * Redistributions of source code must retain the above copyright
- *        notice, this list of conditions and the following disclaimer.
- *
- *      * Redistributions in binary form must reproduce the above
- *        copyright notice, this list of conditions and the following
- *        disclaimer in the documentation and/or other materials provided
- *        with the distribution.
- *
- *      * Neither the name of Qualcomm Innovation Center, Inc. nor the names of its
- *        contributors may be used to endorse or promote products derived
- *        from this software without specific prior written permission.
- *
- *  NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
- *  GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
- *  HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
- *  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
- *  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- *  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
- *  ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
- *  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
- *  GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
- *  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
- *  IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
- *  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
- *  IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ * Changes from Qualcomm Technologies, Inc. are provided under the following license:
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
 //--------------------------------------------------------------------------------------------------
@@ -79,7 +49,7 @@
  *
  * The functions of this API are provided by the @b tafRadioSvc service.
  *
- * The following example illustrates how to bind to the Radio service.
+ * The following example shows how to bind to the Radio service.
  * @verbatim
  *
    bindings:
@@ -91,11 +61,11 @@
  *
  * @section c_taf_radio_power Power management
  *
- * Users can power on or power off the radio, but by default it is powered on.
+ * Users can power on or power off the radio, but by default it's powered on.
  *
  * - taf_radio_SetRadioPower() / taf_radio_GetRadioPower() -- Sets/gets radio power status.
  *
- * The following example illustrates powering on the radio.
+ * The following example shows powering on the radio.
  *
  * @code
  *
@@ -116,6 +86,9 @@
  *
  * Users can register with the network automatically or manually with specific MCC and MNC.
  *
+ * @b NOTE: Manual/automatic network selection mode configuration isn't applicable for
+ *       NB-IoT(NB1) NTN.
+ *
  *  - taf_radio_SetAutomaticRegisterMode() -- Registers with a network automatically.
  *
  *  - taf_radio_SetManualRegisterMode() -- Registers with a network with MCC and MNC manually.
@@ -129,7 +102,7 @@
  *
  *  - taf_radio_GetPlatformSpecificRegistrationErrorCode() -- Gets the network registration error code.
  *
- * The following example illustrates network registration.
+ * The following example shows network registration.
  *
  * @code
  *
@@ -164,7 +137,7 @@
  *
  *  - taf_radio_GetServiceDomainPreferences() -- Gets the network register mode.
  *
- * The following example illustrates getting service domain.
+ * The following example shows getting service domain.
  *
  * @code
  *
@@ -194,6 +167,9 @@
  * Users can configure the preferences of operators and get the configuration details
  * with a list.
  *
+ * @b NOTE: Preferred operator/network list configuration isn't applicable for NB-IoT(NB1) NTN.
+ *       RAT_BIT_MASK_NB1_NTN shouldn't be used in preferred operator RAT masks.
+ *
  *  - taf_radio_GetPreferredOperatorsList() / taf_radio_DeletePreferredOperatorsList() -- Creates/deletes
  *    a preferred operator list reference.
  *
@@ -205,7 +181,7 @@
  *
  *  - taf_radio_GetPreferredOperatorDetails() -- Gets the operator details.
  *
- * The following example illustrates preferred operator list management.
+ * The following example shows preferred operator list management.
  *
  * @code
  *
@@ -249,7 +225,7 @@
  *
  *  - taf_radio_SetRatPreferences() / taf_radio_GetRatPreferences() -- Sets/gets RAT peferences.
  *
- * The following example illustrates RAT change indication.
+ * The following example shows RAT change indication.
  *
  * @code
  *
@@ -275,7 +251,7 @@
  * - taf_radio_AddPacketSwitchedChangeHandler() / taf_radio_RemovePacketSwitchedChangeHandler() -- Adds/removes
  *   PS change handler.
  *
- * The following example illustrates the PS change indication.
+ * The following example shows the PS change indication.
  *
  * @code
  *
@@ -306,8 +282,9 @@
  *
  *  - taf_radio_GetGsmSignalMetrics() / taf_radio_GetUmtsSignalMetrics() / taf_radio_GetLteSignalMetrics() /
  *    taf_radio_GetCdmaSignalMetrics() / taf_radio_GetNr5gSignalMetrics() /taf_radio_GetGsmSignalMetricsSs() /
- *    taf_radio_GetUmtsSignalMetricsEcio() / taf_radio_GetLteSignalMetricsRssi()-- Gets
- *    GSM/UMTS/LTE/CDMA/NR5G signal metrics, these APIs should be called after calling
+ *    taf_radio_GetUmtsSignalMetricsEcio() / taf_radio_GetLteSignalMetricsRssi()/
+ *    taf_radio_GetNb1NtnSignalMetrics() -- Gets
+ *    GSM/UMTS/LTE/CDMA/NR5G/NB-IoT(NB1) NTN signal metrics, these APIs should be called after calling
  *    taf_radio_GetRatOfSignalMetrics to get the valid RAT. If the return value is
  *    INVALID_SIGNAL_STRENGTH_VALUE, it indicates that the signal metrics are unknown or not
  *    detectable.
@@ -325,7 +302,7 @@
  *    and delta.This API needs to be called before taf_radio_SetSignalStrengthIndThresholds() and
  *    taf_radio_SetSignalStrengthIndDelta().
  *
- * The following example illustrates getting LTE signal metrics.
+ * The following example shows getting LTE signal metrics.
  *
  * @code
  *
@@ -351,7 +328,7 @@
    @endcode
  *
  *
- * The following example illustrates setting the signal strength reporting criteria.
+ * The following example shows setting the signal strength reporting criteria.
  *
  * The signal strength notifications are sent based on the configurations of delta or threshold on
  * the RAT(s) list. Additionally, the hysteresis dB can be applied on top of the threshold list.
@@ -392,7 +369,7 @@
  * If the hysteresis(dB or ms) value is set to 0, the signal strength notification criteria just
  * considers the threshold or delta. Once configured, the hysteresis value for a signal strength
  * type is retained, until explicitly reconfigured to 0 again or device reboot.
- * This configuration is a global setting. The signal strength setting does not persist through
+ * This configuration is a global setting. The signal strength setting doesn't persist through
  * device reboot and needs to be configured again. Default signal strength configuration is set
  * after a device reboot.
  *
@@ -454,10 +431,26 @@
  *  - taf_radio_GetNrIconType() -- Gets NR icon type.
  *     @b WARNING: Applicable for NR (basic or uwb) and also appliable for LTE and LTE will return NONE.
  *
+ *  - taf_radio_GetServingCellNb1NtnCellId() -- Gets the NB-IoT(NB1) NTN cell identity.
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_GetServingCellNb1NtnTac() -- Gets the NB-IoT(NB1) NTN Tracking Area Code (TAC).
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_GetServingCellNb1NtnEarfcn() -- Gets the NB-IoT(NB1) NTN EARFCN/channel number.
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_GetServingCellNb1NtnBandInfo() -- Gets NB-IoT(NB1) NTN active band information.
+ *     @b WARNING: Only applicable for NB-IoT(NB1) NTN. Active bandwidth isn't supported and is
+ *     reported as a fixed unknown value (RF_BANDWIDTH_INVALID).
+ *
  * @section c_taf_radio_network Network information
  *
  * Users can use the following APIs to get the current network and discover nearby networks
  * by scanning.
+ *
+ * @b NOTE: Cellular network scan APIs aren't applicable for NB-IoT(NB1) NTN. To scan for
+ *       terrestrial cellular coverage while NTN mode is active, use taf_ntn_SetCellularScan().
  *
  *  - taf_radio_GetCurrentNetworkName() -- Gets the current network name.
  *
@@ -479,12 +472,12 @@
  *
  *  - taf_radio_IsCellularNetworkAvailable() -- Checks if the network is available.
  *
- *  - taf_radio_IsCellularNetworkHome() -- Checks if it is the home network.
+ *  - taf_radio_IsCellularNetworkHome() -- Checks if it's the home network.
  *
  *  - taf_radio_IsCellularNetworkForbidden() -- Checks if the network is forbidden.
  *
  * When users fail to register to the current network, they may scan and find the nearby networks, and register to
- * an available network with MCC and MNC manually. The following example illustrates network scanning.
+ * an available network with MCC and MNC manually. The following example shows network scanning.
  *
  * @code
  *
@@ -522,7 +515,7 @@
  *
  * @section c_taf_radio_ratCapability RAT capability information
  *
- * Users can get the number of SIMs and RAT capabilities in given slot.
+ * Users can get the number of SIMs and RAT capabilities in specified slot.
  *
  *
  *  - taf_radio_GetHardwareSimConfig() --
@@ -533,10 +526,10 @@
  *
  *  - taf_radio_GetHardwareSimRatCapabilities() --
  *    simRatCapMask - Gets the supported SIM RAT capabilities which intersects with the device
- *    supported RAT capabilities and the device supported RAT capabilities in given slot.
- *    deviceRatCapMask - Gets the supported device RAT capabilities supported in given slot.
+ *    supported RAT capabilities and the device supported RAT capabilities in specified slot.
+ *    deviceRatCapMask - Gets the supported device RAT capabilities supported in specified slot.
  *
- * The following example illustrates the API usage.
+ * The following example shows the API usage.
  *
  * @code
  *
@@ -559,7 +552,7 @@
  * Two complementary handler paths are available:
  *
  *  - taf_radio_GetRatSvcStatus() --
- *    Gets the current RAT service status for the given phone. The status is retrieved from the
+ *    Gets the current RAT service status for the specified phone. The status is retrieved from the
  *    network status reference obtained using taf_radio_GetNetStatus().
  *
  *  - taf_radio_AddServiceStatusChangeHandler() / taf_radio_RemoveServiceStatusChangeHandler() --
@@ -579,11 +572,11 @@
  *    Adds/removes a general network status change handler. When the
  *    @c TAF_RADIO_NET_STATUS_IND_BIT_MASK_RAT_SVC_STATUS bit is set in the received bitmask,
  *    the handler can call taf_radio_GetRatSvcStatus() to retrieve the current RAT service
- *    status. This path does not support per-status bitmask filtering; the handler is invoked
+ *    status. This path doesn't support per-status bitmask filtering; the handler is invoked
  *    for every RAT service status change regardless of the new value.
  *
  *
- * The following example illustrates both API paths.
+ * The following example shows both API paths.
  *
  * @code
  *
@@ -637,7 +630,7 @@
    taf_radio_ServiceStatusChangeHandlerRef_t refC =
        taf_radio_AddServiceStatusChangeHandler(allMasks, 0, MyServiceStatusHandler, NULL);
 
-   // Remove handlers when they are no longer needed.
+   // Remove handlers when they're no longer needed.
    taf_radio_RemoveServiceStatusChangeHandler(refA);
    taf_radio_RemoveServiceStatusChangeHandler(refB);
    taf_radio_RemoveServiceStatusChangeHandler(refC);
@@ -676,25 +669,25 @@
  *
  * @section c_taf_radio_ims IMS (IP multimedia subsystem) information
  *
- * Users can set and get the IMS registration status, service status and configurations in given slot.
+ * Users can set and get the IMS registration status, service status and configurations in specified slot.
  *
- *  - taf_radio_GetImsRegStatus() -- Gets the IMS registration status in given slot.
+ *  - taf_radio_GetImsRegStatus() -- Gets the IMS registration status in specified slot.
  *
- *  - taf_radio_GetImsSvcStatus() -- Gets the IMS service status (including Voice over IMS and SMS) in given slot.
+ *  - taf_radio_GetImsSvcStatus() -- Gets the IMS service status (including Voice over IMS and SMS) in specified slot.
  *
  *  - taf_radio_SetImsSvcCfg() -- Sets the IMS service configurations (including IMS, Voice over IMS, Voice
- *     over NR, SMS over IMS, RTT) in given slot.
+ *     over NR, SMS over IMS, RTT) in specified slot.
  *    @b WARNING: Disabling Voice over NR will result in the user equipment (UE) defaulting to support NR5G voice
  *       over EPS fallback. To enable Voice over NR, both IMS and Voice over IMS must be enabled.
  *
  *  - taf_radio_GetImsSvcCfg() -- Gets the IMS service (IMS, Voice over IMS, Voice over NR, SMS over IMS, RTT)
- *    configurations in given slot.
+ *    configurations in specified slot.
  *
- *  - taf_radio_SetImsUserAgent() -- Sets the IMS SIP User Agent configuration in given slot.
+ *  - taf_radio_SetImsUserAgent() -- Sets the IMS SIP User Agent configuration in specified slot.
  *
- *  - taf_radio_GetImsUserAgent() -- Gets the IMS SIP User Agent configuration in given slot.
+ *  - taf_radio_GetImsUserAgent() -- Gets the IMS SIP User Agent configuration in specified slot.
  *
- *  - taf_radio_GetImsPdpError() -- Gets the IMS PDP error in given slot.
+ *  - taf_radio_GetImsPdpError() -- Gets the IMS PDP error in specified slot.
  *
  *  - taf_radio_AddImsRegStatusChangeHandler() / taf_radio_RemoveImsRegStatusChangeHandler() -- Adds/removes
  *    handler for IMS registration status change.
@@ -702,7 +695,7 @@
  *  - taf_radio_AddImsStatusChangeHandler() / taf_radio_RemoveImsStatusChangeHandler() -- Adds/removes
  *    handler for IMS status change.
  *
- * The following example illustrates the API usage.
+ * The following example shows the API usage.
  *
  * @code
 
@@ -768,7 +761,7 @@
  * Users can set and get the device operating mode (online, airplane, offline, etc.) and subscribe
  * to operating mode changes.
  *
- *  - taf_radio_SetOperatingMode() -- Sets the operating mode (e.g., online, airplane).
+ *  - taf_radio_SetOperatingMode() -- Sets the operating mode (for example online, airplane).
  *
  *  - taf_radio_GetOperatingMode() -- Gets the current operating mode.
  *
@@ -980,7 +973,7 @@
  * Users can get detailed network status including RAT service status and LTE CS capability.
  * The network status reference is a per-phone cached object.
  *
- *  - taf_radio_GetNetStatus() -- Gets the network status reference for a given phone.
+ *  - taf_radio_GetNetStatus() -- Gets the network status reference for a specified phone.
  *
  *  - taf_radio_GetRatSvcStatus() -- Gets the RAT service status (no service, limited, service,
  *    limited regional, power save).
@@ -1018,6 +1011,31 @@
  *
    @endcode
  *
+ * @section c_taf_radio_sms_capability SMS capability over network
+ *
+ * Users can get SMS capability over the currently registered network and subscribe to SMS
+ * capability changes.
+ *
+ *  - taf_radio_GetSmsCapabilityOverNetwork() -- Gets an SMS capability reference for the current
+ *    serving network.
+ *
+ *  - taf_radio_GetSmsCapabilityRat() -- Gets the RAT associated with an SMS capability reference.
+ *
+ *  - taf_radio_GetSmsCapabilityDomain() -- Gets the SMS domain for non-NB-IoT(NB1) NTN RATs.
+ *
+ *  - taf_radio_GetSmsCapabilityNtnStatus() -- Gets SMS service status for NB-IoT(NB1) NTN.
+ *
+ *  - taf_radio_DeleteSmsCapability() -- Deletes an SMS capability reference.
+ *
+ *  - taf_radio_AddSmsCapabilityChangeHandler() / taf_radio_RemoveSmsCapabilityChangeHandler() --
+ *    Adds/removes handler for SMS capability changes.
+ *
+ * @b NOTE: For RAT_NB1_NTN, SMS domain isn't applicable and NTN SMS status should be used.
+ * @b NOTE: For non-NB-IoT(NB1) NTN RATs, NTN SMS status isn't applicable and SMS domain should be
+ *          used.
+ * @b NOTE: Calling the getter that doesn't apply to the RAT reported by
+ *          taf_radio_GetSmsCapabilityRat() returns LE_UNSUPPORTED with an UNKNOWN output value.
+ *
  * @section c_taf_radio_nr_dual_connectivity NR dual connectivity status
  *
  * Users can get the EN-DC (E-UTRA NR Dual Connectivity) availability and DCNR restriction status.
@@ -1041,7 +1059,7 @@
  *
  * @section c_taf_radio_carrier_aggregation Carrier Aggregation (CA) information
  *
- * Users can query Carrier Aggregation (CA) information for a given phone ID and RAT.
+ * Users can query Carrier Aggregation (CA) information for a specified phone ID and RAT.
  * CA information is accessed through a CA information reference (CAInfo). Currently, the
  * RAT-specific CA detail getters are provided for LTE only. CA change notifications are used to
  * report LTE CA activation status and active component carrier (CC) count changes.
@@ -1055,7 +1073,7 @@
  *
  * APIs:
  *
- *  - taf_radio_GetCAInformation() -- Gets a CA information reference for a given phone ID and RAT.
+ *  - taf_radio_GetCAInformation() -- Gets a CA information reference for a specified phone ID and RAT.
  *    Currently only LTE (TAF_RADIO_RAT_LTE) is supported.
  *
  *  - taf_radio_DeleteCAInformation() -- Deletes/releases the CA information reference.
@@ -1081,7 +1099,7 @@
  *    applicable when the CAInfo reference was created for LTE.
  *
   *  - taf_radio_AddCAInfoHandler() reports CA activation status and active CC count changes.
- *    PCell/SCell detail-only changes do not trigger this handler. The CAInfo reference passed to
+ *    PCell/SCell detail-only changes don't trigger this handler. The CAInfo reference passed to
  *    the handler is the service-owned live cached reference for the phone ID and RAT. Applications
  *    can use that reference to query the latest CA information through the CA getters.
  *
@@ -1096,7 +1114,7 @@
  *  - The CAInfo reference must be released by taf_radio_DeleteCAInformation() to avoid resource
  *    leaks.
  *
- * The following example illustrates how to query LTE CA information.
+ * The following example shows how to query LTE CA information.
  *
  * @code
  *
@@ -1250,6 +1268,40 @@
    taf_radio_RemoveNrIconTypeHandler(handlerRef);
  *
    @endcode
+ *
+ * @section c_taf_radio_nr5g_band_preference NR5G band preference
+ *
+ * Users can query NR5G band capabilities and get/set NR5G band preferences for a specified NR5G
+ * type (NR5G, NSA, or SA).
+ *
+ *  - taf_radio_GetNrBandCapabilities() -- Gets the RF band capabilities supported by the
+ *    device for a specified NR5G type.
+ *
+ *  - taf_radio_SetNrBandPreferences() -- Sets the NR5G band preferences for a specified NR5G type.
+ *
+ *  - taf_radio_GetNrBandPreferences() -- Gets the NR5G band preferences for a specified NR5G type.
+ *
+ * @code
+ *
+   uint64_t bandCapabilityMask[TAF_RADIO_NR_BAND_GROUP_NUM];
+   le_result_t res = taf_radio_GetNrBandCapabilities(
+       TAF_RADIO_RAT_BIT_MASK_NR5G_SA, bandCapabilityMask, phoneId);
+   if (res != LE_OK)
+       LE_ERROR("Failed to get NR5G band capabilities: %d", res);
+
+   uint64_t bandPreferenceMask[TAF_RADIO_NR_BAND_GROUP_NUM] = {0};
+   bandPreferenceMask[0] = 0x1; // Example: enable band 1.
+   res = taf_radio_SetNrBandPreferences(TAF_RADIO_RAT_BIT_MASK_NR5G_SA,
+        bandPreferenceMask, phoneId);
+   if (res != LE_OK)
+        LE_ERROR("Failed to set NR5G band preferences: %d", res);
+
+   res = taf_radio_GetNrBandPreferences(TAF_RADIO_RAT_BIT_MASK_NR5G_SA,
+        bandPreferenceMask, phoneId);
+   if (res != LE_OK)
+       LE_ERROR("Failed to get NR5G band preferences: %d", res);
+ *
+   @endcode
  * <HR>
  *
  */
@@ -1307,6 +1359,19 @@ DEFINE NETWORK_NAME_MAX_LEN = 100;
  */
 //--------------------------------------------------------------------------------------------------
 DEFINE LTE_BAND_GROUP_NUM = 4;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * NR band group number.
+ * @b NOTE: The NR5G band mask uses 64 bits per group. 8 groups can represent NR bands 1..512.
+ *          Band N maps to bandMask[(N - 1) / 64] bit ((N - 1) % 64).
+ *
+ * @b NOTE: Current API support is limited to NR bands up to n262. Bits for bands above the
+ *          platform-supported range are reserved and must be zero in taf_radio_SetNrBandPreferences().
+ *          Query APIs return zero for unsupported/reserved bands.
+ */
+//--------------------------------------------------------------------------------------------------
+DEFINE NR_BAND_GROUP_NUM = 8;
 
 //--------------------------------------------------------------------------------------------------
 /**
@@ -1423,6 +1488,13 @@ REFERENCE ConnStatus;
 
 //--------------------------------------------------------------------------------------------------
 /**
+ *  SMS capability reference.
+ */
+//--------------------------------------------------------------------------------------------------
+REFERENCE SmsCapability;
+
+//--------------------------------------------------------------------------------------------------
+/**
  * Radio Access Technology (RAT).
  */
 //--------------------------------------------------------------------------------------------------
@@ -1449,7 +1521,38 @@ ENUM Rat
     RAT_TDSCDMA, ///< TDSCDMA - Time Division-Synchronous Code Division Multiple Access.
     RAT_LTE,     ///< LTE - Long Term Evolution.
     RAT_LTE_CA,  ///< LTE CA - LTE Carrier Aggregation.
-    RAT_NR5G     ///< NR5G - New Radio 5G.
+    RAT_NR5G,    ///< NR5G - New Radio 5G.
+    RAT_NB1_NTN  ///< NB-IoT(NB1) NTN - Narrowband IoT Non-Terrestrial Network.
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * SMS domain for terrestrial RATs.
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM SmsDomain
+{
+    SMS_DOMAIN_UNKNOWN = -1,  ///< Unknown SMS domain.
+    SMS_DOMAIN_NO_SMS = 0,    ///< SMS isn't received.
+    SMS_DOMAIN_SMS_ON_IMS = 1,///< SMS over IMS.
+    SMS_DOMAIN_SMS_ON_3GPP = 2///< SMS over 3GPP (CS/PS).
+};
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * SMS service status for NB-IoT(NB1) NTN.
+ *
+ * @instaging
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+ENUM NtnSmsStatus
+{
+    NTN_SMS_STATUS_UNKNOWN = -1,      ///< Unknown NTN SMS status.
+    NTN_SMS_STATUS_NOT_AVAILABLE = 0, ///< SMS service status over CP(control plane) isn't available.
+    NTN_SMS_STATUS_TEMP_FAILURE = 1,  ///< SMS service status over CP(control plabe) is temporarily
+                                      ///< unavailable.
+    NTN_SMS_STATUS_AVAILABLE = 2      ///< SMS service status over CP(control plane) is available.
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -1496,11 +1599,11 @@ ENUM NetRejCause
     NET_REJ_CAUSE_ILLEGAL_MS,                        ///< Illegal Mobile Station (MS); network
                                                      ///< refuses service to the MS either because
                                                      ///< an identity of the MS is not acceptable
-                                                     ///< to the network or because the MS does not
+                                                     ///< to the network or because the MS doesn't
                                                      ///< pass the authentication check.
     NET_REJ_CAUSE_IMSI_UNKNOWN_VLR,                  ///< IMSI unknown in Visitors Location Register
                                                      ///< (VLR).
-    NET_REJ_CAUSE_IMEI_NOT_ACCEPTED,                 ///< Network does not accept emergency call
+    NET_REJ_CAUSE_IMEI_NOT_ACCEPTED,                 ///< Network doesn't accept emergency call
                                                      ///< establishment using an IMEI or not accept
                                                      ///< attach procedure for emergency services
                                                      ///< using an IMEI.
@@ -1508,7 +1611,7 @@ ENUM NetRejCause
     NET_REJ_CAUSE_GPRS_SERVICES_NOT_ALLOWED,         ///< Not allowed to operate GPRS services.
     NET_REJ_CAUSE_GPRS_NON_GPRS_NOT_ALLOWED,         ///< Not allowed to operate either GPRS or
                                                      ///< non-GPRS services.
-    NET_REJ_CAUSE_MS_IDENTITY_FAILED,                ///< The network cannot derive the MS's
+    NET_REJ_CAUSE_MS_IDENTITY_FAILED,                ///< The network can't derive the MS's
                                                      ///< identity from the P-TMSI/GUTI.
     NET_REJ_CAUSE_IMPLICITLY_DETACHED,               ///< Network has implicitly detached the MS.
     NET_REJ_CAUSE_PLMN_NOT_ALLOWED,                  ///< If the network initiates a detach request
@@ -1533,8 +1636,8 @@ ENUM NetRejCause
                                                      ///< AUTHENTICATION REQUEST
                                                      ///< or AUTHENTICATION_AND_CIPHERING REQUEST
                                                      ///< message is out of range.
-    NET_REJ_CAUSE_CONGESTION,                        ///< Network cannot serve a request from the MS
-                                                     ///< because of congestion.
+    NET_REJ_CAUSE_CONGESTION,                        ///< Network can't serve a request from the MS
+                                                     ///< due to congestion.
     NET_REJ_CAUSE_GSM_AUTHENTICATION_UNACCEPTABLE,   ///< GSM authentication unacceptable.
     NET_REJ_CAUSE_NOT_AUTHORIZED = 25,               ///< Not authorized for this CSG.
     NET_REJ_CAUSE_SMS_PROVIDED_VIA_GPRS = 28,        ///< SMS provided via GPRS in this routing
@@ -1542,7 +1645,7 @@ ENUM NetRejCause
     NET_REJ_CAUSE_SERVICE_OPTION_NOT_SUPPORTED = 32, ///< Service option not supported.
     NET_REJ_CAUSE_SERVICE_OPTION_NOT_SUBCRIBED,      ///< Requested service option not subscribed.
     NET_REJ_CAUSE_SERVICE_OPTION_OUT_OF_ORDER,       ///< Service option temporarily out of order.
-    NET_REJ_CAUSE_CALL_NOT_IDENTIFIED = 38,          ///< Call cannot be identified.
+    NET_REJ_CAUSE_CALL_NOT_IDENTIFIED = 38,          ///< Call can't be identified.
     NET_REJ_CAUSE_NO_PDP_CONTEXT_ACTIVATED = 40,     ///< No PDP context activated.
     NET_REJ_CAUSE_RETRY_FOR_NEW_CELL = 48,           ///< Retry upon entry into a new cell.
     NET_REJ_CAUSE_INCORRECT_MESSAGE = 95,            ///< Semantically incorrect message.
@@ -1611,6 +1714,7 @@ ENUM SigType
     SIG_TYPE_LTE_RSSI,     ///< LTE Received Signal Strength Indicator.
     SIG_TYPE_LTE_RSRP,     ///< LTE Reference Signal Receiving Power.
     SIG_TYPE_NR5G_RSRP,    ///< NR5G Reference Signal Receiving Power.
+    SIG_TYPE_NB1_NTN_RSRP, ///< NB-IoT(NB1) NTN RSRP indication configuration, if supported.
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -1805,12 +1909,15 @@ BITMASK RatBitMask
     RAT_BIT_MASK_TDSCDMA, ///< TDSCDMA bitmask.
     RAT_BIT_MASK_LTE,     ///< LTE bitmask.
     RAT_BIT_MASK_NR5G,    ///< NR5G bitmask.
-    RAT_BIT_MASK_ALL      ///< All RAT bitmask.
+    RAT_BIT_MASK_ALL,     ///< All RAT bitmask for legacy cellular RATs, not including NB-IoT(NB1) NTN.
+    RAT_BIT_MASK_NR5G_NSA, ///< NR5G NSA-only bitmask.
+    RAT_BIT_MASK_NR5G_SA,  ///< NR5G SA-only bitmask.
+    RAT_BIT_MASK_NB1_NTN  ///< NB-IoT(NB1) NTN bitmask, maps to TelSDK PREF_NB1_NTN.
 };
 
 //--------------------------------------------------------------------------------------------------
 /**
- * 2G/3G band bit mask (64 bits)
+ * 2G/3G band bitmask (64 bits)
  */
 //--------------------------------------------------------------------------------------------------
 BITMASK BandBitMask
@@ -1987,6 +2094,8 @@ HANDLER ManualSelectionHandler
  *
  * @param[in] rejInd     Network rejection indication.
  * @param[in] contextPtr Context pointer.
+ *
+ * @b NOTE: NR5G is reported as the combined RAT only; NSA/SA granularity isn't supported.
  */
 //--------------------------------------------------------------------------------------------------
 HANDLER NetRegRejectHandler
@@ -2000,6 +2109,8 @@ HANDLER NetRegRejectHandler
  *
  * @param[in] ratChangeInd RAT change indication.
  * @param[in] contextPtr   Context pointer.
+ *
+ * @b NOTE: NR5G is reported as the combined RAT only; NSA/SA granularity isn't supported.
  */
 //--------------------------------------------------------------------------------------------------
 HANDLER RatChangeHandler
@@ -2084,6 +2195,8 @@ HANDLER ImsRegStatusChangeHandler
 /**
  * Handler for network scan.
  *
+ * @b NOTE: Network scan indications aren't applicable for NB-IoT(NB1) NTN.
+ *
  * @param[in] listRef    The network scan information list reference.
  * @param[in] contextPtr Context pointer.
  */
@@ -2097,9 +2210,15 @@ HANDLER CellularNetworkScanHandler
 /**
  * Handler for PCI network scan.
  *
+ * @b NOTE: PCI network scan indications aren't applicable for NB-IoT(NB1) NTN.
+ *
  * @param[in] listRef    PCI network scan information list reference.
  * @param[in] phoneId    Phone ID.
  * @param[in] contextPtr Context pointer.
+ *
+ * @b NOTE: The PCI network scan path doesn't support NR5G NSA/SA granularity. When the scan is
+ *          requested with RAT_BIT_MASK_NR5G_NSA or RAT_BIT_MASK_NR5G_SA, the handler is invoked with
+ *          a null list reference.
  */
 //--------------------------------------------------------------------------------------------------
 HANDLER PciNetworkScanHandler
@@ -2333,7 +2452,7 @@ EVENT CellInfoChange
  * Event to report Carrier Aggregation (CA) information changes.
  *
  * @b NOTE: Currently only LTE is supported. The event is reported when LTE CA activation status or
- *          active component carrier count changes. PCell/SCell detail-only changes are not reported
+ *          active component carrier count changes. PCell/SCell detail-only changes aren't reported
  *          as CA events. The CAInfo reference delivered to the handler can be used with the LTE CA
  *          getters to read CA information associated with the event.
  */
@@ -2383,7 +2502,8 @@ EVENT ServiceStatusChange
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2402,7 +2522,8 @@ FUNCTION le_result_t SetRadioPower
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2416,12 +2537,14 @@ FUNCTION le_result_t GetRadioPower
 /**
  *  Registers to network using automatic mode.
  *
+ * @b NOTE: Network selection mode configuration isn't applicable for NB-IoT(NB1) NTN.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2434,13 +2557,15 @@ FUNCTION le_result_t SetAutomaticRegisterMode
 /**
  *  Registers to network using manual mode.
  *
+ * @b NOTE: Manual network selection isn't applicable for NB-IoT(NB1) NTN.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null pointer or invalid MCC/MNC string).
  *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2454,6 +2579,8 @@ FUNCTION le_result_t SetManualRegisterMode
 //--------------------------------------------------------------------------------------------------
 /**
  *  Registers to network asynchronously using manual mode.
+ *
+ * @b NOTE: Manual network selection isn't applicable for NB-IoT(NB1) NTN.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION SetManualRegisterModeAsync
@@ -2474,7 +2601,8 @@ FUNCTION SetManualRegisterModeAsync
  *  - LE_OUT_OF_RANGE -- Buffer size too small.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2507,7 +2635,8 @@ FUNCTION int32 GetPlatformSpecificRegistrationErrorCode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2526,7 +2655,8 @@ FUNCTION le_result_t GetBandCapabilities
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2545,7 +2675,8 @@ FUNCTION le_result_t GetLteBandCapabilities
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2564,7 +2695,8 @@ FUNCTION le_result_t SetBandPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2583,7 +2715,8 @@ FUNCTION le_result_t GetBandPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2602,7 +2735,8 @@ FUNCTION le_result_t SetLteBandPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2614,16 +2748,90 @@ FUNCTION le_result_t GetLteBandPreferences
 
 //--------------------------------------------------------------------------------------------------
 /**
- *  Adds a preferred operator.
+ * Gets the NR band capabilities supported by the device for a specified NR5G type.
+ *
+ * @instaging
+ *
+ * @b NOTE: Preferred operator/network list configuration isn't applicable for NB-IoT(NB1) NTN.
+ *       RAT_BIT_MASK_NB1_NTN isn't supported in ratMask.
  *
  * @return
  *  - LE_OK -- Succeeded.
- *  - LE_BAD_PARAMETER -- Bad parameters (null pointer or invalid MCC/MNC string).
- *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
+ *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetNrBandCapabilities
+(
+    RatBitMask ratMask IN,                     ///< NR RAT bitmask selector.
+    uint64 bandMaskPtr[NR_BAND_GROUP_NUM] OUT, ///< NR5G band capabilities.
+    uint8 phoneId IN                           ///< Phone ID.
+) =176;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Sets NR5G band preferences for a specified NR5G type.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_FAULT -- Failed.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t SetNrBandPreferences
+(
+    RatBitMask ratMask IN,                 ///< NR RAT bitmask selector.
+    uint64 bandMask[NR_BAND_GROUP_NUM] IN, ///< NR5G band preferences.
+    uint8 phoneId IN                       ///< Phone ID.
+) =177;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NR5G band preferences for a specified NR5G type.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_FAULT -- Failed.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetNrBandPreferences
+(
+    RatBitMask ratMask IN,                     ///< NR RAT bitmask selector.
+    uint64 bandMaskPtr[NR_BAND_GROUP_NUM] OUT, ///< NR5G band preferences.
+    uint8 phoneId IN                           ///< Phone ID.
+) =178;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ *  Adds a preferred operator.
+ *
+ * @return
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_TIMEOUT -- Response timed out.
+ *  - LE_DUPLICATE -- Duplicate preferred operator.
+ *  - LE_FAULT -- Failed.
+ *  - LE_OK -- Succeeded.
+ *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: The preferred operator path doesn't support NSA/SA granularity. Only the combined
+ *          TAF_RADIO_RAT_BIT_MASK_NR5G bit is accepted; passing TAF_RADIO_RAT_BIT_MASK_NR5G_NSA
+ *          or TAF_RADIO_RAT_BIT_MASK_NR5G_SA returns LE_BAD_PARAMETER.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t AddPreferredOperator
@@ -2631,6 +2839,7 @@ FUNCTION le_result_t AddPreferredOperator
     string mcc[MCC_LEN] IN,     ///< MCC.
     string mnc[MNC_MAX_LEN] IN, ///< MNC.
     RatBitMask ratMask IN,      ///< RAT bitmask, applicable for GSM/UMTS/LTE/NR5G.
+                                ///< NB-IoT(NB1) NTN isn't supported.
     uint8 phoneId IN            ///< Phone ID.
 ) =37;
 
@@ -2639,14 +2848,19 @@ FUNCTION le_result_t AddPreferredOperator
  *  Removes a preferred operator.
  *
  * @return
- *  - LE_OK -- Succeeded.
- *  - LE_BAD_PARAMETER -- Bad parameters (null pointer or invalid MCC/MNC string).
- *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_TIMEOUT -- Response timed out.
  *  - LE_NOT_FOUND -- Preferred operator not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *  - LE_OK -- Succeeded.
+ *  - LE_OUT_OF_RANGE -- MCC or MNC value out of range [0, 999].
+ *
+ * @b NOTE: The preferred operator path doesn't support NR5G NSA/SA granularity. If a retained
+ *          entry carries granular TAF_RADIO_RAT_BIT_MASK_NR5G_NSA or TAF_RADIO_RAT_BIT_MASK_NR5G_SA
+ *          bits LE_BAD_PARAMETER is returned.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t RemovePreferredOperator
@@ -2664,8 +2878,6 @@ FUNCTION le_result_t RemovePreferredOperator
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Preferred operator not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeletePreferredOperatorsList
@@ -2682,6 +2894,9 @@ FUNCTION le_result_t DeletePreferredOperatorsList
  *  - Null pointer -- Internal error or no preferred operators list.
  *
  * @b NOTE: At most 1 preferred operator list per slot.
+ *
+ * @b NOTE: The preferred operator path doesn't support NR5G NSA/SA granularity.
+ *          NR5G is returned as the combined TAF_RADIO_RAT_BIT_MASK_NR5G bit only.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION PreferredOperatorList GetPreferredOperatorsList
@@ -2719,15 +2934,17 @@ FUNCTION PreferredOperator GetNextPreferredOperator
 
 //--------------------------------------------------------------------------------------------------
 /**
- *  Gets the details of the given preferred operator.
+ *  Gets the details of the specified preferred operator.
  *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_OUT_OF_RANGE -- Buffer size too small.
  *  - LE_NOT_FOUND -- Preferred operator not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: The returned RAT bitmask only reports the combined TAF_RADIO_RAT_BIT_MASK_NR5G bit for
+ *          NR5G. If the stored entry carries granular NR5G_NSA/NR5G_SA bits, LE_BAD_PARAMETER is
+ *          returned.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPreferredOperatorDetails
@@ -2747,8 +2964,12 @@ FUNCTION le_result_t GetPreferredOperatorDetails
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: TAF_RADIO_RAT_BIT_MASK_NR5G is reported as the combined RAT_NR5G only.
+ *          TAF_RADIO_RAT_BIT_MASK_NR5G_NSA or TAF_RADIO_RAT_BIT_MASK_NR5G_SA isn't supported.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetRadioAccessTechInUse
@@ -2761,12 +2982,27 @@ FUNCTION le_result_t GetRadioAccessTechInUse
 /**
  *  Sets the RAT preferences.
  *
+ * @b NOTE: Supported preference bits include RAT_BIT_MASK_GSM, RAT_BIT_MASK_UMTS, RAT_BIT_MASK_CDMA,
+ *       RAT_BIT_MASK_TDSCDMA, RAT_BIT_MASK_LTE, RAT_BIT_MASK_NR5G, and RAT_BIT_MASK_NB1_NTN,
+ *       subject to platform and SIM support.
+ *
+ * @b NOTE: RAT_BIT_MASK_ALL represents legacy cellular RATs and doesn't include RAT_BIT_MASK_NB1_NTN.
+ *
+ * @b NOTE: TAF_RADIO_RAT_BIT_MASK_NR5G means combined NR preference, allowing both NSA and SA when
+ * supported by the platform. TAF_RADIO_RAT_BIT_MASK_NR5G_NSA and TAF_RADIO_RAT_BIT_MASK_NR5G_SA
+ * request NSA-only or SA-only NR5G preference respectively.
+ *
+ * @b NOTE: TAF_RADIO_RAT_BIT_MASK_NR5G_NSA | TAF_RADIO_RAT_BIT_MASK_NR5G_SA is treated as combined
+ * NR5G preference. TAF_RADIO_RAT_BIT_MASK_NR5G mustn't be combined with TAF_RADIO_RAT_BIT_MASK_NR5G_NSA
+ * or TAF_RADIO_RAT_BIT_MASK_NR5G_SA; doing so returns LE_BAD_PARAMETER.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2780,12 +3016,17 @@ FUNCTION le_result_t SetRatPreferences
 /**
  *  Gets the RAT preferences.
  *
+ * @b NOTE:The returned mask may include RAT_BIT_MASK_NB1_NTN when NB-IoT(NB1) NTN is configured in
+ *       the RAT preference. RAT_BIT_MASK_ALL represents legacy cellular RATs and doesn't include
+ *       RAT_BIT_MASK_NB1_NTN.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2804,7 +3045,8 @@ FUNCTION le_result_t GetRatPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2823,7 +3065,8 @@ FUNCTION le_result_t GetNetRegState
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2842,7 +3085,8 @@ FUNCTION le_result_t GetPacketSwitchedState
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2861,7 +3105,8 @@ FUNCTION le_result_t GetServiceDomain
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2880,7 +3125,8 @@ FUNCTION le_result_t SetServiceDomainPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2899,7 +3145,8 @@ FUNCTION le_result_t GetServiceDomainPreferences
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2915,12 +3162,16 @@ FUNCTION le_result_t SetSignalStrengthIndThresholds
 /**
  * Sets signal strength indication delta.
  *
+ * @b NOTE: SIG_TYPE_NB1_NTN_RSRP is supported only on platforms that support NB-IoT(NB1) NTN signal
+ *       strength indication configuration. LE_UNSUPPORTED is returned otherwise.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2935,12 +3186,16 @@ FUNCTION le_result_t SetSignalStrengthIndDelta
 /**
  *  Gets the signal quality.
  *
+ * @b NOTE: Supported RATs include GSM, CDMA, UMTS, TDSCDMA, LTE, NR5G, and NB-IoT(NB1) NTN,
+ *       subject to platform support.
+ *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -2972,8 +3227,6 @@ FUNCTION Metrics MeasureSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Preferred operator not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteSignalMetrics
@@ -2987,6 +3240,10 @@ FUNCTION le_result_t DeleteSignalMetrics
  *
  * @return
  *  - taf_radio_RatBitMask_t -- RAT bitmask of signal metrics.
+ *
+ * @b NOTE: For NR5G, this API returns TAF_RADIO_RAT_BIT_MASK_NR5G only.
+ *          TAF_RADIO_RAT_BIT_MASK_NR5G_NSA and TAF_RADIO_RAT_BIT_MASK_NR5G_SA aren't supported
+ *          by this API.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION RatBitMask GetRatOfSignalMetrics
@@ -3002,8 +3259,6 @@ FUNCTION RatBitMask GetRatOfSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @deprecated The parameter @ber is deprecated.
  *
@@ -3026,8 +3281,6 @@ FUNCTION le_result_t GetGsmSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_UNAVAILABLE -- UMTS unavailable.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @deprecated The parameter @ber is deprecated.
  *
@@ -3052,8 +3305,6 @@ FUNCTION le_result_t GetUmtsSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If LTE signal metrics are unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -3077,8 +3328,6 @@ FUNCTION le_result_t GetLteSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @deprecated This API is scheduled to be removed in the future.
  *
@@ -3103,11 +3352,11 @@ FUNCTION le_result_t GetCdmaSignalMetrics
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If NR5G signal metrics are unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
+ *
+ * @b NOTE: These metrics represent combined NR5G only. NSA/SA granularity isn't supported.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNr5gSignalMetrics
@@ -3269,7 +3518,8 @@ FUNCTION uint32 GetPhysicalServingNrCellId
  *  - LE_NOT_FOUND -- Not a GSM serving cell.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3304,7 +3554,8 @@ FUNCTION uint16 GetServingCellScramblingCode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3326,7 +3577,8 @@ FUNCTION le_result_t GetCurrentNetworkName
  *  - LE_UNSUPPORTED -- Unsupported RAT.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3399,8 +3651,6 @@ FUNCTION ScanInformation GetNextCellularNetworkScan
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteCellularNetworkScan
@@ -3416,8 +3666,6 @@ FUNCTION le_result_t DeleteCellularNetworkScan
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetCellularNetworkMccMnc
@@ -3435,8 +3683,6 @@ FUNCTION le_result_t GetCellularNetworkMccMnc
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetCellularNetworkName
@@ -3453,6 +3699,10 @@ FUNCTION le_result_t GetCellularNetworkName
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
+ *
+ * @b NOTE: For NR5G, this API returns TAF_RADIO_RAT_BIT_MASK_NR5G only.
+ *          TAF_RADIO_RAT_BIT_MASK_NR5G_NSA and TAF_RADIO_RAT_BIT_MASK_NR5G_SA aren't supported
+ *          by this API.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION Rat GetCellularNetworkRat
@@ -3493,8 +3743,8 @@ FUNCTION bool IsCellularNetworkAvailable
  *  Checks if scan operator is home network.
  *
  * @return
- *  - True -- It is home network.
- *  - False -- Invalid reference or it is not home network.
+ *  - True -- It's home network.
+ *  - False -- Invalid reference or it's not home network.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION bool IsCellularNetworkHome
@@ -3518,11 +3768,14 @@ FUNCTION bool IsCellularNetworkForbidden
 
 //--------------------------------------------------------------------------------------------------
 /**
- *  Performs celluar network scan with Physical Cell ID.
+ *  Performs cellular network scan with Physical Cell ID.
  *
  * @return
  *  - Non-null pointer -- The PCI network scan information list reference.
  *  - Null pointer -- Internal error.
+ *
+ * @b NOTE: Passing TAF_RADIO_RAT_BIT_MASK_NR5G_NSA or TAF_RADIO_RAT_BIT_MASK_NR5G_SA causes
+ *          this API to return a null pointer.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION PciScanInformationList PerformPciNetworkScan
@@ -3534,6 +3787,9 @@ FUNCTION PciScanInformationList PerformPciNetworkScan
 //--------------------------------------------------------------------------------------------------
 /**
  *  Asynchronously performs celluar network scan with physical cell ID.
+ *
+ * @b NOTE: Passing TAF_RADIO_RAT_BIT_MASK_NR5G_NSA or TAF_RADIO_RAT_BIT_MASK_NR5G_SA causes
+ *          this API to return a null pointer.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION PerformPciNetworkScanAsync
@@ -3581,8 +3837,6 @@ FUNCTION PciScanInformation GetNextPciScanInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeletePciNetworkScan
@@ -3651,8 +3905,6 @@ FUNCTION uint32 GetPciScanGlobalCellId
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- PLMN information reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetPciScanMccMnc
@@ -3684,8 +3936,6 @@ FUNCTION NeighborCells GetNeighborCellsInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Neighbor cells reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteNeighborCellsInfo
@@ -3802,8 +4052,6 @@ FUNCTION uint32 GetPhysicalNeighborNrCellId
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Neighbor cells reference not found.
  *  - LE_FAULT -- Not a GSM cell.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetNeighborCellGsmBsic
@@ -3836,7 +4084,8 @@ FUNCTION NetStatus GetNetStatus
  *  - LE_NOT_FOUND -- Network status reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3856,7 +4105,8 @@ FUNCTION le_result_t GetRatSvcStatus
  *  - LE_NOT_FOUND -- Network status reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3889,7 +4139,8 @@ FUNCTION Ims GetIms
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3910,7 +4161,8 @@ FUNCTION le_result_t GetImsRegStatus
  *  - LE_UNSUPPORTED -- Unsupported IMS service type.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3931,7 +4183,8 @@ FUNCTION le_result_t GetImsSvcStatus
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3950,7 +4203,8 @@ FUNCTION le_result_t GetImsPdpError
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3971,7 +4225,8 @@ FUNCTION le_result_t SetImsSvcCfg
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -3992,7 +4247,8 @@ FUNCTION le_result_t GetImsSvcCfg
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4012,7 +4268,8 @@ FUNCTION le_result_t SetImsUserAgent
  *  - LE_NOT_FOUND -- IMS reference not found.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4029,7 +4286,8 @@ FUNCTION le_result_t GetImsUserAgent
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4048,7 +4306,8 @@ FUNCTION le_result_t GetNrDualConnectivityStatus
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4067,7 +4326,8 @@ FUNCTION le_result_t GetCurrentNetworkLongName
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4079,14 +4339,15 @@ FUNCTION le_result_t GetHardwareSimConfig
 
 //--------------------------------------------------------------------------------------------------
 /**
- *  Gets the RAT capabilities supported by hardware and SIM based on a given phone ID.
+ *  Gets the RAT capabilities supported by hardware and SIM based on a specified phone ID.
  *
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4105,8 +4366,6 @@ FUNCTION le_result_t GetHardwareSimRatCapabilities
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (invalid phone ID).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 
 //--------------------------------------------------------------------------------------------------
@@ -4125,8 +4384,6 @@ FUNCTION le_result_t SetSignalStrengthIndHysteresis
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (invalid phone ID).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 
 //--------------------------------------------------------------------------------------------------
@@ -4146,7 +4403,8 @@ FUNCTION le_result_t SetSignalStrengthIndHysteresisTimer
  *  - LE_NOT_FOUND -- Not a GSM serving cell.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: Only applicable for GSM.
@@ -4169,7 +4427,8 @@ FUNCTION le_result_t GetServingCellArfcn
  *  - LE_UNSUPPORTED -- Not a UMTS/TDSCDMA serving cell.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: Only applicable for UMTS/TDSCDMA.
@@ -4190,7 +4449,8 @@ FUNCTION le_result_t GetServingCellUarfcn
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4209,7 +4469,8 @@ FUNCTION le_result_t SetOperatingMode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4228,10 +4489,11 @@ FUNCTION le_result_t GetOperatingMode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
- * @note Only applicable for GSM/WCDMA/TDSCDMA.
+ * @b NOTE: Only applicable for GSM/WCDMA/TDSCDMA.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetServingCellRoutingAreaCode
@@ -4249,7 +4511,8 @@ FUNCTION le_result_t GetServingCellRoutingAreaCode
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: Only applicable for GSM/WCDMA/TDSCDMA.
@@ -4271,7 +4534,8 @@ FUNCTION le_result_t GetServingCellBandInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4291,7 +4555,8 @@ FUNCTION le_result_t GetServingCellLteBandInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4311,7 +4576,8 @@ FUNCTION le_result_t GetServingCellNrBandInfo
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4328,7 +4594,7 @@ FUNCTION le_result_t GetNrIconType
  * @b NOTE: The returned CAInfo reference is generated for the requested phone ID and RAT. Applications
  *          can use the LTE CA getters with this reference to read the CA information obtained for that
  *          query, including status, active CC count, and PCell/SCell details. The returned reference
- *          must be released with taf_radio_DeleteCAInformation() when it is no longer needed. Currently
+ *          must be released with taf_radio_DeleteCAInformation() when it's no longer needed. Currently
  *          only LTE is supported.
  *
  * @return
@@ -4337,7 +4603,8 @@ FUNCTION le_result_t GetNrIconType
  *  - LE_UNSUPPORTED -- Unsupported RAT (only LTE is supported).
  *  - LE_FAULT -- Failed.
  *  - LE_TIMEOUT -- Timeout.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4356,8 +4623,6 @@ FUNCTION le_result_t GetCAInformation
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null reference).
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteCAInformation
@@ -4373,8 +4638,6 @@ FUNCTION le_result_t DeleteCAInformation
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null pointer).
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAStatus
@@ -4392,7 +4655,8 @@ FUNCTION le_result_t GetLteCAStatus
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_FAULT -- Failed to get data available system status.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
+ *  - LE_NOT_IMPLEMENTED -- Not implemented. Deprecated, use LE_CAP_NOT_IMPLEMENTED instead.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
  *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
@@ -4409,8 +4673,6 @@ FUNCTION le_result_t GetConnStatus
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (null reference or reference not found in map).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t DeleteConnStatus
@@ -4425,8 +4687,6 @@ FUNCTION le_result_t DeleteConnStatus
  * @return
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters (reference not found in map).
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetEndcConnectionStatus
@@ -4445,8 +4705,6 @@ FUNCTION le_result_t GetEndcConnectionStatus
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellPci
@@ -4465,8 +4723,6 @@ FUNCTION le_result_t GetLteCAPCellPci
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellFreq
@@ -4485,8 +4741,6 @@ FUNCTION le_result_t GetLteCAPCellFreq
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellDlBandwidth
@@ -4505,8 +4759,6 @@ FUNCTION le_result_t GetLteCAPCellDlBandwidth
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCAPCellBand
@@ -4525,8 +4777,6 @@ FUNCTION le_result_t GetLteCAPCellBand
  *  - LE_OK -- Succeeded.
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellCount
@@ -4547,8 +4797,6 @@ FUNCTION le_result_t GetLteCASCellCount
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellPci
@@ -4569,8 +4817,6 @@ FUNCTION le_result_t GetLteCASCellPci
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellFreq
@@ -4591,8 +4837,6 @@ FUNCTION le_result_t GetLteCASCellFreq
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellDlBandwidth
@@ -4613,8 +4857,6 @@ FUNCTION le_result_t GetLteCASCellDlBandwidth
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellBand
@@ -4635,8 +4877,6 @@ FUNCTION le_result_t GetLteCASCellBand
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellState
@@ -4657,8 +4897,6 @@ FUNCTION le_result_t GetLteCASCellState
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellIndex
@@ -4680,8 +4918,6 @@ FUNCTION le_result_t GetLteCASCellIndex
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OUT_OF_RANGE -- Index out of range.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetLteCASCellUlConfigured
@@ -4701,8 +4937,6 @@ FUNCTION le_result_t GetLteCASCellUlConfigured
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If GSM signal strength in dBm is unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -4724,8 +4958,6 @@ FUNCTION le_result_t GetGsmSignalMetricsSs
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If WCDMA Ec/Io is unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -4747,8 +4979,6 @@ FUNCTION le_result_t GetUmtsSignalMetricsEcio
  *  - LE_BAD_PARAMETER -- Bad parameters.
  *  - LE_NOT_FOUND -- Reference not found.
  *  - LE_OK -- Succeeded.
- *  - LE_NOT_IMPLEMENTED -- Not implemented.
- *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
  *
  * @b NOTE: If LTE RSSI is unavailable, output parameters are set to
  *          TAF_RADIO_INVALID_SIGNAL_STRENGTH_VALUE.
@@ -4759,3 +4989,247 @@ FUNCTION le_result_t GetLteSignalMetricsRssi
     Metrics MetricsRef IN, ///< The signal metrics reference.
     int32 rssi OUT         ///< LTE RSSI in dBm, valid range [-100, -25].
 ) =95;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ *  Gets NB-IoT(NB1) NTN signal metrics.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- Reference not found.
+ *  - LE_UNAVAILABLE -- NB-IoT(NB1) NTN unavailable.
+ *  - LE_OK -- Succeeded.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: This API exposes NB-IoT(NB1) NTN radio metrics.
+ *
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetNb1NtnSignalMetrics
+(
+    Metrics MetricsRef IN, ///< The signal metrics reference.
+    int32 ss OUT,          ///< NB-IoT(NB1) NTN signal strength in dBm, valid range [-140, -44].
+                           ///< Current value represents the rsrp value.
+    int32 rsrq OUT,        ///< NB-IoT(NB1) NTN Reference Signal Receive Quality in dB, valid
+                           ///< range [-20, -3].
+    int32 rsrp OUT,        ///< NB-IoT(NB1) NTN Reference Signal Receive Power in dBm, valid
+                           ///< range [-140, -44].
+    int32 snr OUT,         ///< NB-IoT(NB1) NTN Signal-to-Noise Ratio in units of 0.1 dB, valid
+                           ///< range [-200, 300].
+    int32 rssi OUT         ///< NB-IoT(NB1) NTN Received Signal Strength Indicator in dBm, valid
+                           ///< range [-100, -25].
+) =164;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets SMS capability over the currently registered network.
+ *
+ * Supported RATs include the currently registered terrestrial RATs and NB-IoT(NB1) NTN. For
+ * terrestrial RATs, domain indicates the supported SMS domain. For NB-IoT(NB1) NTN, ntnStatus
+ * indicates whether SMS service over NTN control plane is available.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_UNAVAILABLE -- Serving system is unavailable.
+ *  - LE_FAULT -- Failed.
+ *  - LE_TIMEOUT -- Timeout.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: For RAT_NB1_NTN, domain isn't applicable and ntnStatus should be used.
+ * @b NOTE: For non-NB-IoT(NB1) NTN RATs, ntnStatus isn't applicable and domain should be used.
+ * @b NOTE: Use taf_radio_GetSmsCapabilityRat() to decide which of taf_radio_GetSmsCapabilityDomain()
+ *       and taf_radio_GetSmsCapabilityNtnStatus() applies. The one that doesn't apply returns
+ *       LE_UNSUPPORTED with an UNKNOWN output value.
+ * @b NOTE: The client should release capabilityRef by calling taf_radio_DeleteSmsCapability().
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityOverNetwork
+(
+    SmsCapability capabilityRef OUT, ///< SMS capability reference.
+    uint8 phoneId IN                 ///< Phone ID.
+) =165;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN serving cell identity.
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnCellId
+(
+    uint32 cellId OUT, ///< NB-IoT(NB1) NTN cell identity.
+    uint8 phoneId IN   ///< Phone ID.
+) =168;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN serving cell Tracking Area Code (TAC).
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_UNAVAILABLE -- TAC isn't available from the network.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnTac
+(
+    int32 tac OUT,   ///< NB-IoT(NB1) NTN tracking area code.
+    uint8 phoneId IN ///< Phone ID.
+) =169;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN serving cell EARFCN/channel number.
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnEarfcn
+(
+    int32 earfcn OUT, ///< NB-IoT(NB1) NTN E-UTRA absolute radio frequency channel number.
+    uint8 phoneId IN  ///< Phone ID.
+) =170;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets NB-IoT(NB1) NTN active band information.
+ *
+ * @b NOTE: Applicable only when the current serving RAT is RAT_NB1_NTN.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- NB-IoT(NB1) NTN serving cell isn't available.
+ *  - LE_UNAVAILABLE -- Active band isn't available from the network.
+ *  - LE_FAULT -- Failed.
+ *  - LE_CAP_NOT_IMPLEMENTED -- The underlying chipset support hasn't been implemented.
+ *  - LE_CAP_UNSUPPORTED -- Unsupported due to chipset capabilities or chipset software limitations.
+ *
+ * @b NOTE: Active bandwidth isn't supported for NB-IoT(NB1) NTN. The implementation returns a
+ *       fixed unknown value (RF_BANDWIDTH_INVALID) in bandWidthPtr.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetServingCellNb1NtnBandInfo
+(
+    uint32 bandPtr OUT,           ///< NB-IoT(NB1) NTN active band.
+    RFBandWidth bandWidthPtr OUT, ///< RF bandwidth, always RF_BANDWIDTH_INVALID for NB1 NTN.
+    uint8 phoneId IN              ///< Phone ID.
+) =171;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Deletes an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t DeleteSmsCapability
+(
+    SmsCapability capabilityRef IN ///< SMS capability reference.
+) =172;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the RAT from an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityRat
+(
+    SmsCapability capabilityRef IN, ///< SMS capability reference.
+    Rat rat OUT                     ///< Current serving RAT.
+) =173;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the SMS domain from an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ *  - LE_UNSUPPORTED -- SMS domain isn't applicable for the RAT of this reference.
+ *
+ * @b NOTE: For RAT_NB1_NTN, domain isn't applicable. This API returns LE_UNSUPPORTED and sets
+ *          domain to SMS_DOMAIN_UNKNOWN. Use taf_radio_GetSmsCapabilityNtnStatus() instead.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityDomain
+(
+    SmsCapability capabilityRef IN, ///< SMS capability reference.
+    SmsDomain domain OUT            ///< SMS domain for non-NB-IoT(NB1) NTN RATs.
+) =174;
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * Gets the NTN SMS status from an SMS capability reference.
+ *
+ * @instaging
+ *
+ * @return
+ *  - LE_OK -- Succeeded.
+ *  - LE_BAD_PARAMETER -- Bad parameters.
+ *  - LE_NOT_FOUND -- SMS capability reference not found.
+ *  - LE_UNSUPPORTED -- NTN SMS status isn't applicable for the RAT of this reference.
+ *
+ * @b NOTE:For non-NB-IoT(NB1) NTN RATs, ntnStatus isn't applicable.This API returns LE_UNSUPPORTED
+ *         and sets ntnStatus to NTN_SMS_STATUS_UNKNOWN. Use taf_radio_GetSmsCapabilityDomain()
+ *         instead.
+ */
+//--------------------------------------------------------------------------------------------------
+FUNCTION le_result_t GetSmsCapabilityNtnStatus
+(
+    SmsCapability capabilityRef IN, ///< SMS capability reference.
+    NtnSmsStatus ntnStatus OUT      ///< SMS status for NB-IoT(NB1) NTN RAT.
+) =175;

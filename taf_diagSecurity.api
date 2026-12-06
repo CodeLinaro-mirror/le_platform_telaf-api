@@ -23,7 +23,7 @@
  *
  * The functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag security service.
+ * The following example shows how to bind to the diag security service.
  *
  * @verbatim
    bindings:
@@ -37,7 +37,7 @@
  * A diag security service reference can be got using taf_diagSecurity_GetService().
  * Use the returned reference for subsequent operations.
  *
- * The following example illustrates how to set up a diag security server-service-instance.
+ * The following example shows how to set up a diag security server-service-instance.
  *
  * @code
    taf_diagSecurity_ServiceRef_t svcRef;    // Service reference
@@ -349,7 +349,7 @@ FUNCTION Service GetService
 //--------------------------------------------------------------------------------------------------
 /**
  * Sets VLAN ID to the service to filter security requests.
- * If the VLAN ID is not found or does not existed, it will return an error.
+ * If the VLAN ID is not found or doesn't existed, it will return an error.
  * This function shall be called before registering RxSesTypeHandler and RxSecAccessMsgHandler.
  *
  * @return

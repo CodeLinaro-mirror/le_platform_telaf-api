@@ -46,7 +46,7 @@
  *
  * All functions of this API are provided by the @b tafDiagSvc platform service.
  *
- * The following example illustrates how to bind to the diag routine control service.
+ * The following example shows how to bind to the diag routine control service.
  *
  * @verbatim
    bindings:
@@ -189,7 +189,7 @@ FUNCTION Service GetService
 //--------------------------------------------------------------------------------------------------
 /**
  * Sets VLAN ID to the service to filter ReadDID and WriteDID requests.
- * If the VLAN ID is not found or does not existed, it will return an error.
+ * If the VLAN ID is not found or doesn't existed, it will return an error.
  * This function shall be called before registering RxMsgHandler.
  *
  * @return

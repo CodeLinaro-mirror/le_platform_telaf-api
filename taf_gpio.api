@@ -60,7 +60,7 @@
  *
  * The functions of this API are provided by the @b tafGpioSvc application service.
  *
- * The following example illustrates how to bind to GPIO services.
+ * The following example shows how to bind to GPIO services.
  * @verbatim
    bindings:
    {
@@ -242,7 +242,7 @@ ENUM Edge
 /**
  * Registers a callback function to be called when an input pin changes state.
  *
- * If registering fails, because the handler cannot be registered, setting the
+ * If registering fails, because the handler can't be registered, setting the
  * edge detection fails, or the GPIO pin is locked by other client then this call
  * returns a NULL reference.
  */

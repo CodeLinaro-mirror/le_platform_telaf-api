@@ -22,7 +22,7 @@
  *
  * The functions of this service are provided by the @b tafWlanSvc application service.
  *
- * The following example illustrates how to bind to the WLAN service.
+ * The following example shows how to bind to the WLAN service.
  * @verbatim
    bindings:
    {
@@ -53,7 +53,7 @@
        return result;
    }
  *
-   // Set the device mode (e.g., AP + STA)
+   // Set the device mode (for example AP + STA)
    result = taf_wlan_SetMode(NULL, TAF_WLAN_MODE_STA_AP);
    if (result != LE_OK) {
        LE_ERROR("Failed to set WLAN mode: %d", result);
@@ -396,7 +396,7 @@ ENUM BandIntPriority
 {
     PRIO_BAND_UNKNOWN    = 0,  ///< Unknown band priority.
     PRIO_BAND_N79        = 1,  ///< The 5G N79 band.
-    PRIO_BAND_WLAN_5_GHZ = 2   ///< The Wifi 5 GHz band.
+    PRIO_BAND_WLAN_5_GHZ = 2   ///< The WiFi 5 GHz band.
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -745,7 +745,7 @@ FUNCTION le_result_t GetBandIntState
 //--------------------------------------------------------------------------------------------------
 /**
  * Sets the WLAN 5GHz and N79 5G band interference state. This API should be called after the
- * priority band and the band wait times are set. If they are not set previously, the default
+ * priority band and the band wait times are set. If they aren't set previously, the default
  * values will be used.
  *
  * @instaging
@@ -829,7 +829,7 @@ FUNCTION le_result_t GetBandIntWaitTime
 /**
  * Sets the wait time for WLAN 5GHz and 5G N79 bands if enabled.
  *
- * Sets priority for modem to use either 5GHz WLAN or N79 5G band when they are both available to
+ * Sets priority for modem to use either 5GHz WLAN or N79 5G band when they're both available to
  * avoid interference. The expected behavior based on the band priority is as follows:<br>
  *
  * N79 5G band is configured as higher priority: If N79 5G band becomes available while 5 GHz WLAN

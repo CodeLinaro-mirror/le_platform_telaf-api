@@ -18,7 +18,7 @@
  *
  * The functions of this API are provided by the @b tafHMSSvc application service.
  *
- * The following example illustrates how to bind to TelAF Health Monitor services.
+ * The following example shows how to bind to TelAF Health Monitor services.
  *
  * @verbatim
    bindings:
@@ -173,7 +173,7 @@
  * When the notification is not needed, taf_hms_RemoveModemEvtHandler() is used to de-register
  * the event handler to release.
  *
- * The following example illustrates how to register and get the modem information,
+ * The following example shows how to register and get the modem information,
  * @verbatim
     // Event handler for receiving notification from hms service
     void ModemStatusHandler
@@ -229,8 +229,8 @@
  * | TAF_HMS_RESET_CORRUPTED   | ['xxx image' corrupted]    | [Reserved: 'xxx' was corrupted]      |
  * | TAF_HMS_RESET_AUTH_FAILED | ['telaf' auth failed]      | [Reserved: TelAF auth failed]        |
  * | TAF_HMS_RESET_AUTH_FAILED | ['xxx' auth failed]        | [Reserved: 'xxx' auth failed]        |
- * | TAF_HMS_RESET_USER        | user                       | Not defined user reboot              |
- * | TAF_HMS_RESET_USER        | bootloader                 | reboot bootloader/fastboot continue  |
+ * | TAF_HMS_RESET_USER        | user                       | Not defined user reboot               |
+ * | TAF_HMS_RESET_USER        | bootloader                 | reboot bootloader/fastboot continue   |
  * | TAF_HMS_RESET_USER        | dm-verity enforcing        | dm-verity operation                  |
  * | TAF_HMS_RESET_USER        | keys clear                 | dm-verity operation                  |
  * | TAF_HMS_RESET_WDOG        | watchdog bark              | Watchdog bark                        |
@@ -322,7 +322,7 @@ REFERENCE ModemEvent;
 //--------------------------------------------------------------------------------------------------
 BITMASK ModemEvtBitmask
 {
-    MODEM_EVENT_BIT_CONTINUE_REBOOT,  ///< Indicates if modem reboots occur.
+    MODEM_EVENT_BIT_CONTINUE_REBOOT,  ///< Indicates if modem restarts occur.
     MODEM_EVENT_BIT_CONNECTION_LOST,  ///< Indicates loss of communication between modem and
                                       ///< application processor (AP).
 };
@@ -336,7 +336,7 @@ BITMASK ModemEvtBitmask
 //--------------------------------------------------------------------------------------------------
 ENUM ModemEvtType
 {
-    MODEM_EVENT_TYPE_CONTINUE_REBOOT, ///< Indicates that the modem has rebooted at least once.
+    MODEM_EVENT_TYPE_CONTINUE_REBOOT, ///< Indicates that the modem has restarted at least once.
     MODEM_EVENT_TYPE_CONNECTION_LOST, ///< Indicates loss of connection between the modem and AP.
     MODEM_EVENT_TYPE_CONNECTION_AVAIL ///< Indicates that the modem-AP connection has been restored
                                       ///< from CONNECTION_LOST state.
@@ -880,7 +880,7 @@ ENUM Reset
  * @return
  * - LE_OK -- Succeeded.
  * - LE_OVERFLOW -- The reset specific information length exceeds the maximum length.
- * - LE_NOT_FOUND -- Reference was not found.
+ * - LE_NOT_FOUND -- Reference wasn't found.
  */
 //--------------------------------------------------------------------------------------------------
 FUNCTION le_result_t GetResetInformation

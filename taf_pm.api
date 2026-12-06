@@ -13,7 +13,7 @@
  * <HR>
  *
  * Components need access to the TelAF Power Manager to control the system's wake-up state.
- * Operations that need fast response times (e.g., maintaining call state or playing/recording a
+ * Operations that need fast response times (for example maintaining call state or playing/recording a
  * media stream) result in high interrupt rates; keeping the system awake results in better
  * performance and power efficiency.
  *
@@ -25,7 +25,7 @@
  *
  * The functions of this API are provided by the @b tafPMSvc application service.
  *
- * The following example illustrates how to bind to PM services.
+ * The following example shows how to bind to PM services.
  * @verbatim
    bindings:
    {
@@ -39,7 +39,7 @@
  * TelAF Power Manager's clients call taf_pm_NewWakeupSource() to create a wakeup source. This
  * function returns a @ref taf_pm_WakeupSourceRef_t type that can later be used to acquire and
  * release a wakeup source through taf_pm_StayAwake() and taf_pm_Relax(), respectively. Wakeup
- * sources are not reference-counted, which means multiple calls to taf_pm_StayAwake() can be canceled
+ * sources aren't reference-counted, which means multiple calls to taf_pm_StayAwake() can be canceled
  * by a single call to taf_pm_Relax().
  *
  * To have a reference-counted wakeup-source, set the TAF_PM_REF_COUNT bit in the opts argument.
@@ -221,45 +221,45 @@ ENUM PowerMode
 
 //--------------------------------------------------------------------------------------------------
 /**
- * Bit mask for modem wakeup selection.
+ * Bitmask for modem wakeup selection.
  */
 //--------------------------------------------------------------------------------------------------
 BITMASK NodeModemWsBitMask
 {
-    NODE_MODEM_WS_BIT_MASK_SMS,        ///< Node Modem Wake Source bit mask for received SMS.
-    NODE_MODEM_WS_BIT_MASK_VOICE_CALL, ///< Node Modem Wake Source bit mask for incoming voice call.
-    NODE_MODEM_WS_BIT_MASK_REMOTE_SIM_PROFILE_SWAP, ///< Node Modem Wake Source bit mask for remote
+    NODE_MODEM_WS_BIT_MASK_SMS,        ///< Node Modem Wake Source bitmask for received SMS.
+    NODE_MODEM_WS_BIT_MASK_VOICE_CALL, ///< Node Modem Wake Source bitmask for incoming voice call.
+    NODE_MODEM_WS_BIT_MASK_REMOTE_SIM_PROFILE_SWAP, ///< Node Modem Wake Source bitmask for remote
                                                     ///< sim profile swapped based SIM refresh
                                                     ///< indication wake up.
-    NODE_MODEM_WS_BIT_MASK_NAS_SYS_INFO, ///< Node Modem Wake Source bit mask for NAS system information.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_4,   ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_5,   ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_6,   ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_7,   ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_8,   ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_9,   ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_10,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_11,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_12,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_13,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_14,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_15,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_16,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_17,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_18,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_19,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_20,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_21,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_22,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_23,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_24,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_25,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_26,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_27,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_28,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_29,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_30,  ///< Node Modem Wake Source bit mask Reserved.
-    NODE_MODEM_WS_BIT_MASK_RESERVED_31   ///< Node Modem Wake Source bit mask Reserved.
+    NODE_MODEM_WS_BIT_MASK_NAS_SYS_INFO, ///< Node Modem Wake Source bitmask for NAS system information.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_4,   ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_5,   ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_6,   ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_7,   ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_8,   ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_9,   ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_10,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_11,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_12,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_13,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_14,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_15,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_16,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_17,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_18,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_19,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_20,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_21,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_22,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_23,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_24,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_25,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_26,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_27,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_28,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_29,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_30,  ///< Node Modem Wake Source bitmask Reserved.
+    NODE_MODEM_WS_BIT_MASK_RESERVED_31   ///< Node Modem Wake Source bitmask Reserved.
 };
 
 

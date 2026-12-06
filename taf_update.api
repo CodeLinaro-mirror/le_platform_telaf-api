@@ -47,7 +47,7 @@
  * The Update Service supports OTA firmware (FOTA) and application (SOTA) updates using QOTA
  * packages. Register a state handler to receive asynchronous update progress.
  *
- * @b NOTE: Firmware and application updates cannot run simultaneously.
+ * @b NOTE: Firmware and application updates can't run simultaneously.
  *
  * @section taf_update_binding IPC interfaces binding
  *
@@ -68,7 +68,7 @@
  *   session-based download.
  * - taf_update_GetInstallationSession() / taf_update_Install() / taf_update_StartInstall() /
  *   taf_update_PauseInstall() / taf_update_ResumeInstall() / taf_update_CancelInstall() --
- *   Installation APIs: GetInstallationSession() obtains a session for the given package type;
+ *   Installation APIs: GetInstallationSession() obtains a session for the specified package type;
  *   Install() queues the install using the legacy flow; the others control a session-based install.
  * - taf_update_InstallPreCheck() / taf_update_InstallPostCheck() -- Optional pre/post-install
  *   checks. These APIs are optional and may be skipped if not required.
@@ -518,7 +518,7 @@ FUNCTION le_result_t GetActiveBank
 /**
  * Erases a bank.
  *
- * @b NOTE: The SBL partition will not be erased.
+ * @b NOTE: The SBL partition won't be erased.
  *
  * @return
  * - LE_OK -- Bank erased successfully.
